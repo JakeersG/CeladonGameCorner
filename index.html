@@ -1142,14 +1142,14 @@
       function resolveKnockShowdown() {
         const alive = getAliveIndices(), scored = alive.map(idx => ({ idx, p:state.players[idx], ev:evalHand(state.players[idx].hand) }));
         const minScore = Math.min(...scored.map(s => s.ev.score)), maxScore = Math.max(...scored.map(s => s.ev.score));
-        const losers = scored.filter(s => s.ev.score === minScore), soleKnocker = losers.length === 1 && losers[0].idx === state.knockerIndex;
+        const losers = scored.filter(s => s.ev.score === minScore);
         if (losers.some(l => l.idx === 0)) { AudioFX.lose(); flashEdge('lose'); shakeScreen(); } else { AudioFX.win(); flashEdge('win'); }
         const results = scored.map(s => {
-          if (losers.some(l => l.idx === s.idx)) { const pen = applyPenalty(s.p, soleKnocker ? 2 : 1); return { p:s.p, ev:s.ev, badge:pen.badge, badgeCls:'lose', cardCls:'lose' }; }
+          if (losers.some(l => l.idx === s.idx)) { const pen = applyPenalty(s.p, 1); return { p:s.p, ev:s.ev, badge:pen.badge, badgeCls:'lose', cardCls:'lose' }; }
           if (s.ev.score === maxScore) return { p:s.p, ev:s.ev, badge:'👑 TOP HAND', badgeCls:'win', cardCls:'win' };
           return { p:s.p, ev:s.ev, badge:'SAFE', badgeCls:'safe', cardCls:'' };
         });
-        showShowdown('Showdown!', soleKnocker ? state.players[state.knockerIndex].name + ' knocked sole lowest — DOUBLE penalty!' : 'Lowest score (' + minScore + ') loses 1 life!', results);
+        showShowdown('Showdown!', 'Lowest score (' + minScore + ') loses 1 life!', results);
       }
       function buildShowdownHTML(results) {
         return results.map(r => '<div class="sd-box ' + r.cardCls + '"><div style="font-size:11px;font-weight:900;color:#fff;">' + r.p.name + '</div><div style="display:flex;gap:3px;">' + r.p.hand.map(c => '<span class="opp-mini-face" style="color:' + SUITS[c.suitIdx].color + ';">' + c.rank + SUITS[c.suitIdx].sym + '</span>').join(' ') + '</div><div style="font-size:11px;font-weight:900;color:#fde047;">' + r.ev.label + '</div><span class="sd-badge ' + r.badgeCls + '">' + r.badge + '</span></div>').join('');
