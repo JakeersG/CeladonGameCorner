@@ -71,11 +71,21 @@
       letter-spacing: 0.18em; text-transform: uppercase; color: #cbd5e1;
       text-align: center;
     }
+    .hub-fs-btn {
+      position: absolute; top: max(12px, env(safe-area-inset-top)); right: max(12px, env(safe-area-inset-right));
+      height: 36px; min-width: 36px; padding: 0 9px; border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.18); background: rgba(255,255,255,0.08);
+      color: #f8fafc; font-size: 16px; font-weight: 800;
+      display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+      transition: transform 0.14s ease, background 0.16s ease;
+    }
+    .hub-fs-btn:active { transform: scale(0.92); background: rgba(255,255,255,0.16); }
   </style>
 </head>
 <body>
   <!-- Unified Unlock / Splash Screen -->
   <div id="hubSplash" class="splash">
+    <button id="hubFsBtn" class="hub-fs-btn" title="Fullscreen" aria-label="Toggle Fullscreen">⛶</button>
     <button id="enterHubBtn" class="splash-btn" aria-label="Enter Celadon Casino">
       <div class="splash-ring"></div>
       R
@@ -1849,8 +1859,8 @@
     @keyframes winBounce { 0%,100%{transform:translateY(0) scale(1);} 40%{transform:translateY(-10px) scale(1.06);} 70%{transform:translateY(-3px) scale(1.02);} }
     .holo-wave { position:absolute; left:50%; top:48%; width:60px; height:60px; border-radius:9999px; border:4px solid #facc15; transform:translate(-50%,-50%) scale(0.2); animation:holoExpand 0.9s ease-out forwards; }
     @keyframes holoExpand { 0%{transform:translate(-50%,-50%) scale(0.2);opacity:1;} 100%{transform:translate(-50%,-50%) scale(12);opacity:0;} }
-    .advisor-strip { width:100%; max-width:440px; display:flex; align-items:center; justify-content:space-between; gap:8px; padding:5px 10px; border-radius:10px; background:rgba(12,14,18,0.88); border:1px solid rgba(56,189,248,0.4); font-size:10px; font-weight:800; color:#bae6fd; flex-shrink:0; }
-    .advisor-strip.hidden { display:none; }
+    .advisor-strip { width:100%; max-width:440px; display:flex; align-items:center; justify-content:space-between; gap:8px; padding:5px 10px; border-radius:10px; background:rgba(12,14,18,0.88); border:1px solid rgba(56,189,248,0.4); font-size:10px; font-weight:800; color:#bae6fd; flex-shrink:0; min-height:30px; transition:opacity 0.18s ease; }
+    .advisor-strip.hidden { visibility:hidden; opacity:0; pointer-events:none; }
     .adv-auto-btn { padding:3px 9px; border-radius:9999px; border:1px solid #38bdf8; background:rgba(2,132,199,0.28); color:#e0f2fe; font-size:9px; font-weight:900; text-transform:uppercase; cursor:pointer; flex-shrink:0; }
     .adv-auto-btn:active { transform:scale(0.94); }
     .result-pill { padding:6px 16px; border-radius:9999px; background:rgba(9,10,14,0.88); border:1px solid rgba(255,255,255,0.16); font-size:12px; font-weight:900; color:#f8fafc; letter-spacing:0.03em; text-align:center; min-height:30px; display:inline-flex; align-items:center; justify-content:center; }
@@ -2180,8 +2190,9 @@
         if (state.phase !== 'hold') return;
         state.phase = 'busy'; state.recHold = [false,false,false,false,false]; el('advisorStrip').classList.add('hidden'); syncUI();
         const replaced = []; for (let i = 0; i < 5; i++) if (!state.held[i]) { state.hand[i] = state.deck.pop(); replaced.push(i); }
-        if (replaced.length > 0) AudioFX.card(); renderHand(replaced); await sleep(280);
+        if (replaced.length > 0) AudioFX.card(); renderHand(replaced); await sleep(320);
         const res = evaluatePokerHand(state.hand); highlightPayGrid(res.key);
+        state.held = [false,false,false,false,false];
         if (res.mult > 0) {
           const payout = state.currentBet * res.mult; state.balance += payout; state.stats.won += payout; state.stats.wins++; state.stats.streak++;
           if (state.stats.streak > state.stats.best) state.stats.best = state.stats.streak;
@@ -2189,8 +2200,8 @@
           renderHand([], true, true);
           if (res.mult >= 25) { AudioFX.bigWin(); flashEdge('royal'); triggerHoloWave(); triggerConfetti(42); triggerCoinPop(res.name + ' +₽' + payout.toLocaleString(), 'royal'); setResultPill('👑 ' + res.name + ' +₽' + payout.toLocaleString(), 'royal'); }
           else { AudioFX.win(); flashEdge('win'); triggerConfetti(18); triggerCoinPop('+₽' + payout.toLocaleString(), 'win'); setResultPill('✨ ' + res.name + ' — +₽' + payout.toLocaleString(), 'win'); }
-        } else { state.stats.streak = 0; AudioFX.lose(); flashEdge('lose'); setResultPill('No winning hand — -₽' + state.currentBet.toLocaleString(), 'lose'); }
-        state.held = [false,false,false,false,false]; if (state.currentBet > state.balance) state.currentBet = state.balance >= 100 ? 100 : state.balance;
+        } else { state.stats.streak = 0; AudioFX.lose(); flashEdge('lose'); renderHand(); setResultPill('No winning hand — -₽' + state.currentBet.toLocaleString(), 'lose'); }
+        if (state.currentBet > state.balance) state.currentBet = state.balance >= 100 ? 100 : state.balance;
         state.phase = 'betting'; saveState(); syncUI();
         if (state.balance <= 0) setTimeout(() => el('bankruptModal').classList.add('open'), 600);
       }
@@ -2286,6 +2297,7 @@
       el('optSlots').addEventListener('click', () => selectGame('slots'));
       el('optDraw').addEventListener('click', () => selectGame('draw'));
       el('enterHubBtn').addEventListener('click', enterSelectedGame);
+      el('hubFsBtn').addEventListener('click', toggleFullscreen);
       window.addEventListener('message', (e) => {
         if (e.data === 'RETURN_HUB') returnToHub();
         if (e.data === 'TOGGLE_FS') toggleFullscreen();
