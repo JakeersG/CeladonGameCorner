@@ -121,22 +121,51 @@
       background: linear-gradient(180deg, #10b981, #047857); color: #fff;
       font-size: 13px; font-weight: 900; text-transform: uppercase; cursor: pointer;
     }
-    .game-toggle {
-      margin-top: 16px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px;
-      width: 100%; max-width: 348px; padding: 5px; border-radius: 14px;
+    .hub-games-wrap {
+      margin-top: 16px; display: flex; flex-direction: column; gap: 8px;
+      width: 100%; max-width: 356px;
+    }
+    .hub-group-label {
+      font-size: 9px; font-weight: 900; letter-spacing: 0.14em;
+      text-transform: uppercase; color: #94a3b8; text-align: center; margin-bottom: -2px;
+    }
+    .game-row-top {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+      padding: 5px; border-radius: 14px;
       background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.14);
     }
-    .toggle-opt {
-      padding: 10px 6px; border-radius: 10px; border: 1.5px solid transparent;
-      background: transparent; color: #94a3b8; font-size: 11px; font-weight: 900;
-      letter-spacing: 0.03em; text-transform: uppercase; cursor: pointer;
-      transition: all 0.18s ease; white-space: nowrap;
+    .game-row-bottom {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px;
+      padding: 5px; border-radius: 14px;
+      background: rgba(250,204,21,0.05); border: 1px solid rgba(250,204,21,0.22);
     }
-    .toggle-opt.span-2 { grid-column: span 2; }
+    .toggle-opt {
+      position: relative; padding: 10px 4px; border-radius: 10px; border: 1.5px solid transparent;
+      background: transparent; color: #94a3b8; font-size: 10px; font-weight: 900;
+      letter-spacing: 0.02em; text-transform: uppercase; cursor: pointer;
+      transition: all 0.18s ease; white-space: nowrap;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+    }
+    .opt-name {
+      font-size: 10.5px; font-weight: 900; line-height: 1.1; color: inherit;
+    }
+    .opt-sub {
+      font-size: 8px; font-weight: 700; letter-spacing: 0.04em;
+      text-transform: uppercase; color: #64748b; line-height: 1.1;
+    }
+    .toggle-opt.active .opt-sub { color: #fde047; opacity: 0.9; }
     .toggle-opt.active {
       background: linear-gradient(180deg, rgba(239,68,68,0.28), rgba(127,29,29,0.45));
       border-color: #ef4444; color: #fff; box-shadow: 0 0 14px rgba(239,68,68,0.35);
     }
+    .opt-info-btn {
+      position: absolute; top: 3px; right: 3px;
+      width: 15px; height: 15px; border-radius: 9999px;
+      border: 1px solid rgba(250,204,21,0.55); background: rgba(15,23,42,0.88);
+      color: #fde047; font-size: 9px; font-weight: 900; line-height: 1;
+      display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+    }
+    .opt-info-btn:active { transform: scale(0.9); }
     .splash-label {
       margin-top: 14px; font-size: 11px; font-weight: 800;
       letter-spacing: 0.18em; text-transform: uppercase; color: #cbd5e1;
@@ -163,14 +192,51 @@
       </div>
       <div class="hub-rank-bar"><div id="hubRankFill" class="hub-rank-fill"></div></div>
     </div>
-    <div class="game-toggle" role="tablist" aria-label="Choose Game">
-      <button id="optJack" class="toggle-opt active" data-game="jack">🃏 PokéJack</button>
-      <button id="optScat" class="toggle-opt" data-game="scat">⚡ PokéScat</button>
-      <button id="optSlots" class="toggle-opt" data-game="slots">🎰 PokéSlots</button>
-      <button id="optDraw" class="toggle-opt" data-game="draw">🎴 PokéDraw</button>
-      <button id="optHoldem" class="toggle-opt span-2" data-game="holdem">♠️ PokéHold'em (6-Max)</button>
+    <div class="hub-games-wrap" role="tablist" aria-label="Choose Game">
+      <div class="hub-group-label">Shared Bankroll Games</div>
+      <div class="game-row-top">
+        <div id="optJack" class="toggle-opt active" data-game="jack" role="tab" tabindex="0">
+          <span class="opt-name">🃏 PokéJack</span>
+          <span class="opt-sub">Blackjack (21)</span>
+          <button class="opt-info-btn" data-info="jack" aria-label="About PokéJack">i</button>
+        </div>
+        <div id="optSlots" class="toggle-opt" data-game="slots" role="tab" tabindex="0">
+          <span class="opt-name">🎰 PokéSlots</span>
+          <span class="opt-sub">3-Reel Slots</span>
+          <button class="opt-info-btn" data-info="slots" aria-label="About PokéSlots">i</button>
+        </div>
+        <div id="optDraw" class="toggle-opt" data-game="draw" role="tab" tabindex="0">
+          <span class="opt-name">🎴 PokéDraw</span>
+          <span class="opt-sub">Video Poker</span>
+          <button class="opt-info-btn" data-info="draw" aria-label="About PokéDraw">i</button>
+        </div>
+      </div>
+      <div class="hub-group-label">Tournament Modes</div>
+      <div class="game-row-bottom">
+        <div id="optScat" class="toggle-opt" data-game="scat" role="tab" tabindex="0">
+          <span class="opt-name">⚡ PokéScat</span>
+          <span class="opt-sub">Scat / 31 Blitz</span>
+          <button class="opt-info-btn" data-info="scat" aria-label="About PokéScat">i</button>
+        </div>
+        <div id="optHoldem" class="toggle-opt" data-game="holdem" role="tab" tabindex="0">
+          <span class="opt-name">♠️ PokéHold'em</span>
+          <span class="opt-sub">Texas Hold'em</span>
+          <button class="opt-info-btn" data-info="holdem" aria-label="About PokéHold'em">i</button>
+        </div>
+      </div>
     </div>
     <div id="splashHint" class="splash-label">Tap R to Enter PokéJack</div>
+  </div>
+
+  <div id="hubGameInfoModal" class="hub-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="gameInfoTitle">
+    <div class="hub-modal-card">
+      <div id="gameInfoTitle" class="hub-modal-title">Game Info</div>
+      <div class="hub-info-box">
+        <b id="gameInfoRealName">Real Game Name</b><br/>
+        <span id="gameInfoDesc">Description</span>
+      </div>
+      <button id="closeGameInfoBtn" class="hub-modal-close">Got It</button>
+    </div>
   </div>
 
   <div id="hubInfoModal" class="hub-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="hubInfoTitle">
@@ -2861,6 +2927,49 @@
       el('optSlots').addEventListener('click', () => selectGame('slots'));
       el('optDraw').addEventListener('click', () => selectGame('draw'));
       el('optHoldem').addEventListener('click', () => selectGame('holdem'));
+
+      const GAME_INFO = {
+        jack: {
+          title: 'PokéJack',
+          real: 'Blackjack (21)',
+          desc: 'Try to beat Giovanni by getting closer to 21 than the dealer without busting. Pays 3:2 on a natural Blackjack, uses a 6-deck shoe, and includes Split, Double Down, and live PokéDex odds.'
+        },
+        slots: {
+          title: 'PokéSlots',
+          real: '3-Reel Slot Machine',
+          desc: 'Spin 3 Pokéball reels to match symbols across the center payline. Features a progressive Gold Pokéball jackpot plus 10% random bonus events like Pity Spins, Glitch Nudges, Respins, and 2× Surges.'
+        },
+        draw: {
+          title: 'PokéDraw',
+          real: 'Video Poker (Jacks or Better)',
+          desc: 'Get dealt 5 cards, tap the ones you want to hold, and draw replacements to build the best poker hand. A pair of Jacks or better wins, all the way up to a 250× Royal Flush.'
+        },
+        scat: {
+          title: 'PokéScat',
+          real: 'Scat (31 / Blitz)',
+          desc: 'A 4-player card game where you try to reach 31 in a single suit (or three of a kind for 30.5). Draw, discard, or Knock to end the round. Outlast Jessie, James, and Giovanni to win ₽10K / ₽25K / ₽50K!'
+        },
+        holdem: {
+          title: "PokéHold'em",
+          real: "Texas Hold'em Poker",
+          desc: 'A 6-max tournament against Jessie, James, Giovanni, Archer, and Ariana. Combine your 2 hole cards with the 5 community cards to make the best hand. Blinds rise as players are knocked out!'
+        }
+      };
+      document.querySelectorAll('.opt-info-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const info = GAME_INFO[btn.dataset.info];
+          if (!info) return;
+          el('gameInfoTitle').textContent = info.title;
+          el('gameInfoRealName').textContent = 'Real Name: ' + info.real;
+          el('gameInfoDesc').textContent = info.desc;
+          el('hubGameInfoModal').classList.add('open');
+        });
+      });
+      el('closeGameInfoBtn').addEventListener('click', () => el('hubGameInfoModal').classList.remove('open'));
+      el('hubGameInfoModal').addEventListener('click', (e) => {
+        if (e.target === el('hubGameInfoModal')) el('hubGameInfoModal').classList.remove('open');
+      });
       el('enterHubBtn').addEventListener('click', enterSelectedGame);
       el('hubFsBtn').addEventListener('click', toggleFullscreen);
       el('hubInfoBtn').addEventListener('click', () => el('hubInfoModal').classList.add('open'));
