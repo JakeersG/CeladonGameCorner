@@ -28,23 +28,23 @@
 
     .hub-fs-btn {
       position: fixed;
-      top: max(18px, env(safe-area-inset-top));
-      right: max(18px, env(safe-area-inset-right));
+      top: max(22px, calc(env(safe-area-inset-top) + 12px));
+      right: max(22px, calc(env(safe-area-inset-right) + 12px));
       z-index: 110; width: 38px; height: 38px; border-radius: 10px;
       border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.08);
       color: #f8fafc; font-size: 16px; font-weight: 900;
       display: flex; align-items: center; justify-content: center; cursor: pointer;
     }
     .hub-fs-btn:active { transform: scale(0.92); }
-
+    .hub-fs-btn.hidden { display: none; }
     .splash-btn {
-      position: relative; width: 132px; height: 132px; border-radius: 9999px;
-      border: 4px solid #ef4444;
-      background: radial-gradient(circle at 35% 30%, #2b2d34, #0f1014 70%);
-      color: #ef4444; font-size: 74px; font-weight: 900; line-height: 1;
-      display: flex; align-items: center; justify-content: center; cursor: pointer;
-      box-shadow: 0 0 42px rgba(239,68,68,0.42), inset 0 0 22px rgba(239,68,68,0.22);
-      transition: transform 0.16s ease; flex-shrink: 0;
+    .splash {
+      position: fixed; inset: 0; z-index: 100;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      background: radial-gradient(circle at center, #201215 0%, #090a0d 72%);
+      padding: max(26px, calc(env(safe-area-inset-top) + 16px)) max(22px, calc(env(safe-area-inset-right) + 14px)) max(24px, calc(env(safe-area-inset-bottom) + 14px)) max(22px, calc(env(safe-area-inset-left) + 14px));
+      transition: opacity 0.35s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      overflow-y: auto;
     }
     .splash-btn:active { transform: scale(0.92); }
     .splash-ring {
@@ -2084,6 +2084,7 @@
       function enterSelectedGame() {
         el('gameFrame').srcdoc = GAME_HTML[selectedGame] || BLACKJACK_HTML;
         el('hubSplash').classList.add('hidden');
+        el('hubFsBtn').classList.add('hidden');
         el('hubFrameWrap').classList.add('open');
       }
 
@@ -2091,6 +2092,7 @@
         el('hubFrameWrap').classList.remove('open');
         el('gameFrame').srcdoc = '';
         el('hubSplash').classList.remove('hidden');
+        el('hubFsBtn').classList.remove('hidden');
         updateHubBalance();
       }
 
