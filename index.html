@@ -228,7 +228,7 @@
       const BANK_KEY = 'celadon_unified_balance_v1';
 
       // ─────────────────────────────────────────────
-      // 1. POKÉJACK (Shared bankroll + camera clearance + lastResultBox)
+      // 1. POKÉJACK
       // ─────────────────────────────────────────────
       const BLACKJACK_HTML = `<!DOCTYPE html>
 <html lang="en">
@@ -495,7 +495,7 @@
       const STORAGE_KEY = 'pokejack_celadon_save_v5';
       const SUITS = [
         { name:'Fire', color:'#dc2626', icon:'M12 2c1 4-2 6-2 9a4 4 0 008 0c0-2-1-4-2-5 1 2-1 3-2 3 0-3-1-5-2-7z' },
-        { name:'Water', color:'#2563eb', icon:'M12 2C9 7 6 10.5 6 14a6 6 0 0012 0c0-3.5-3-7-6-12z' },
+        { name:'Water', color:'#2563eb', icon:'M12 2C9 7 6 10.5 6 14a6 4 0 0012 0c0-3.5-3-7-6-12z' },
         { name:'Grass', color:'#16a34a', icon:'M17 4C9 4 5 9 5 17c8 0 13-4 12-13zm-8 9l5-5' },
         { name:'Electric', color:'#d97706', icon:'M13 2L4 14h6l-1 8 9-12h-6l1-8z' }
       ];
@@ -746,7 +746,7 @@
 </html>`;
 
       // ─────────────────────────────────────────────
-      // 2. POKÉSLOTS (Locked layout with reserved vertical slots — zero shifting/overlap)
+      // 2. POKÉSLOTS
       // ─────────────────────────────────────────────
       const SLOTS_HTML = `<!DOCTYPE html>
 <html lang="en">
@@ -1135,7 +1135,7 @@
 </html>`;
 
       // ─────────────────────────────────────────────
-      // 3. POKÉDRAW (Shared bankroll + camera clearance + lastResultBox)
+      // 3. POKÉDRAW
       // ─────────────────────────────────────────────
       const DRAW_HTML = `<!DOCTYPE html>
 <html lang="en">
@@ -1335,7 +1335,7 @@
       const STORAGE_KEY = 'pokedraw_celadon_save_v1';
       const SUITS = [
         { color:'#dc2626', icon:'M12 2c1 4-2 6-2 9a4 4 0 008 0c0-2-1-4-2-5 1 2-1 3-2 3 0-3-1-5-2-7z' },
-        { color:'#2563eb', icon:'M12 2C9 7 6 10.5 6 14a6 6 0 0012 0c0-3.5-3-7-6-12z' },
+        { color:'#2563eb', icon:'M12 2C9 7 6 10.5 6 14a6 4 0 0012 0c0-3.5-3-7-6-12z' },
         { color:'#16a34a', icon:'M17 4C9 4 5 9 5 17c8 0 13-4 12-13zm-8 9l5-5' },
         { color:'#d97706', icon:'M13 2L4 14h6l-1 8 9-12h-6l1-8z' }
       ];
@@ -1473,7 +1473,7 @@
 </html>`;
 
       // ─────────────────────────────────────────────
-      // 4. POKÉSCAT (Full-width double-tap Knock, no New Match, no flicker, 1-coin penalty, working discard)
+      // 4. POKÉSCAT (Patched CPU guard, 3-card invariant, and drawn-card discard guard)
       // ─────────────────────────────────────────────
       const SCAT_HTML = `<!DOCTYPE html>
 <html lang="en">
@@ -1753,7 +1753,7 @@
       const STORAGE_MATCH = 'pokescat_celadon_match_v1';
       const SUITS = [
         { name: 'Fire', sym: '🔥', color: '#dc2626', icon: 'M12 2c1 4-2 6-2 9a4 4 0 008 0c0-2-1-4-2-5 1 2-1 3-2 3 0-3-1-5-2-7z' },
-        { name: 'Water', sym: '💧', color: '#2563eb', icon: 'M12 2C9 7 6 10.5 6 14a6 6 0 0012 0c0-3.5-3-7-6-12z' },
+        { name: 'Water', sym: '💧', color: '#2563eb', icon: 'M12 2C9 7 6 10.5 6 14a6 4 0 0012 0c0-3.5-3-7-6-12z' },
         { name: 'Grass', sym: '🍃', color: '#16a34a', icon: 'M17 4C9 4 5 9 5 17c8 0 13-4 12-13zm-8 9l5-5' },
         { name: 'Electric', sym: '⚡', color: '#d97706', icon: 'M13 2L4 14h6l-1 8 9-12h-6l1-8z' }
       ];
@@ -1762,7 +1762,7 @@
         players: [], deck: [], discard: [], currentTurn: 0, dealerIndex: 0,
         gameNum: 1, turnRound: 1, turnsInRound: 0, phase: 'idle',
         knockerIndex: null, finalTurnsRemaining: 0, revealAll: false, busy: false,
-        knockConfirm: false, justDrawn: false,
+        knockConfirm: false, justDrawn: false, turnToken: 0,
         difficulty: 'normal', shiny: false, sound: true, matchRecorded: false,
         roundLog: [], setRecord: { wins: 0, losses: 0 }
       };
@@ -1774,6 +1774,14 @@
       }
       function schedule(fn, ms) { const id = setTimeout(() => { timers = timers.filter(t => t !== id); fn(); }, ms); timers.push(id); return id; }
       function clearTimers() { for (const id of timers) clearTimeout(id); timers = []; }
+      function enforceThreeCardInvariant(player, label = '') {
+        if (!player || player.eliminated || !Array.isArray(player.hand)) return;
+        while (player.hand.length > 3) {
+          const extra = player.hand.pop();
+          if (extra) state.discard.push(extra);
+          addLog('Invariant: trimmed excess card from ' + player.name + (label ? ' (' + label + ')' : '') + '.');
+        }
+      }
       function loadPrefs() { try { const raw = localStorage.getItem(STORAGE_PREFS); if (!raw) return; const d = JSON.parse(raw); if (['easy','normal','boss'].includes(d.difficulty)) state.difficulty = d.difficulty; if (typeof d.shiny === 'boolean') state.shiny = d.shiny; if (typeof d.sound === 'boolean') state.sound = d.sound; } catch (_) {} }
       function savePrefs() { try { localStorage.setItem(STORAGE_PREFS, JSON.stringify({ difficulty: state.difficulty, shiny: state.shiny, sound: state.sound })); } catch (_) {} }
       function loadHistory() { try { const raw = localStorage.getItem(STORAGE_HISTORY); const l = raw ? JSON.parse(raw) : []; return Array.isArray(l) ? l : []; } catch (_) { return []; } }
@@ -1806,8 +1814,9 @@
             phase: m.phase || 'draw', knockerIndex: m.knockerIndex ?? null,
             finalTurnsRemaining: m.finalTurnsRemaining || 0, revealAll: !!m.revealAll,
             roundLog: Array.isArray(m.roundLog) ? m.roundLog : [], matchRecorded: !!m.matchRecorded,
-            busy: false, knockConfirm: false, justDrawn: false
+            busy: false, knockConfirm: false, justDrawn: false, turnToken: state.turnToken + 1
           });
+          state.players.forEach(p => enforceThreeCardInvariant(p, 'load'));
           return true;
         } catch (_) { return false; }
       }
@@ -1834,14 +1843,14 @@
       function ensureDeck() { if (state.deck.length > 0 || state.discard.length <= 1) return; const top = state.discard.pop(); state.deck = [...state.discard]; for (let i = state.deck.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [state.deck[i], state.deck[j]] = [state.deck[j], state.deck[i]]; } state.discard = [top]; addLog('Deck reshuffled from Discard.'); }
       function setPrompt(msg) { el('promptPill').textContent = msg; }
       function setDifficulty(diff) { state.difficulty = diff; savePrefs(); updateDifficultyUI(); }
-      function updateDifficultyUI() { el('diffBadge').textContent = state.difficulty.toUpperCase(); document.querySelectorAll('.diff-btn').forEach(b => { b.className = 'diff-btn'; if (b.dataset.diff === state.difficulty) b.classList.add('active-' + state.difficulty); }); }
+      function updateDifficultyUI() { el('diffBadge').textContent = state.difficulty.toUpperCase(); document.querySelectorAll('.diff-btn').forEach(b => { b.className = 'diff-btn'; if (b.dataset.diff === state.difficulty) b.classList.add('active-' + b.dataset.diff); }); }
       function updateSoundUI() { el('soundBtn').textContent = state.sound ? '🔊' : '🔇'; el('menuSoundBtn').textContent = 'Audio: ' + (state.sound ? 'ON' : 'OFF'); }
       function renderHistory() {
         const list = loadHistory(), wins = list.filter(g => g.won).length; el('recordSummary').textContent = wins + 'W - ' + (list.length - wins) + 'L (' + list.length + '/10)';
         el('historyList').innerHTML = list.length ? list.map(g => '<div class="history-item ' + (g.won ? 'win' : 'lose') + '"><div><div style="font-weight:900;color:' + (g.won ? '#6ee7b7' : '#fca5a5') + ';">' + (g.won ? '🏆 WIN' : '💀 LOSS') + ' • ' + g.winner + '</div><div style="font-size:9px;color:#94a3b8;">' + g.date + ' • ' + g.rounds + ' Games</div></div><span class="rank-badge">' + g.difficulty + '</span></div>').join('') : '<div style="text-align:center;color:#64748b;font-size:11px;padding:8px;">No sets recorded yet.</div>';
       }
       function initNewMatch() {
-        clearTimers(); clearKnockConfirm(); state.matchRecorded = false;
+        clearTimers(); clearKnockConfirm(); state.matchRecorded = false; state.turnToken += 1;
         state.players = [
           { name: 'TRAINER', avatar: 'T', isHuman: true, coins: 4, honor: true, eliminated: false, hand: [], turnsTaken: 0 },
           { name: 'JESSIE', avatar: 'R', isHuman: false, coins: 4, honor: true, eliminated: false, hand: [], turnsTaken: 0 },
@@ -1851,7 +1860,7 @@
         state.gameNum = 1; state.turnRound = 1; state.turnsInRound = 0; state.dealerIndex = Math.floor(Math.random() * state.players.length); startRound();
       }
       function startRound() {
-        clearTimers(); clearKnockConfirm(); el('showdownModal').classList.remove('open'); el('gameOverModal').classList.remove('open');
+        clearTimers(); clearKnockConfirm(); state.turnToken += 1; el('showdownModal').classList.remove('open'); el('gameOverModal').classList.remove('open');
         state.deck = createDeck(); state.discard = []; clearLog(); state.turnRound = 1; state.turnsInRound = 0; state.knockerIndex = null; state.finalTurnsRemaining = 0; state.revealAll = false; state.busy = false; state.justDrawn = false;
         state.players.forEach(p => { p.hand = []; p.turnsTaken = 0; });
         const alive = getAliveIndices(); if (alive.length <= 1) { finishMatch(alive[0]); return; }
@@ -1862,7 +1871,7 @@
         AudioFX.card();
         for (const idx of alive) if (evalHand(state.players[idx].hand).score === 31) { handleScatBlitz(idx); return; }
         if (state.players[state.currentTurn].isHuman) { state.phase = 'draw'; setPrompt("TRAINER's turn! Draw from Deck or Discard."); render(); }
-        else { state.phase = 'cpu'; setPrompt(state.players[state.currentTurn].name + "'s turn..."); render(); schedule(runCpuTurn, 650); }
+        else { state.phase = 'cpu'; setPrompt(state.players[state.currentTurn].name + "'s turn..."); render(); const tok = state.turnToken; schedule(() => runCpuTurn(tok), 650); }
       }
       function handleScatBlitz(winnerIdx) {
         const w = state.players[winnerIdx]; state.revealAll = true; state.phase = 'showdown'; state.busy = true;
@@ -1888,7 +1897,7 @@
       }
       function onHumanDiscard(idx) {
         if (state.busy || state.phase !== 'discard' || state.currentTurn !== 0) return;
-        const me = state.players[0]; const [disc] = me.hand.splice(idx, 1); state.discard.push(disc); me.turnsTaken += 1; AudioFX.card();
+        const me = state.players[0]; const [disc] = me.hand.splice(idx, 1); state.discard.push(disc); enforceThreeCardInvariant(me, 'human-discard'); me.turnsTaken += 1; AudioFX.card();
         addLog('TRAINER discarded ' + cardLabel(disc) + '.', 'trainer');
         if (evalHand(me.hand).score === 31) { handleScatBlitz(0); return; }
         advanceTurn(false);
@@ -1918,6 +1927,7 @@
         schedule(() => { state.busy = false; advanceTurn(true); }, 650);
       }
       function advanceTurn(justKnocked) {
+        state.players.forEach(p => enforceThreeCardInvariant(p, 'advance'));
         if (!justKnocked && state.knockerIndex !== null) {
           state.finalTurnsRemaining -= 1;
           if (state.finalTurnsRemaining <= 0) { state.revealAll = true; state.phase = 'showdown'; state.busy = true; render(); schedule(resolveKnockShowdown, 450); return; }
@@ -1926,6 +1936,7 @@
         const aliveCount = getAliveIndices().length;
         if (state.turnsInRound >= aliveCount) { state.turnsInRound = 0; state.turnRound += 1; }
         state.currentTurn = getNextAlive(state.currentTurn);
+        state.turnToken += 1;
         const next = state.players[state.currentTurn];
         if (next.isHuman) {
           state.phase = 'draw';
@@ -1939,13 +1950,15 @@
           }
           render();
         }
-        else { state.phase = 'cpu'; setPrompt(next.name + ' is thinking...'); render(); schedule(runCpuTurn, 600); }
+        else { state.phase = 'cpu'; setPrompt(next.name + ' is thinking...'); render(); const tok = state.turnToken; schedule(() => runCpuTurn(tok), 600); }
       }
       function findBestDiscard(hand) { let best = -1, idx = 0; for (let i = 0; i < hand.length; i++) { const s = evalHand(hand.filter((_, j) => j !== i)).score; if (s > best) { best = s; idx = i; } } return { best, idx }; }
-      function runCpuTurn() {
+      function runCpuTurn(expectedToken) {
+        if (expectedToken !== undefined && expectedToken !== state.turnToken) return;
         if (state.phase !== 'cpu') return;
         const idx = state.currentTurn, cpu = state.players[idx];
         if (!cpu || cpu.eliminated) { advanceTurn(false); return; }
+        enforceThreeCardInvariant(cpu, 'cpu-start');
         const ev = evalHand(cpu.hand), d = state.difficulty;
         if (state.knockerIndex === null && cpu.turnsTaken >= 1) {
           if (d === 'easy' && ev.score >= 22 && Math.random() < 0.25) { triggerKnock(idx); return; }
@@ -1958,13 +1971,21 @@
         if (source === 'discard') { drawn = state.discard.pop(); setPrompt(cpu.name + ' took ' + cardLabel(drawn) + ' from Discard.'); }
         else { ensureDeck(); drawn = state.deck.pop(); setPrompt(cpu.name + ' drew from Deck.'); }
         if (drawn) cpu.hand.push(drawn); AudioFX.card(); render();
+        const tok = state.turnToken;
         schedule(() => {
-          const discIdx = (d === 'easy' && Math.random() < 0.25) ? Math.floor(Math.random() * cpu.hand.length) : findBestDiscard(cpu.hand).idx;
-          const [disc] = cpu.hand.splice(discIdx, 1); state.discard.push(disc); cpu.turnsTaken += 1; AudioFX.card();
+          if (tok !== state.turnToken || state.phase !== 'cpu' || state.currentTurn !== idx) return;
+          let discIdx = findBestDiscard(cpu.hand).idx;
+          if (d === 'easy' && Math.random() < 0.25) {
+            const candidates = cpu.hand.map((c, i) => (c !== drawn ? i : -1)).filter(i => i !== -1);
+            if (candidates.length) discIdx = candidates[Math.floor(Math.random() * candidates.length)];
+          }
+          const [disc] = cpu.hand.splice(discIdx, 1); if (disc) state.discard.push(disc);
+          enforceThreeCardInvariant(cpu, 'cpu-discard');
+          cpu.turnsTaken += 1; AudioFX.card();
           if (source === 'discard' && drawn) addLog(cpu.name + ' took ' + cardLabel(drawn) + ' from Discard, discarded ' + cardLabel(disc));
           else addLog(cpu.name + ' drew from Deck, discarded ' + cardLabel(disc));
           if (evalHand(cpu.hand).score === 31) { handleScatBlitz(idx); return; }
-          render(); schedule(() => advanceTurn(false), 460);
+          render(); schedule(() => { if (tok === state.turnToken && state.phase === 'cpu' && state.currentTurn === idx) advanceTurn(false); }, 460);
         }, 500);
       }
       function applyPenalty(player, amount) { let ko = false; for (let i = 0; i < amount; i++) { if (player.eliminated) break; if (player.coins > 0) player.coins -= 1; else if (player.honor) { player.honor = false; player.eliminated = true; ko = true; } } return { badge: ko ? '☠️ KNOCKED OUT' : '💥 -1 COIN', ko }; }
@@ -2071,7 +2092,7 @@
           el('setupModal').classList.remove('open');
           renderLog();
           render();
-          if (state.phase === 'cpu') { setPrompt(state.players[state.currentTurn].name + "'s turn..."); schedule(runCpuTurn, 600); }
+          if (state.phase === 'cpu') { setPrompt(state.players[state.currentTurn].name + "'s turn..."); const tok = state.turnToken; schedule(() => runCpuTurn(tok), 600); }
           else if (state.phase === 'draw') setPrompt("TRAINER's turn! Draw from Deck or Discard.");
           else if (state.phase === 'discard') setPrompt('Tap 1 card to discard.');
           else if (state.phase === 'showdown') el('showdownModal').classList.add('open');
@@ -2101,7 +2122,7 @@
 </html>`;
 
       // ─────────────────────────────────────────────
-      // 5. POKÉHOLD'EM (Full 6-Max version from pokeholdem.html + Hub R button + bankroll prizes)
+      // 5. POKÉHOLD'EM
       // ─────────────────────────────────────────────
       const HOLDEM_HTML = `<!DOCTYPE html>
 <html lang="en">
@@ -2116,7 +2137,7 @@
     html, body { position:fixed; inset:0; width:100%; height:100%; margin:0; padding:0; overflow:hidden; background:var(--bg-outer); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,sans-serif; }
     .viewport { position:fixed; inset:0; width:100%; height:100%; display:flex; flex-direction:column; overflow:hidden; background:radial-gradient(circle at 50% 42%,var(--felt-1) 0%,var(--felt-2) 55%,var(--felt-3) 100%); }
     .felt-texture { position:absolute; inset:0; pointer-events:none; opacity:0.14; background-image:linear-gradient(rgba(255,255,255,0.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.06) 1px,transparent 1px); background-size:6px 6px; z-index:0; }
-    .table-rail { position:absolute; left:-18%; right:-18%; top:10%; bottom:8%; border-radius:50% / 22%; border:3px solid var(--rail); box-shadow:inset 0 0 0 2px rgba(255,255,255,0.08),0 0 24px rgba(0,0,0,0.65); pointer-events:none; z-index:0; }
+    .table-rail { position:absolute; left:-18%; right:-18%; top:10%; bottom:8%; border-radius:50%/22%; border:3px solid var(--rail); box-shadow:inset 0 0 0 2px rgba(255,255,255,0.08),0 0 24px rgba(0,0,0,0.65); pointer-events:none; z-index:0; }
     .felt-center { position:absolute; left:50%; top:47%; transform:translate(-50%,-50%); text-align:center; pointer-events:none; z-index:1; width:90%; }
     .felt-r { font-size:112px; font-weight:900; line-height:0.9; color:rgba(185,28,28,0.22); }
     .edge-glow { position:absolute; inset:0; pointer-events:none; z-index:25; opacity:0; transition:opacity 0.25s ease; }
@@ -2332,7 +2353,7 @@
       const PRIZES = { easy: 25000, normal: 50000, boss: 100000 };
       const SUITS = [
         { name:'Fire', sym:'🔥', color:'#dc2626', icon:'M12 2c1 4-2 6-2 9a4 4 0 008 0c0-2-1-4-2-5 1 2-1 3-2 3 0-3-1-5-2-7z' },
-        { name:'Water', sym:'💧', color:'#2563eb', icon:'M12 2C9 7 6 10.5 6 14a6 6 0 0012 0c0-3.5-3-7-6-12z' },
+        { name:'Water', sym:'💧', color:'#2563eb', icon:'M12 2C9 7 6 10.5 6 14a6 4 0 0012 0c0-3.5-3-7-6-12z' },
         { name:'Grass', sym:'🍃', color:'#16a34a', icon:'M17 4C9 4 5 9 5 17c8 0 13-4 12-13zm-8 9l5-5' },
         { name:'Electric', sym:'⚡', color:'#d97706', icon:'M13 2L4 14h6l-1 8 9-12h-6l1-8z' }
       ];
@@ -2663,11 +2684,11 @@
         try {
           if (document.fullscreenElement || document.webkitFullscreenElement) {
             if (document.exitFullscreen) await document.exitFullscreen();
-            else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+            else if (document.webkitExitFullscreen) await document.webkitExitFullscreen();
           } else {
             const root = document.documentElement;
             if (root.requestFullscreen) await root.requestFullscreen();
-            else if (root.webkitRequestFullscreen) root.webkitRequestFullscreen();
+            else if (root.webkitRequestFullscreen) await root.webkitRequestFullscreen();
           }
         } catch (_) {}
       }
