@@ -3,10 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>Celadon Casino: All 5 Games</title>
   <meta name="theme-color" content="#090a0d" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23090a0d'/%3E%3Ccircle cx='50' cy='50' r='40' fill='%2318181b' stroke='%23ef4444' stroke-width='6'/%3E%3Ctext x='50' y='69' text-anchor='middle' fill='%23ef4444' font-size='56' font-weight='900' font-family='sans-serif'%3ER%3C/text%3E%3C/svg%3E" />
-  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23090a0d'/%3E%3Ccircle cx='50' cy='50' r='40' fill='%2318181b' stroke='%23ef4444' stroke-width='6'/%3E%3Ctext x='50' y='69' text-anchor='middle' fill='%23ef4444' font-size='56' font-weight='900' font-family='sans-serif'%3ER%3C/text%3E%3C/svg%3E" />
+  <title>Celadon Casino — Team Rocket Hub</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23090a0d'/%3E%3Ccircle cx='50' cy='50' r='42' fill='%2318181b' stroke='%23ef4444' stroke-width='6'/%3E%3Ctext x='50' y='69' text-anchor='middle' fill='%23ef4444' font-family='Arial Black, sans-serif' font-size='56' font-weight='900'%3ER%3C/text%3E%3C/svg%3E" />
   <style>
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; }
     html, body {
@@ -16,6 +15,7 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
     }
 
+    /* Hub Splash Screen (Safe-area cleared for Pixel 10 Pro XL camera & curved edges) */
     .splash {
       position: fixed; inset: 0; z-index: 100;
       display: flex; flex-direction: column; align-items: center; justify-content: center;
@@ -24,25 +24,22 @@
       transition: opacity 0.35s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
       overflow-y: auto;
     }
-    .splash.hidden { opacity: 0; pointer-events: none; transform: scale(1.06); }
-
+    .splash.leaving { opacity: 0; transform: scale(1.08); pointer-events: none; }
     .hub-fs-btn {
       position: fixed;
       top: max(40px, calc(env(safe-area-inset-top) + 20px));
-      right: max(22px, calc(env(safe-area-inset-right) + 12px));
-      z-index: 110; width: 38px; height: 38px; border-radius: 10px;
-      border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.08);
-      color: #f8fafc; font-size: 16px; font-weight: 900;
-      display: flex; align-items: center; justify-content: center; cursor: pointer;
+      right: max(18px, calc(env(safe-area-inset-right) + 12px));
+      z-index: 110; height: 34px; min-width: 34px; padding: 0 9px;
+      border-radius: 10px; border: 1px solid rgba(255,255,255,0.2);
+      background: rgba(15,17,22,0.82); color: #f8fafc;
+      font-size: 14px; font-weight: 800; cursor: pointer;
     }
-    .hub-fs-btn:active { transform: scale(0.92); }
     .hub-fs-btn.hidden { display: none; }
-
     .splash-btn {
-      position: relative; width: 132px; height: 132px; border-radius: 9999px;
+      position: relative; width: 138px; height: 138px; border-radius: 9999px;
       border: 4px solid #ef4444;
       background: radial-gradient(circle at 35% 30%, #2b2d34, #0f1014 70%);
-      color: #ef4444; font-size: 74px; font-weight: 900; line-height: 1;
+      color: #ef4444; font-size: 76px; font-weight: 900; line-height: 1;
       display: flex; align-items: center; justify-content: center; cursor: pointer;
       box-shadow: 0 0 42px rgba(239,68,68,0.42), inset 0 0 22px rgba(239,68,68,0.22);
       transition: transform 0.16s ease; flex-shrink: 0;
@@ -57,125 +54,102 @@
       0% { transform: scale(0.94); opacity: 0.9; }
       100% { transform: scale(1.36); opacity: 0; }
     }
-
     .hub-title {
-      margin-top: 16px; font-size: 15px; font-weight: 900;
+      margin-top: 18px; font-size: 14px; font-weight: 900;
       letter-spacing: 0.22em; text-transform: uppercase; color: #facc15;
     }
-
     .hub-bank-row {
-      display: flex; align-items: center; gap: 6px; margin-top: 10px;
+      margin-top: 10px; display: flex; align-items: center; gap: 8px;
     }
     .hub-bank-pill {
       padding: 6px 14px; border-radius: 9999px;
-      background: rgba(255,255,255,0.06); border: 1px solid rgba(250,204,21,0.45);
-      font-size: 12px; font-weight: 900; color: #fde047;
-      letter-spacing: 0.05em;
+      background: rgba(16,185,129,0.16); border: 1.5px solid rgba(52,211,153,0.5);
+      color: #6ee7b7; font-size: 12px; font-weight: 900; letter-spacing: 0.06em;
     }
     .hub-info-btn {
       width: 28px; height: 28px; border-radius: 9999px;
-      border: 1px solid rgba(250,204,21,0.5); background: rgba(255,255,255,0.08);
+      border: 1.5px solid rgba(250,204,21,0.55); background: rgba(250,204,21,0.12);
       color: #fde047; font-size: 13px; font-weight: 900;
       display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
     }
-    .hub-info-btn:active { transform: scale(0.92); }
-
     .hub-rank-wrap {
-      width: 100%; max-width: 260px; margin-top: 8px;
-      display: flex; flex-direction: column; align-items: center; gap: 4px;
+      margin-top: 8px; width: 100%; max-width: 280px; text-align: center;
     }
-    .hub-rank-label {
-      font-size: 10px; font-weight: 900; color: #e2e8f0; letter-spacing: 0.08em; text-transform: uppercase;
+    .hub-rank-lbl {
+      font-size: 9.5px; font-weight: 900; letter-spacing: 0.12em;
+      text-transform: uppercase; color: #fde047; margin-bottom: 4px;
     }
     .hub-rank-bar {
       width: 100%; height: 6px; border-radius: 9999px;
       background: rgba(255,255,255,0.12); overflow: hidden;
     }
     .hub-rank-fill {
-      height: 100%; width: 0%; border-radius: 9999px;
-      background: linear-gradient(90deg, #f59e0b, #fde047); transition: width 0.35s ease;
+      height: 100%; width: 20%; border-radius: 9999px;
+      background: linear-gradient(90deg, #f59e0b, #fde047);
+      transition: width 0.35s ease;
     }
-
     .game-section-lbl {
-      width: 100%; max-width: 390px; margin-top: 14px; margin-bottom: 6px;
-      font-size: 9px; font-weight: 900; letter-spacing: 0.14em; text-transform: uppercase;
-      color: #94a3b8; text-align: left;
+      margin-top: 14px; margin-bottom: 6px;
+      font-size: 9.5px; font-weight: 900; letter-spacing: 0.16em;
+      text-transform: uppercase; color: #94a3b8;
     }
     .game-grid {
-      width: 100%; max-width: 390px;
-      display: grid; gap: 8px;
+      display: grid; gap: 8px; width: 100%; max-width: 390px;
     }
     .game-grid.three { grid-template-columns: repeat(3, 1fr); }
-    .game-grid.two { grid-template-columns: repeat(2, 1fr); }
-
+    .game-grid.two { grid-template-columns: repeat(2, 1fr); max-width: 270px; }
     .game-opt {
       position: relative;
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      padding: 12px 6px 10px; border-radius: 14px;
-      border: 1.5px solid rgba(255,255,255,0.16);
-      background: rgba(255,255,255,0.05);
-      color: #f8fafc; cursor: pointer; text-align: center;
-      transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+      background: rgba(255,255,255,0.05); border: 1.5px solid rgba(255,255,255,0.16);
+      border-radius: 14px; padding: 12px 6px 10px; color: #e2e8f0;
+      display: flex; flex-direction: column; align-items: center; gap: 3px;
+      cursor: pointer; transition: all 0.15s ease;
     }
-    .game-opt:active { transform: scale(0.96); }
-    .game-opt.active {
-      border-color: #facc15;
-      background: rgba(250,204,21,0.14);
-      box-shadow: 0 0 18px rgba(250,204,21,0.28);
+    .game-opt:active { transform: scale(0.95); }
+    .game-opt.selected {
+      border-color: #facc15; background: rgba(250,204,21,0.14);
+      color: #fde047; box-shadow: 0 0 18px rgba(250,204,21,0.28);
     }
-    .game-opt-name { font-size: 13px; font-weight: 900; color: #fff; }
-    .game-opt-sub { font-size: 9.5px; font-weight: 800; color: #fde047; margin-top: 2px; }
     .game-mini-info {
       position: absolute; top: 5px; right: 5px;
       width: 18px; height: 18px; border-radius: 9999px;
-      border: 1px solid rgba(255,255,255,0.28); background: rgba(0,0,0,0.45);
-      color: #cbd5e1; font-size: 10px; font-weight: 900;
+      border: 1px solid rgba(255,255,255,0.28); background: rgba(9,10,14,0.85);
+      color: #cbd5e1; font-size: 10px; font-weight: 900; line-height: 1;
       display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
     }
-
+    .game-opt-name { font-size: 12px; font-weight: 900; letter-spacing: 0.02em; }
+    .game-opt-sub { font-size: 9px; font-weight: 700; color: #94a3b8; }
     .splash-label {
       margin-top: 14px; font-size: 10.5px; font-weight: 800;
-      letter-spacing: 0.14em; text-transform: uppercase; color: #94a3b8;
+      letter-spacing: 0.16em; text-transform: uppercase; color: #cbd5e1;
+      text-align: center;
     }
 
+    /* Fullscreen Embedded Game Container */
     .hub-frame-wrap {
-      position: fixed; inset: 0; z-index: 50; display: none; flex-direction: column;
-      background: #090a0d;
+      position: fixed; inset: 0; z-index: 50; display: none;
+      width: 100%; height: 100%; background: #090a0d;
     }
-    .hub-frame-wrap.open { display: flex; }
-    .hub-frame-wrap iframe {
-      width: 100%; height: 100%; border: none; flex: 1 1 auto;
-    }
+    .hub-frame-wrap.open { display: block; }
+    #gameFrame { width: 100%; height: 100%; border: none; display: block; }
 
+    /* Modal */
     .modal-backdrop {
-      position: fixed; inset: 0; z-index: 200; background: rgba(0,0,0,0.82);
+      position: fixed; inset: 0; z-index: 150; background: rgba(0,0,0,0.82);
       display: none; align-items: center; justify-content: center; padding: 16px;
     }
     .modal-backdrop.open { display: flex; }
     .modal-card {
-      width: 100%; max-width: 356px; max-height: 88vh; overflow-y: auto;
-      background: #14161c; border: 2px solid rgba(250,204,21,0.55);
-      border-radius: 18px; padding: 18px; text-align: left;
+      width: 100%; max-width: 340px; background: #14161c;
+      border: 2px solid rgba(250,204,21,0.55); border-radius: 18px;
+      padding: 18px; text-align: center;
     }
-    .modal-title {
-      font-size: 18px; font-weight: 900; letter-spacing: 0.06em;
-      color: #facc15; text-transform: uppercase; text-align: center; margin-bottom: 10px;
-    }
-    .modal-text { font-size: 12px; color: #cbd5e1; line-height: 1.5; margin: 0 0 10px; }
-    .rank-list {
-      display: flex; flex-direction: column; gap: 5px; margin: 8px 0 14px;
-    }
-    .rank-row {
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 6px 10px; border-radius: 8px;
-      background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
-      font-size: 11px; font-weight: 800; color: #e2e8f0;
-    }
-    .rank-row b { color: #fde047; }
+    .modal-title { font-size: 18px; font-weight: 900; letter-spacing: 0.06em; color: #facc15; margin-bottom: 10px; text-transform: uppercase; }
+    .modal-body { font-size: 12px; color: #cbd5e1; line-height: 1.5; text-align: left; margin-bottom: 14px; }
     .modal-btn {
-      width: 100%; min-height: 46px; border-radius: 11px; border: none;
-      background: linear-gradient(180deg, #10b981, #047857);
-      color: #fff; font-size: 13px; font-weight: 900; text-transform: uppercase; cursor: pointer;
+      width: 100%; min-height: 44px; border-radius: 11px; border: none;
+      background: linear-gradient(180deg, #10b981, #047857); color: #fff;
+      font-size: 13px; font-weight: 900; text-transform: uppercase; cursor: pointer;
     }
   </style>
 </head>
@@ -183,7 +157,7 @@
   <button id="hubFsBtn" class="hub-fs-btn" title="Fullscreen">⛶</button>
 
   <div id="hubSplash" class="splash">
-    <button id="enterHubBtn" class="splash-btn" aria-label="Enter Selected Game">
+    <button id="enterHubBtn" class="splash-btn" aria-label="Enter Celadon Casino">
       <div class="splash-ring"></div>
       R
     </button>
@@ -191,17 +165,17 @@
 
     <div class="hub-bank-row">
       <div id="hubBankPill" class="hub-bank-pill">BANKROLL: ₽10,000</div>
-      <button id="hubInfoBtn" class="hub-info-btn" title="How it works">i</button>
+      <button id="hubInfoBtn" class="hub-info-btn" title="About Hub">i</button>
     </div>
 
     <div class="hub-rank-wrap">
-      <div id="hubRankLabel" class="hub-rank-label">GRUNT • 0% TO EXECUTIVE</div>
+      <div id="hubRankLabel" class="hub-rank-lbl">GRUNT • 20% TO EXECUTIVE</div>
       <div class="hub-rank-bar"><div id="hubRankFill" class="hub-rank-fill"></div></div>
     </div>
 
     <div class="game-section-lbl">Shared Bankroll Games</div>
     <div class="game-grid three">
-      <button id="optJack" class="game-opt active" data-game="jack">
+      <button id="optJack" class="game-opt selected" data-game="jack">
         <span class="game-mini-info" data-info="jack">i</span>
         <span class="game-opt-name">PokéJack</span>
         <span class="game-opt-sub">Blackjack</span>
@@ -239,11 +213,10 @@
     <iframe id="gameFrame" title="Celadon Casino Game"></iframe>
   </div>
 
-  <!-- Info Modal -->
   <div id="hubInfoModal" class="modal-backdrop">
     <div class="modal-card">
-      <div id="infoModalTitle" class="modal-title">How It Works</div>
-      <div id="infoModalBody"></div>
+      <div id="infoModalTitle" class="modal-title">Celadon Casino</div>
+      <div id="infoModalBody" class="modal-body"></div>
       <button id="closeHubInfoBtn" class="modal-btn">Got It</button>
     </div>
   </div>
@@ -253,16 +226,10 @@
       'use strict';
       const el = (id) => document.getElementById(id);
       const BANK_KEY = 'celadon_unified_balance_v1';
-      let selectedGame = 'jack';
 
-      const GAME_INFO = {
-        jack: { title: 'PokéJack — Blackjack', desc: 'Beat the dealer to 21 without busting. Uses your shared Celadon Casino bankroll directly.' },
-        slots: { title: 'PokéSlots — 3-Reel Slots', desc: 'Spin Pokéball reels, chase the progressive Gold Jackpot, and trigger Team Rocket bonus events. Uses your shared bankroll.' },
-        draw: { title: 'PokéDraw — Video Poker', desc: 'Jacks or Better 5-card draw with a built-in PokéDex advisor. Hold cards and draw to win up to 250×.' },
-        scat: { title: 'PokéScat — Scat (31)', desc: 'Tournament-style card game against Jessie, James & Giovanni. Win the set to earn a shared bankroll prize: Easy +₽10K • Normal +₽25K • Boss +₽50K.' },
-        holdem: { title: "PokéHold'em — Texas Hold'em", desc: "6-Max No-Limit Hold'em tournament with escalating blinds against 5 Team Rocket opponents. Win the table to earn Easy +₽10K • Normal +₽25K • Boss +₽50K." }
-      };
-
+      // ─────────────────────────────────────────────
+      // 1. POKÉJACK (Persistent Win/Lose tags + Color-Coded Advisor + Last Result Box)
+      // ─────────────────────────────────────────────
       const BLACKJACK_HTML = `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -328,6 +295,17 @@
     .hand-slot { display:flex; flex-direction:column; align-items:center; gap:4px; padding:4px 6px; border-radius:12px; border:1px solid transparent; }
     .hand-slot.active { border-color:rgba(250,204,21,0.75); background:rgba(250,204,21,0.08); }
     .hand-meta { display:flex; align-items:center; gap:6px; font-size:11px; font-weight:900; }
+    .result-badge { padding:2px 7px; border-radius:9999px; font-size:9.5px; font-weight:900; text-transform:uppercase; }
+    .result-badge.win { background:#10b981; color:#fff; }
+    .result-badge.lose { background:#dc2626; color:#fff; }
+    .result-badge.push { background:#475569; color:#fff; }
+    .result-badge.bj { background:#facc15; color:#111; }
+    .last-result-box { width:100%; max-width:340px; padding:6px 12px; border-radius:10px; border:1.5px solid rgba(255,255,255,0.16); background:rgba(9,10,14,0.9); font-size:11.5px; font-weight:900; text-align:center; color:#cbd5e1; letter-spacing:0.03em; flex-shrink:0; }
+    .last-result-box.hidden { display:none; }
+    .last-result-box.win { border-color:#34d399; background:rgba(6,78,59,0.78); color:#6ee7b7; }
+    .last-result-box.lose { border-color:#ef4444; background:rgba(127,29,29,0.78); color:#fca5a5; }
+    .last-result-box.push { border-color:#94a3b8; background:rgba(51,65,85,0.82); color:#e2e8f0; }
+    .last-result-box.bj { border-color:#fde047; background:rgba(113,63,18,0.85); color:#fde047; }
     .table-chips-rack { display:flex; align-items:flex-end; justify-content:center; gap:10px; min-height:36px; padding:2px 8px; pointer-events:none; }
     .chip-tower { display:flex; flex-direction:column; align-items:center; }
     .chip-stack { position:relative; width:26px; height:22px; }
@@ -439,6 +417,7 @@
       </section>
       <section class="player-zone">
         <div id="handsWrap" class="hands-wrap"></div>
+        <div id="lastResultBox" class="last-result-box hidden"></div>
         <div id="tableChipsRack" class="table-chips-rack"></div>
         <div id="promptPill" class="prompt-pill">Place your bet to challenge Giovanni</div>
       </section>
@@ -552,6 +531,14 @@
         bj: () => { playTone(523,0.09,'triangle',0.09); setTimeout(() => playTone(659,0.09,'triangle',0.09), 80); setTimeout(() => playTone(784,0.2,'triangle',0.1), 160); },
         lose: () => playTone(190,0.18,'sawtooth',0.06)
       };
+      function showLastResult(text, cls) {
+        const b = el('lastResultBox');
+        b.textContent = text;
+        b.className = 'last-result-box ' + cls;
+      }
+      function hideLastResult() {
+        el('lastResultBox').className = 'last-result-box hidden';
+      }
       function saveState() {
         try {
           localStorage.setItem(BANK_KEY, String(Math.floor(state.balance)));
@@ -620,7 +607,8 @@
           const row = document.createElement('div'); row.className = 'cards-row';
           h.cards.forEach((c, ci) => row.appendChild(makeCardEl(c, false, popLast && hi === state.activeHandIdx && ci === h.cards.length - 1)));
           const meta = document.createElement('div'); meta.className = 'hand-meta';
-          meta.innerHTML = '<span class="score-pill">' + evalHand(h.cards).total + '</span><span style="color:#fde047;">₽' + h.bet.toLocaleString() + '</span>';
+          const badge = h.result ? '<span class="result-badge ' + h.resultCls + '">' + h.result + '</span>' : '';
+          meta.innerHTML = '<span class="score-pill">' + evalHand(h.cards).total + '</span>' + badge + '<span style="color:#fde047;">₽' + h.bet.toLocaleString() + '</span>';
           slot.appendChild(row); slot.appendChild(meta); wrap.appendChild(slot);
         });
       }
@@ -630,18 +618,24 @@
         const tc = computeTrueCount(), tcPill = el('tcPill');
         tcPill.textContent = 'TC ' + (tc >= 0 ? '+' : '') + tc.toFixed(1);
         tcPill.className = 'tc-pill' + (tc >= 2 ? ' hot' : tc <= -2 ? ' cold' : '');
+        const recEl = el('advRec');
         if (state.phase !== 'playing' || !state.playerHands[state.activeHandIdx] || !state.dealerCards[0]) {
-          el('advRec').textContent = state.phase === 'betting' ? 'PLACE BET' : 'WAITING';
+          recEl.textContent = state.phase === 'betting' ? 'PLACE BET' : 'WAITING';
+          recEl.style.background = 'rgba(255,255,255,0.1)'; recEl.style.color = '#fff';
           ['advBust','advGood','advDlrBust','advWin'].forEach(id => el(id).textContent = '--%'); return;
         }
         const hand = state.playerHands[state.activeHandIdx], ev = evalHand(hand.cards), totalCards = state.shoe.length || 1;
         let bust = 0, good = 0; for (const c of state.shoe) { const nv = evalHand(hand.cards.concat([c])).total; if (nv > 21) bust++; else if (nv >= 17) good++; }
         const upVal = cardVal(state.dealerCards[0]), dlrBust = upVal >= 2 && upVal <= 6 ? 40 : (upVal >= 10 || upVal === 11 ? 21 : 26);
-        el('advBust').textContent = Math.round((bust / totalCards) * 100) + '%';
-        el('advGood').textContent = Math.round((good / totalCards) * 100) + '%';
-        el('advDlrBust').textContent = dlrBust + '%';
-        el('advWin').textContent = Math.max(15, Math.min(82, Math.round(50 + (ev.total >= 17 ? 12 : -8) + (dlrBust - 28) * 0.7))) + '%';
-        el('advRec').textContent = ev.total >= 17 ? 'STAND' : (ev.total <= 11 ? 'HIT' : (upVal <= 6 ? 'STAND' : 'HIT'));
+        const bustPct = Math.round((bust / totalCards) * 100), goodPct = Math.round((good / totalCards) * 100), winPct = Math.max(15, Math.min(82, Math.round(50 + (ev.total >= 17 ? 12 : -8) + (dlrBust - 28) * 0.7)));
+        el('advBust').textContent = bustPct + '%'; el('advBust').style.color = bustPct > 45 ? '#ef4444' : (bustPct > 20 ? '#facc15' : '#34d399');
+        el('advGood').textContent = goodPct + '%'; el('advGood').style.color = goodPct >= 35 ? '#34d399' : '#fbbf24';
+        el('advDlrBust').textContent = dlrBust + '%'; el('advDlrBust').style.color = dlrBust >= 35 ? '#34d399' : '#fbbf24';
+        el('advWin').textContent = winPct + '%'; el('advWin').style.color = winPct >= 52 ? '#34d399' : (winPct >= 42 ? '#60a5fa' : '#f87171');
+        const rec = ev.total >= 17 ? 'STAND' : (ev.total <= 11 ? 'HIT' : (upVal <= 6 ? 'STAND' : 'HIT'));
+        recEl.textContent = rec;
+        recEl.style.background = rec === 'STAND' ? '#dc2626' : '#10b981';
+        recEl.style.color = '#fff';
       }
       function syncControls() {
         const isBet = state.phase === 'betting', isPlay = state.phase === 'playing', isOver = state.phase === 'over';
@@ -664,8 +658,9 @@
       function triggerWinConfetti(count=20) { const colors = ['#facc15','#34d399','#ef4444','#60a5fa','#fff'], layer = el('fxLayer'); for (let i = 0; i < count; i++) { const c = document.createElement('div'); c.className = 'confetti'; c.style.left = '50%'; c.style.top = '45%'; c.style.background = colors[i % colors.length]; c.style.setProperty('--dx', ((Math.random() - 0.5) * 260) + 'px'); c.style.setProperty('--dy', ((Math.random() - 0.25) * 280) + 'px'); layer.appendChild(c); setTimeout(() => c.remove(), 1200); } }
       async function startRound() {
         if (state.currentBet <= 0 || state.isAnimating) return;
+        hideLastResult();
         state.isAnimating = true; state.lastBet = state.currentBet; state.phase = 'playing'; state.dealerCards = []; state.dealerHoleHidden = true;
-        state.playerHands = [{ cards:[], bet:state.currentBet, isSplit:false, done:false }]; state.activeHandIdx = 0; el('dealerMsg').textContent = 'Dealing...'; syncControls();
+        state.playerHands = [{ cards:[], bet:state.currentBet, isSplit:false, done:false, result:'', resultCls:'' }]; state.activeHandIdx = 0; el('dealerMsg').textContent = 'Dealing...'; syncControls();
         state.playerHands[0].cards.push(drawCard()); renderPlayer(true); AudioFX.card(); await sleep(150);
         state.dealerCards.push(drawCard()); renderDealer(true); AudioFX.card(); await sleep(150);
         state.playerHands[0].cards.push(drawCard()); renderPlayer(true); AudioFX.card(); await sleep(150);
@@ -687,7 +682,7 @@
       async function playerSplit() {
         const h = state.playerHands[state.activeHandIdx]; if (!h || h.cards.length !== 2 || state.balance < h.bet || state.playerHands.length >= 2) return;
         state.isAnimating = true; state.balance -= h.bet; const c2 = h.cards.pop(); h.isSplit = true;
-        const h2 = { cards:[c2], bet:h.bet, isSplit:true, done:false }; h.cards.push(drawCard()); h2.cards.push(drawCard()); state.playerHands.push(h2);
+        const h2 = { cards:[c2], bet:h.bet, isSplit:true, done:false, result:'', resultCls:'' }; h.cards.push(drawCard()); h2.cards.push(drawCard()); state.playerHands.push(h2);
         state.currentBet = state.playerHands.reduce((a, b) => a + b.bet, 0); updateBankroll(); renderPlayer(true); AudioFX.card(); await sleep(200); state.isAnimating = false; syncControls();
       }
       async function advanceHand() { if (state.activeHandIdx + 1 < state.playerHands.length) { state.activeHandIdx++; renderPlayer(); syncControls(); return; } await dealerTurn(); }
@@ -701,25 +696,27 @@
         let totalWagered = 0, totalReturned = 0, gotBJ = false;
         for (const h of state.playerHands) {
           totalWagered += h.bet; const pTotal = evalHand(h.cards).total, pBJ = !h.isSplit && isBJ(h.cards);
-          if (pTotal > 21) continue;
-          if (pBJ && !dBJ) { totalReturned += Math.floor(h.bet * 2.5); gotBJ = true; }
-          else if (dBJ && !pBJ) continue;
-          else if (dTotal > 21 || pTotal > dTotal) totalReturned += h.bet * 2;
-          else if (pTotal === dTotal) totalReturned += h.bet;
+          if (pTotal > 21) { h.result = 'BUST'; h.resultCls = 'lose'; continue; }
+          if (pBJ && !dBJ) { totalReturned += Math.floor(h.bet * 2.5); gotBJ = true; h.result = 'BLACKJACK'; h.resultCls = 'bj'; }
+          else if (dBJ && !pBJ) { h.result = 'LOSE'; h.resultCls = 'lose'; continue; }
+          else if (dTotal > 21 || pTotal > dTotal) { totalReturned += h.bet * 2; h.result = 'WIN'; h.resultCls = 'win'; }
+          else if (pTotal === dTotal) { totalReturned += h.bet; h.result = 'PUSH'; h.resultCls = 'push'; }
+          else { h.result = 'LOSE'; h.resultCls = 'lose'; }
         }
         state.balance += totalReturned; const net = totalReturned - totalWagered; state.currentBet = 0; state.phase = 'over';
+        renderPlayer();
         if (net > 0) {
           state.stats.wins++; state.stats.streak++; if (state.stats.streak > state.stats.best) state.stats.best = state.stats.streak;
-          if (gotBJ) { state.stats.bjs++; AudioFX.bj(); flashEdge('bj'); triggerWinConfetti(34); triggerCoinPop('BLACKJACK! +₽' + net.toLocaleString(), 'bj'); el('dealerMsg').textContent = 'Impressive... Blackjack!'; }
-          else { AudioFX.win(); flashEdge('win'); triggerWinConfetti(20); triggerCoinPop('+₽' + net.toLocaleString(), 'win'); el('dealerMsg').textContent = dTotal > 21 ? 'Dealer busted!' : 'You won this hand.'; }
-        } else if (net < 0) { state.stats.losses++; state.stats.streak = 0; AudioFX.lose(); flashEdge('lose'); triggerCoinPop('-₽' + Math.abs(net).toLocaleString(), 'lose'); el('dealerMsg').textContent = dBJ ? 'Dealer Blackjack!' : 'The house wins.'; }
-        else { state.stats.pushes++; triggerCoinPop('PUSH', 'push'); el('dealerMsg').textContent = 'A draw...'; }
+          if (gotBJ) { state.stats.bjs++; AudioFX.bj(); flashEdge('bj'); triggerWinConfetti(34); triggerCoinPop('BLACKJACK! +₽' + net.toLocaleString(), 'bj'); showLastResult('BLACKJACK! +₽' + net.toLocaleString(), 'bj'); el('dealerMsg').textContent = 'Impressive... Blackjack!'; }
+          else { AudioFX.win(); flashEdge('win'); triggerWinConfetti(20); triggerCoinPop('+₽' + net.toLocaleString(), 'win'); showLastResult('WIN +₽' + net.toLocaleString(), 'win'); el('dealerMsg').textContent = dTotal > 21 ? 'Dealer busted!' : 'You won this hand.'; }
+        } else if (net < 0) { state.stats.losses++; state.stats.streak = 0; AudioFX.lose(); flashEdge('lose'); triggerCoinPop('-₽' + Math.abs(net).toLocaleString(), 'lose'); showLastResult('LOSE -₽' + Math.abs(net).toLocaleString(), 'lose'); el('dealerMsg').textContent = dBJ ? 'Dealer Blackjack!' : 'The house wins.'; }
+        else { state.stats.pushes++; triggerCoinPop('PUSH', 'push'); showLastResult('PUSH — Bet Returned', 'push'); el('dealerMsg').textContent = 'A draw...'; }
         updateBankroll(); saveState(); syncControls();
         if (state.balance <= 0) setTimeout(() => { el('bkWins').textContent = state.stats.wins; el('bkLosses').textContent = state.stats.losses; el('bkBJs').textContent = state.stats.bjs; el('bkBest').textContent = state.stats.best; el('bankruptModal').classList.add('open'); }, 600);
       }
       function addChip(val) { if (state.phase !== 'betting' || state.balance < val) return; state.balance -= val; state.currentBet += val; AudioFX.chip(); updateBankroll(); syncControls(); }
       function clearBet() { if (state.phase !== 'betting') return; state.balance += state.currentBet; state.currentBet = 0; updateBankroll(); syncControls(); }
-      function resetAll() { state.balance = 10000; state.currentBet = 0; state.lastBet = 0; state.dealerCards = []; state.playerHands = []; state.phase = 'betting'; state.stats = { wins:0, losses:0, pushes:0, bjs:0, streak:0, best:0 }; buildShoe(); el('bankruptModal').classList.remove('open'); el('statsModal').classList.remove('open'); renderDealer(); renderPlayer(); updateBankroll(); saveState(); syncControls(); }
+      function resetAll() { hideLastResult(); state.balance = 10000; state.currentBet = 0; state.lastBet = 0; state.dealerCards = []; state.playerHands = []; state.phase = 'betting'; state.stats = { wins:0, losses:0, pushes:0, bjs:0, streak:0, best:0 }; buildShoe(); el('bankruptModal').classList.remove('open'); el('statsModal').classList.remove('open'); renderDealer(); renderPlayer(); updateBankroll(); saveState(); syncControls(); }
       function init() {
         loadState(); buildShoe(); document.body.classList.toggle('shiny', state.shiny);
         el('oddsBtn').classList.toggle('active', state.showOdds); el('soundBtn').textContent = state.sound ? '🔊' : '🔇';
@@ -731,8 +728,8 @@
         el('maxBtn').addEventListener('click', () => { if (state.balance > 0) addChip(state.balance); });
         el('dealBtn').addEventListener('click', startRound); el('hitBtn').addEventListener('click', playerHit); el('standBtn').addEventListener('click', playerStand);
         el('doubleBtn').addEventListener('click', playerDouble); el('splitBtn').addEventListener('click', playerSplit);
-        el('rebetBtn').addEventListener('click', () => { if (state.balance >= state.lastBet && state.lastBet > 0) { state.phase = 'betting'; state.dealerCards = []; state.playerHands = []; renderDealer(); renderPlayer(); addChip(state.lastBet); startRound(); } });
-        el('changeBetBtn').addEventListener('click', () => { state.phase = 'betting'; state.dealerCards = []; state.playerHands = []; el('dealerMsg').textContent = 'Ready to deal...'; renderDealer(); renderPlayer(); syncControls(); });
+        el('rebetBtn').addEventListener('click', () => { if (state.balance >= state.lastBet && state.lastBet > 0) { hideLastResult(); state.phase = 'betting'; state.dealerCards = []; state.playerHands = []; renderDealer(); renderPlayer(); addChip(state.lastBet); startRound(); } });
+        el('changeBetBtn').addEventListener('click', () => { hideLastResult(); state.phase = 'betting'; state.dealerCards = []; state.playerHands = []; el('dealerMsg').textContent = 'Ready to deal...'; renderDealer(); renderPlayer(); syncControls(); });
         el('oddsBtn').addEventListener('click', () => { state.showOdds = !state.showOdds; el('oddsBtn').classList.toggle('active', state.showOdds); updateAdvisor(); saveState(); });
         el('shinyBtn').addEventListener('click', () => { state.shiny = !state.shiny; document.body.classList.toggle('shiny', state.shiny); saveState(); });
         el('soundBtn').addEventListener('click', () => { state.sound = !state.sound; el('soundBtn').textContent = state.sound ? '🔊' : '🔇'; saveState(); });
@@ -748,6 +745,9 @@
 </body>
 </html>`;
 
+      // ─────────────────────────────────────────────
+      // 2. POKÉSLOTS (Full untrimmed + Jackpot/Cabinet/ResultBox spacing fixed)
+      // ─────────────────────────────────────────────
       const SLOTS_HTML = `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -783,12 +783,12 @@
     .top-actions { display:flex; align-items:center; gap:4px; flex-shrink:0; }
     .icon-btn { height:30px; min-width:30px; padding:0 7px; border-radius:8px; border:1px solid rgba(255,255,255,0.16); background:rgba(255,255,255,0.06); color:#f8fafc; font-size:11px; font-weight:800; display:inline-flex; align-items:center; justify-content:center; cursor:pointer; }
     .icon-btn.hub-btn { border-color:rgba(239,68,68,0.55); background:rgba(239,68,68,0.16); color:#fca5a5; }
-    .table-body { position:relative; z-index:5; flex:1 1 auto; min-height:0; display:flex; flex-direction:column; justify-content:space-between; align-items:center; padding:8px max(12px,env(safe-area-inset-right)) 4px max(12px,env(safe-area-inset-left)); overflow:hidden; }
+    .table-body { position:relative; z-index:5; flex:1 1 auto; min-height:0; display:flex; flex-direction:column; justify-content:space-between; align-items:center; padding:8px max(12px,env(safe-area-inset-right)) 8px max(12px,env(safe-area-inset-left)); gap:8px; overflow-y:auto; }
     .mini-pay-bar { width:100%; max-width:400px; display:flex; align-items:center; justify-content:space-between; gap:4px; padding:5px 10px; border-radius:10px; background:var(--panel); border:1px solid rgba(250,204,21,0.28); font-size:10px; font-weight:900; color:#cbd5e1; flex-shrink:0; cursor:pointer; }
     .mini-pay-item { display:inline-flex; align-items:center; gap:3px; white-space:nowrap; }
     .mini-pay-item b { color:#fde047; }
-    .slot-stage { width:100%; max-width:400px; flex:1 1 auto; min-height:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; }
-    .cabinet { width:100%; background:linear-gradient(180deg,#1e2028 0%,#101216 100%); border:3px solid #facc15; border-radius:22px; padding:12px 12px 14px; box-shadow:0 14px 34px rgba(0,0,0,0.72),inset 0 0 0 2px rgba(127,29,29,0.85),0 0 24px rgba(250,204,21,0.16); position:relative; transition:box-shadow 0.25s ease,border-color 0.25s ease; }
+    .slot-stage { width:100%; max-width:400px; flex:0 0 auto; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; margin:4px 0; }
+    .cabinet { width:100%; background:linear-gradient(180deg,#1e2028 0%,#101216 100%); border:3px solid #facc15; border-radius:20px; padding:10px 10px 12px; box-shadow:0 12px 28px rgba(0,0,0,0.72),inset 0 0 0 2px rgba(127,29,29,0.85),0 0 20px rgba(250,204,21,0.16); position:relative; flex-shrink:0; transition:box-shadow 0.25s ease,border-color 0.25s ease; }
     .cabinet.anticipation { border-color:#c084fc; box-shadow:0 14px 34px rgba(0,0,0,0.72),0 0 36px rgba(192,132,252,0.65); }
     .cabinet.win-glow { border-color:#34d399; box-shadow:0 14px 34px rgba(0,0,0,0.72),0 0 36px rgba(52,211,153,0.6); }
     .cabinet.jackpot-glow { border-color:#fde047; box-shadow:0 14px 34px rgba(0,0,0,0.72),0 0 50px rgba(250,204,21,0.9); animation:cabPulse 0.45s infinite alternate ease-in-out; }
@@ -807,35 +807,40 @@
     .reel.respin-selectable { cursor:pointer; border-color:#facc15; box-shadow:inset 0 0 22px rgba(250,204,21,0.45),0 0 12px rgba(250,204,21,0.5); }
     .respin-tag { position:absolute; bottom:6px; left:50%; transform:translateX(-50%); padding:2px 8px; border-radius:9999px; background:#facc15; color:#111; font-size:9px; font-weight:900; z-index:8; display:none; }
     .reel.respin-selectable .respin-tag { display:block; }
-    .respin-skip-btn { padding:6px 16px; border-radius:9999px; background:#334155; border:1.5px solid #cbd5e1; color:#fff; font-size:11px; font-weight:900; text-transform:uppercase; cursor:pointer; }
+    .respin-skip-btn { padding:6px 16px; border-radius:9999px; background:#334155; border:1.5px solid #cbd5e1; color:#fff; font-size:11px; font-weight:900; text-transform:uppercase; cursor:pointer; flex-shrink:0; }
     .respin-skip-btn.hidden { display:none; }
-    .cabinet-marquee { display:flex; align-items:center; justify-content:space-between; padding:4px 10px; margin-bottom:10px; border-radius:10px; background:linear-gradient(90deg,rgba(127,29,29,0.55),rgba(24,24,27,0.9),rgba(127,29,29,0.55)); border:1px solid rgba(250,204,21,0.35); font-size:10px; font-weight:900; letter-spacing:0.14em; color:#fde047; text-transform:uppercase; }
+    .cabinet-marquee { display:flex; align-items:center; justify-content:space-between; padding:4px 10px; margin-bottom:8px; border-radius:10px; background:linear-gradient(90deg,rgba(127,29,29,0.55),rgba(24,24,27,0.9),rgba(127,29,29,0.55)); border:1px solid rgba(250,204,21,0.35); font-size:10px; font-weight:900; letter-spacing:0.14em; color:#fde047; text-transform:uppercase; }
     .marquee-lights { display:flex; gap:5px; }
     .light-dot { width:7px; height:7px; border-radius:9999px; background:#ef4444; animation:blinkDot 1.2s infinite alternate; }
     .light-dot:nth-child(2) { background:#facc15; animation-delay:0.4s; }
     .light-dot:nth-child(3) { background:#34d399; animation-delay:0.8s; }
     @keyframes blinkDot { from{opacity:0.4;} to{opacity:1;} }
-    .reels-viewport { position:relative; display:grid; grid-template-columns:repeat(3,1fr); gap:8px; padding:10px; border-radius:14px; background:#07080a; border:2px solid rgba(255,255,255,0.12); box-shadow:inset 0 0 24px rgba(0,0,0,0.95); }
+    .reels-viewport { position:relative; display:grid; grid-template-columns:repeat(3,1fr); gap:8px; padding:8px; border-radius:14px; background:#07080a; border:2px solid rgba(255,255,255,0.12); box-shadow:inset 0 0 24px rgba(0,0,0,0.95); }
     .payline-bar { position:absolute; left:-6px; right:-6px; top:50%; transform:translateY(-50%); height:4px; background:linear-gradient(90deg,#facc15,rgba(250,204,21,0.22),#facc15); pointer-events:none; z-index:4; border-radius:9999px; }
     .payline-arrow { position:absolute; top:50%; transform:translateY(-50%); width:0; height:0; z-index:6; pointer-events:none; }
     .payline-arrow.left { left:-8px; border-top:9px solid transparent; border-bottom:9px solid transparent; border-left:12px solid #facc15; }
     .payline-arrow.right { right:-8px; border-top:9px solid transparent; border-bottom:9px solid transparent; border-right:12px solid #facc15; }
-    .reel { position:relative; height:156px; border-radius:10px; overflow:hidden; background:linear-gradient(180deg,#0d0f14 0%,#1c1f29 50%,#0d0f14 100%); border:1.5px solid rgba(255,255,255,0.1); display:flex; flex-direction:column; align-items:center; justify-content:center; }
+    .reel { position:relative; height:124px; border-radius:10px; overflow:hidden; background:linear-gradient(180deg,#0d0f14 0%,#1c1f29 50%,#0d0f14 100%); border:1.5px solid rgba(255,255,255,0.1); display:flex; flex-direction:column; align-items:center; justify-content:center; }
     .reel.anticipating { border-color:#c084fc; box-shadow:inset 0 0 22px rgba(192,132,252,0.55); }
-    .reel-symbol { position:relative; z-index:2; width:82px; height:82px; display:flex; align-items:center; justify-content:center; }
+    .reel-symbol { position:relative; z-index:2; width:72px; height:72px; display:flex; align-items:center; justify-content:center; }
     .reel-symbol.spinning { filter:blur(1.4px); transform:scale(0.92); }
     .reel-symbol.stop-bounce { animation:reelBounce 0.24s cubic-bezier(0.22,1,0.36,1); }
     @keyframes reelBounce { 0%{transform:translateY(-18px) scale(0.95);} 55%{transform:translateY(7px) scale(1.04);} 100%{transform:translateY(0) scale(1);} }
     .reel-symbol.win-hit { animation:winSymbolPulse 0.55s infinite alternate ease-in-out; }
     @keyframes winSymbolPulse { from{transform:scale(1);} to{transform:scale(1.12);} }
-    .reel-peek { position:absolute; left:50%; transform:translateX(-50%) scale(0.62); width:72px; height:72px; opacity:0.22; pointer-events:none; z-index:1; }
-    .reel-peek.top { top:-22px; }
-    .reel-peek.bot { bottom:-22px; }
-    .result-pill { padding:6px 16px; border-radius:9999px; background:rgba(9,10,14,0.88); border:1px solid rgba(255,255,255,0.16); font-size:12px; font-weight:900; color:#f8fafc; text-align:center; min-height:30px; display:inline-flex; align-items:center; justify-content:center; }
+    .reel-peek { position:absolute; left:50%; transform:translateX(-50%) scale(0.56); width:64px; height:64px; opacity:0.22; pointer-events:none; z-index:1; }
+    .reel-peek.top { top:-24px; }
+    .reel-peek.bot { bottom:-24px; }
+    .result-pill { padding:5px 14px; border-radius:9999px; background:rgba(9,10,14,0.88); border:1px solid rgba(255,255,255,0.16); font-size:11.5px; font-weight:900; color:#f8fafc; text-align:center; min-height:28px; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0; }
     .result-pill.win { border-color:#34d399; color:#6ee7b7; background:rgba(6,78,59,0.55); }
     .result-pill.jackpot { border-color:#fde047; color:#fde047; background:rgba(113,63,18,0.75); }
     .result-pill.lose { border-color:rgba(239,68,68,0.5); color:#fca5a5; }
-    .table-chips-rack { display:flex; align-items:flex-end; justify-content:center; gap:10px; min-height:34px; padding:2px 8px; pointer-events:none; flex-shrink:0; }
+    .last-result-box { width:100%; max-width:400px; padding:6px 12px; border-radius:10px; border:1.5px solid rgba(255,255,255,0.16); background:rgba(9,10,14,0.9); font-size:11.5px; font-weight:900; text-align:center; color:#cbd5e1; letter-spacing:0.03em; flex-shrink:0; margin:2px auto 6px; position:relative; z-index:8; }
+    .last-result-box.hidden { display:none; }
+    .last-result-box.win { border-color:#34d399; background:rgba(6,78,59,0.78); color:#6ee7b7; }
+    .last-result-box.lose { border-color:#ef4444; background:rgba(127,29,29,0.78); color:#fca5a5; }
+    .last-result-box.jackpot { border-color:#fde047; background:rgba(113,63,18,0.85); color:#fde047; }
+    .table-chips-rack { display:flex; align-items:flex-end; justify-content:center; gap:10px; min-height:38px; padding:6px 8px 2px; pointer-events:none; flex-shrink:0; position:relative; z-index:4; }
     .chip-tower { display:flex; flex-direction:column; align-items:center; }
     .chip-stack { position:relative; width:26px; height:22px; }
     .mini-chip { position:absolute; left:0; width:26px; height:9px; border-radius:50%; border:1.5px solid #fff; }
@@ -950,6 +955,7 @@
         <button id="respinSkipBtn" class="respin-skip-btn hidden">Skip / Keep Current Reels</button>
         <div id="resultPill" class="result-pill">Place your bet &amp; tap SPIN!</div>
       </section>
+      <div id="lastResultBox" class="last-result-box hidden"></div>
       <div id="tableChipsRack" class="table-chips-rack"></div>
     </main>
     <footer class="footer">
@@ -1007,6 +1013,8 @@
       const TOTAL_WEIGHT = BALLS.reduce((s, b) => s + b.weight, 0);
       const state = { balance:10000, currentBet:100, jackpotPool:BASE_JACKPOT, isSpinning:false, awaitingRespinChoice:false, pendingBet:0, reels:[0,0,0], shiny:false, sound:true, stats:{spins:0,wins:0,jackpots:0,eventsTriggered:0,bigWin:0,streak:0,best:0} };
       let audioCtx = null;
+      function showLastResult(text, cls) { const b = el('lastResultBox'); b.textContent = text; b.className = 'last-result-box ' + cls; }
+      function hideLastResult() { el('lastResultBox').className = 'last-result-box hidden'; }
       function playTone(freq, dur=0.08, type='sine', vol=0.07, delay=0) { if (!state.sound) return; try { if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)(); if (audioCtx.state === 'suspended') audioCtx.resume(); const now = audioCtx.currentTime + delay, osc = audioCtx.createOscillator(), gain = audioCtx.createGain(); osc.type = type; osc.frequency.setValueAtTime(freq, now); gain.gain.setValueAtTime(vol, now); gain.gain.exponentialRampToValueAtTime(0.001, now + dur); osc.connect(gain); gain.connect(audioCtx.destination); osc.start(now); osc.stop(now + dur); } catch (_) {} }
       const AudioFX = { chip:()=>playTone(680,0.06,'triangle',0.08), tick:()=>playTone(420,0.03,'square',0.025), stop:()=>playTone(180,0.09,'triangle',0.09), anticipation:()=>{playTone(520,0.12,'sine',0.07,0);playTone(640,0.14,'sine',0.08,0.1);}, win:()=>{playTone(523,0.09,'triangle',0.08,0);playTone(659,0.14,'triangle',0.09,0.08);}, bigWin:()=>[523,659,784,1046].forEach((f,i)=>playTone(f,0.14,'triangle',0.09,i*0.07)), jackpot:()=>[523,659,784,1046,1318,1568].forEach((f,i)=>playTone(f,i===5?0.38:0.1,'triangle',0.11,i*0.065)), glitch:()=>[310,620,220,880].forEach((f,i)=>playTone(f,0.05,'sawtooth',0.07,i*0.05)), surge:()=>[440,554,659,880,1108].forEach((f,i)=>playTone(f,0.1,'triangle',0.09,i*0.055)), pity:()=>[392,494,587].forEach((f,i)=>playTone(f,0.12,'sine',0.08,i*0.08)), lose:()=>playTone(170,0.16,'sawtooth',0.05) };
       function saveState() { try { localStorage.setItem(BANK_KEY, String(Math.floor(state.balance))); localStorage.setItem(STORAGE_KEY, JSON.stringify({ jackpotPool:state.jackpotPool, stats:state.stats, shiny:state.shiny, sound:state.sound })); } catch (_) {} }
@@ -1045,6 +1053,7 @@
       }
       async function spinReels(isFreeSpin=false) {
         if (state.isSpinning || state.awaitingRespinChoice || (!isFreeSpin && (state.currentBet <= 0 || state.currentBet > state.balance))) return;
+        hideLastResult();
         const bet = isFreeSpin ? state.pendingBet : state.currentBet; state.pendingBet = bet; state.isSpinning = true;
         if (!isFreeSpin) { state.balance -= bet; hideEventBanner(); }
         state.stats.spins++; const cab = el('cabinet'); cab.className = 'cabinet';
@@ -1064,7 +1073,7 @@
         if (hitGoldJackpot) {
           el('sym2').innerHTML = GOLD_BALL.svg; ['sym0','sym1','sym2'].forEach(id => el(id).classList.add('win-hit'));
           const payout = state.jackpotPool; state.balance += payout; state.stats.wins++; state.stats.jackpots++; state.jackpotPool = BASE_JACKPOT;
-          cab.classList.add('jackpot-glow'); showEventBanner('🏆 GOLD POKÉBALL JACKPOT!', 'gold'); AudioFX.jackpot(); flashEdge('jackpot'); triggerConfetti(50); triggerCoinPop('GOLD JACKPOT! +₽' + payout.toLocaleString(), 'jackpot'); setResultPill('👑 ALL GOLD! Won ₽' + payout.toLocaleString() + '!', 'jackpot');
+          cab.classList.add('jackpot-glow'); showEventBanner('🏆 GOLD POKÉBALL JACKPOT!', 'gold'); AudioFX.jackpot(); flashEdge('jackpot'); triggerConfetti(50); triggerCoinPop('GOLD JACKPOT! +₽' + payout.toLocaleString(), 'jackpot'); setResultPill('👑 ALL GOLD! Won ₽' + payout.toLocaleString() + '!', 'jackpot'); showLastResult('GOLD JACKPOT! +₽' + payout.toLocaleString(), 'jackpot');
           state.isSpinning = false; saveState(); updateUI(); return;
         }
         state.reels[2] = final[2]; renderReel(2, final[2], 'stop-bounce'); await sleep(180);
@@ -1091,16 +1100,17 @@
           if (state.stats.streak > state.stats.best) state.stats.best = state.stats.streak; if (payout > state.stats.bigWin) state.stats.bigWin = payout;
           outcome.winIndices.forEach(i => el('sym' + i).classList.add('win-hit'));
           const note = bonusMult > 1 ? ' (2× SURGE!)' : '';
-          if (outcome.isMasterJackpot) { state.stats.jackpots++; cab.classList.add('jackpot-glow'); AudioFX.jackpot(); flashEdge('jackpot'); triggerConfetti(44); triggerCoinPop('JACKPOT! +₽' + payout.toLocaleString(), 'jackpot'); setResultPill('👑 ' + outcome.label + note, 'jackpot'); }
-          else { cab.classList.add('win-glow'); totalMult >= 10 ? AudioFX.bigWin() : AudioFX.win(); flashEdge('win'); triggerCoinPop('+₽' + payout.toLocaleString(), 'win'); setResultPill('✨ ' + outcome.label + note + ' — +₽' + payout.toLocaleString(), 'win'); }
+          if (outcome.isMasterJackpot) { state.stats.jackpots++; cab.classList.add('jackpot-glow'); AudioFX.jackpot(); flashEdge('jackpot'); triggerConfetti(44); triggerCoinPop('JACKPOT! +₽' + payout.toLocaleString(), 'jackpot'); setResultPill('👑 ' + outcome.label + note, 'jackpot'); showLastResult('JACKPOT! +₽' + payout.toLocaleString(), 'jackpot'); }
+          else { cab.classList.add('win-glow'); totalMult >= 10 ? AudioFX.bigWin() : AudioFX.win(); flashEdge('win'); triggerCoinPop('+₽' + payout.toLocaleString(), 'win'); setResultPill('✨ ' + outcome.label + note + ' — +₽' + payout.toLocaleString(), 'win'); showLastResult('WIN +₽' + payout.toLocaleString(), 'win'); }
         } else {
           const contrib = Math.floor(bet * 0.25); state.jackpotPool += contrib; state.stats.streak = 0; AudioFX.lose(); flashEdge('lose');
           setResultPill('No match — -₽' + bet.toLocaleString() + ' (+₽' + contrib.toLocaleString() + ' to Jackpot)', 'lose');
+          showLastResult('LOSE -₽' + bet.toLocaleString(), 'lose');
         }
         state.isSpinning = false; saveState(); updateUI();
         if (state.balance <= 0) setTimeout(() => el('bankruptModal').classList.add('open'), 600);
       }
-      function resetAll() { state.balance = 10000; state.currentBet = 100; state.jackpotPool = BASE_JACKPOT; state.awaitingRespinChoice = false; state.stats = { spins:0, wins:0, jackpots:0, eventsTriggered:0, bigWin:0, streak:0, best:0 }; el('cabinet').className = 'cabinet'; hideEventBanner(); el('bankruptModal').classList.remove('open'); el('statsModal').classList.remove('open'); setResultPill('Fresh ₽10,000! Tap SPIN.'); saveState(); updateUI(); }
+      function resetAll() { hideLastResult(); state.balance = 10000; state.currentBet = 100; state.jackpotPool = BASE_JACKPOT; state.awaitingRespinChoice = false; state.stats = { spins:0, wins:0, jackpots:0, eventsTriggered:0, bigWin:0, streak:0, best:0 }; el('cabinet').className = 'cabinet'; hideEventBanner(); el('bankruptModal').classList.remove('open'); el('statsModal').classList.remove('open'); setResultPill('Fresh ₽10,000! Tap SPIN.'); saveState(); updateUI(); }
       function init() {
         loadState(); buildPaytable(); document.body.classList.toggle('shiny', state.shiny); el('soundBtn').textContent = state.sound ? '🔊' : '🔇';
         state.currentBet = state.balance < 100 ? state.balance : 100; state.reels = [5,4,0]; renderReel(0,5); renderReel(1,4); renderReel(2,0); updateUI();
@@ -1129,6 +1139,9 @@
 </body>
 </html>`;
 
+      // ─────────────────────────────────────────────
+      // 3. POKÉDRAW (Full Jacks or Better + Advisor + Last Result Box)
+      // ─────────────────────────────────────────────
       const DRAW_HTML = `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -1167,7 +1180,7 @@
     .pg-item { display:flex; align-items:center; justify-content:space-between; padding:3px 6px; border-radius:6px; background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.06); font-size:9px; font-weight:800; color:#cbd5e1; }
     .pg-item b { color:#fde047; font-size:9.5px; }
     .pg-item.active-win { background:linear-gradient(90deg,rgba(16,185,129,0.45),rgba(250,204,21,0.35)); border-color:#fde047; color:#fff; }
-    .cards-stage { position:relative; z-index:2; width:100%; max-width:440px; flex:1 1 auto; min-height:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px; }
+    .cards-stage { position:relative; z-index:2; width:100%; max-width:440px; flex:1 1 auto; min-height:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; }
     .hand-row { width:100%; display:grid; grid-template-columns:repeat(5,1fr); gap:7px; align-items:center; justify-items:center; }
     .card-slot { width:100%; max-width:78px; display:flex; flex-direction:column; align-items:center; gap:5px; cursor:pointer; background:transparent; border:none; padding:0; }
     .card-slot:disabled { cursor:default; }
@@ -1187,6 +1200,11 @@
     .result-pill.win { border-color:#34d399; color:#6ee7b7; background:rgba(6,78,59,0.55); }
     .result-pill.royal { border-color:#fde047; color:#fde047; background:rgba(113,63,18,0.75); }
     .result-pill.lose { border-color:rgba(239,68,68,0.5); color:#fca5a5; }
+    .last-result-box { width:100%; max-width:440px; padding:6px 12px; border-radius:10px; border:1.5px solid rgba(255,255,255,0.16); background:rgba(9,10,14,0.9); font-size:11.5px; font-weight:900; text-align:center; color:#cbd5e1; letter-spacing:0.03em; flex-shrink:0; }
+    .last-result-box.hidden { display:none; }
+    .last-result-box.win { border-color:#34d399; background:rgba(6,78,59,0.78); color:#6ee7b7; }
+    .last-result-box.lose { border-color:#ef4444; background:rgba(127,29,29,0.78); color:#fca5a5; }
+    .last-result-box.royal { border-color:#fde047; background:rgba(113,63,18,0.85); color:#fde047; }
     .table-chips-rack { display:flex; align-items:flex-end; justify-content:center; gap:10px; min-height:34px; pointer-events:none; flex-shrink:0; }
     .chip-tower { display:flex; flex-direction:column; align-items:center; }
     .chip-stack { position:relative; width:26px; height:22px; }
@@ -1283,6 +1301,7 @@
         <div id="handRow" class="hand-row"></div>
         <div id="resultPill" class="result-pill">Place your bet &amp; tap DEAL!</div>
       </section>
+      <div id="lastResultBox" class="last-result-box hidden"></div>
       <div id="tableChipsRack" class="table-chips-rack"></div>
     </main>
     <footer class="footer">
@@ -1338,6 +1357,8 @@
       ];
       const state = { balance:10000, currentBet:100, phase:'betting', deck:[], hand:[], held:[false,false,false,false,false], recHold:[false,false,false,false,false], shiny:false, sound:true, stats:{hands:0,wins:0,bigWin:0,streak:0,best:0} };
       let audioCtx = null;
+      function showLastResult(text, cls) { const b = el('lastResultBox'); b.textContent = text; b.className = 'last-result-box ' + cls; }
+      function hideLastResult() { el('lastResultBox').className = 'last-result-box hidden'; }
       function playTone(freq, dur=0.08, type='sine', vol=0.07, delay=0) { if (!state.sound) return; try { if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)(); if (audioCtx.state === 'suspended') audioCtx.resume(); const now = audioCtx.currentTime + delay, osc = audioCtx.createOscillator(), gain = audioCtx.createGain(); osc.type = type; osc.frequency.setValueAtTime(freq, now); gain.gain.setValueAtTime(vol, now); gain.gain.exponentialRampToValueAtTime(0.001, now + dur); osc.connect(gain); gain.connect(audioCtx.destination); osc.start(now); osc.stop(now + dur); } catch (_) {} }
       const AudioFX = { chip:()=>playTone(680,0.06,'triangle',0.08), card:()=>playTone(320,0.05,'sine',0.05), hold:()=>playTone(560,0.05,'triangle',0.06), win:()=>{playTone(523,0.09,'triangle',0.08,0);playTone(659,0.14,'triangle',0.09,0.08);}, bigWin:()=>[523,659,784,1046].forEach((f,i)=>playTone(f,0.14,'triangle',0.09,i*0.07)), lose:()=>playTone(180,0.16,'sawtooth',0.06) };
       function saveState() { try { localStorage.setItem(BANK_KEY, String(Math.floor(state.balance))); localStorage.setItem(STORAGE_KEY, JSON.stringify({ stats:state.stats, shiny:state.shiny, sound:state.sound })); } catch (_) {} }
@@ -1408,6 +1429,7 @@
       }
       async function dealHand() {
         if (state.phase !== 'betting' || state.currentBet <= 0 || state.currentBet > state.balance) return;
+        hideLastResult();
         state.balance -= state.currentBet; state.phase = 'busy'; state.held = [false,false,false,false,false]; state.deck = buildDeck(); state.hand = state.deck.splice(0, 5); state.stats.hands++; highlightPayGrid(''); AudioFX.card(); renderHand([0,1,2,3,4]); syncUI(); await sleep(220);
         const pre = evaluatePokerHand(state.hand), adv = getRecommendation(state.hand); state.recHold = adv.rec; el('advisorText').textContent = '🤖 ' + adv.text; el('advisorStrip').classList.remove('hidden');
         if (pre.mult > 0) { highlightPayGrid(pre.key); setResultPill('Dealt ' + pre.name + ' Tap to HOLD, then DRAW.'); } else setResultPill('Tap cards to HOLD (blue REC = suggested).');
@@ -1421,12 +1443,15 @@
         const res = evaluatePokerHand(state.hand); highlightPayGrid(res.key);
         if (res.mult > 0) {
           const payout = state.currentBet * res.mult; state.balance += payout; state.stats.wins++; state.stats.streak++; if (state.stats.streak > state.stats.best) state.stats.best = state.stats.streak; if (payout > state.stats.bigWin) state.stats.bigWin = payout;
-          renderHand([], true); res.mult >= 25 ? (AudioFX.bigWin(), flashEdge('royal'), triggerCoinPop(res.name + ' +₽' + payout.toLocaleString(), 'royal'), setResultPill('👑 ' + res.name + ' +₽' + payout.toLocaleString(), 'royal')) : (AudioFX.win(), flashEdge('win'), triggerCoinPop('+₽' + payout.toLocaleString(), 'win'), setResultPill('✨ ' + res.name + ' — +₽' + payout.toLocaleString(), 'win'));
-        } else { state.stats.streak = 0; AudioFX.lose(); flashEdge('lose'); renderHand(); setResultPill('No winning hand — -₽' + state.currentBet.toLocaleString(), 'lose'); }
+          renderHand([], true);
+          res.mult >= 25
+            ? (AudioFX.bigWin(), flashEdge('royal'), triggerCoinPop(res.name + ' +₽' + payout.toLocaleString(), 'royal'), setResultPill('👑 ' + res.name + ' +₽' + payout.toLocaleString(), 'royal'), showLastResult(res.name + ' +₽' + payout.toLocaleString(), 'royal'))
+            : (AudioFX.win(), flashEdge('win'), triggerCoinPop('+₽' + payout.toLocaleString(), 'win'), setResultPill('✨ ' + res.name + ' — +₽' + payout.toLocaleString(), 'win'), showLastResult(res.name + ' +₽' + payout.toLocaleString(), 'win'));
+        } else { state.stats.streak = 0; AudioFX.lose(); flashEdge('lose'); renderHand(); setResultPill('No winning hand — -₽' + state.currentBet.toLocaleString(), 'lose'); showLastResult('LOSE -₽' + state.currentBet.toLocaleString(), 'lose'); }
         if (state.currentBet > state.balance) state.currentBet = state.balance >= 100 ? 100 : state.balance;
         state.phase = 'betting'; saveState(); syncUI(); if (state.balance <= 0) setTimeout(() => el('bankruptModal').classList.add('open'), 600);
       }
-      function resetAll() { state.balance = 10000; state.currentBet = 100; state.hand = []; state.held = [false,false,false,false,false]; state.phase = 'betting'; state.stats = { hands:0, wins:0, bigWin:0, streak:0, best:0 }; el('advisorStrip').classList.add('hidden'); highlightPayGrid(''); el('bankruptModal').classList.remove('open'); el('statsModal').classList.remove('open'); setResultPill('Fresh ₽10,000! Tap DEAL.'); renderHand(); saveState(); syncUI(); }
+      function resetAll() { hideLastResult(); state.balance = 10000; state.currentBet = 100; state.hand = []; state.held = [false,false,false,false,false]; state.phase = 'betting'; state.stats = { hands:0, wins:0, bigWin:0, streak:0, best:0 }; el('advisorStrip').classList.add('hidden'); highlightPayGrid(''); el('bankruptModal').classList.remove('open'); el('statsModal').classList.remove('open'); setResultPill('Fresh ₽10,000! Tap DEAL.'); renderHand(); saveState(); syncUI(); }
       function init() {
         loadState(); document.body.classList.toggle('shiny', state.shiny); el('soundBtn').textContent = state.sound ? '🔊' : '🔇'; state.currentBet = state.balance < 100 ? state.balance : 100; renderHand(); syncUI();
         el('switchHubBtn').addEventListener('click', () => window.parent.postMessage('RETURN_HUB', '*'));
@@ -1453,6 +1478,9 @@
 </body>
 </html>`;
 
+      // ─────────────────────────────────────────────
+      // 4. POKÉSCAT (4-coin + Honor + Last Round Log + 25K / 50K / 100K prizes)
+      // ─────────────────────────────────────────────
       const SCAT_HTML = `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -1466,39 +1494,42 @@
     html, body { position:fixed; inset:0; width:100%; height:100%; margin:0; padding:0; overflow:hidden; background:var(--bg-outer); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,sans-serif; }
     .viewport { position:fixed; inset:0; width:100%; height:100%; display:flex; flex-direction:column; overflow:hidden; background:radial-gradient(circle at 50% 42%,var(--felt-1) 0%,var(--felt-2) 55%,var(--felt-3) 100%); }
     .felt-texture { position:absolute; inset:0; pointer-events:none; opacity:0.14; background-image:linear-gradient(rgba(255,255,255,0.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.06) 1px,transparent 1px); background-size:6px 6px; z-index:0; }
-    .table-rail { position:absolute; left:-18%; right:-18%; top:10%; bottom:8%; border-radius:50%/22%; border:3px solid var(--rail); pointer-events:none; z-index:0; }
+    .table-rail { position:absolute; left:-18%; right:-18%; top:10%; bottom:8%; border-radius:50% / 22%; border:3px solid var(--rail); box-shadow:inset 0 0 0 2px rgba(255,255,255,0.08),0 0 24px rgba(0,0,0,0.65); pointer-events:none; z-index:0; }
+    .table-rail::before { content:""; position:absolute; inset:8px; border-radius:50% / 22%; border:1px solid rgba(255,255,255,0.09); }
     .edge-glow { position:absolute; inset:0; pointer-events:none; z-index:25; opacity:0; transition:opacity 0.25s ease; }
     .edge-glow.win { opacity:1; box-shadow:inset 0 0 42px rgba(34,197,94,0.45); }
     .edge-glow.lose { opacity:1; box-shadow:inset 0 0 46px rgba(239,68,68,0.6); }
-    .edge-glow.bj { opacity:1; box-shadow:inset 0 0 64px rgba(250,204,21,0.85); }
-    .edge-glow.ambush { opacity:1; box-shadow:inset 0 0 68px rgba(168,85,247,0.8); }
-    .topbar { position:relative; z-index:10; display:flex; align-items:center; justify-content:space-between; padding:max(38px,calc(env(safe-area-inset-top) + 18px)) max(14px,env(safe-area-inset-right)) 8px max(14px,env(safe-area-inset-left)); background:rgba(8,9,12,0.72); border-bottom:1px solid rgba(255,255,255,0.08); flex-shrink:0; }
+    .edge-glow.bj { opacity:1; box-shadow:inset 0 0 64px rgba(250,204,21,0.85),inset 0 0 28px rgba(52,211,153,0.5); }
+    .edge-glow.ambush { opacity:1; box-shadow:inset 0 0 68px rgba(168,85,247,0.8),inset 0 0 34px rgba(239,68,68,0.85); }
+    @keyframes screenShake { 0%,100%{transform:translate3d(0,0,0);} 15%{transform:translate3d(-6px,3px,0) rotate(-0.6deg);} 30%{transform:translate3d(6px,-3px,0) rotate(0.6deg);} 45%{transform:translate3d(-5px,-2px,0) rotate(-0.4deg);} 60%{transform:translate3d(5px,2px,0) rotate(0.4deg);} }
+    .shake-screen { animation:screenShake 0.48s both; }
+    .topbar { position:relative; z-index:10; display:flex; align-items:center; justify-content:space-between; padding:max(38px,calc(env(safe-area-inset-top) + 18px)) max(14px,env(safe-area-inset-right)) 6px max(14px,env(safe-area-inset-left)); background:rgba(8,9,12,0.72); border-bottom:1px solid rgba(255,255,255,0.08); flex-shrink:0; }
     .brand { display:flex; flex-direction:column; min-width:0; }
-    .brand-row { display:flex; align-items:center; gap:5px; }
+    .brand-row { display:flex; align-items:center; gap:6px; }
     .brand-title { font-size:14px; font-weight:900; letter-spacing:0.04em; color:var(--accent); text-transform:uppercase; }
     .rank-badge { display:inline-flex; align-items:center; padding:1px 6px; border-radius:6px; background:rgba(255,255,255,0.08); border:1px solid rgba(250,204,21,0.4); color:#fde047; font-size:9px; font-weight:800; text-transform:uppercase; }
     .brand-sub { font-size:10px; font-weight:700; color:#34d399; margin-top:2px; }
     .dealer-chip { display:inline-flex; align-items:center; padding:1px 5px; border-radius:9999px; background:rgba(250,204,21,0.2); border:1px solid #facc15; color:#fde047; font-size:7.5px; font-weight:900; margin-left:3px; }
-    .set-pill { display:inline-flex; align-items:center; padding:2px 6px; border-radius:7px; background:rgba(255,255,255,0.06); border:1px solid rgba(52,211,153,0.4); color:#6ee7b7; font-size:9px; font-weight:900; white-space:nowrap; }
+    .set-pill { display:inline-flex; align-items:center; padding:2px 7px; border-radius:7px; background:rgba(255,255,255,0.06); border:1px solid rgba(52,211,153,0.4); color:#6ee7b7; font-size:9.5px; font-weight:900; white-space:nowrap; }
     .top-actions { display:flex; align-items:center; gap:4px; flex-shrink:0; }
-    .icon-btn { height:30px; min-width:30px; padding:0 7px; border-radius:8px; border:1px solid rgba(255,255,255,0.16); background:rgba(255,255,255,0.06); color:#f8fafc; font-size:11px; font-weight:800; display:inline-flex; align-items:center; justify-content:center; cursor:pointer; }
-    .icon-btn.hub-btn { border-color:rgba(239,68,68,0.55); background:rgba(239,68,68,0.16); color:#fca5a5; }
-    .table-body { position:relative; z-index:5; flex:1 1 auto; min-height:0; display:flex; flex-direction:column; justify-content:space-between; padding:6px max(12px,env(safe-area-inset-right)) 4px max(12px,env(safe-area-inset-left)); overflow:hidden; gap:4px; }
+    .icon-btn { height:30px; min-width:30px; padding:0 6px; border-radius:9px; border:1px solid rgba(255,255,255,0.16); background:rgba(255,255,255,0.06); color:#f8fafc; font-size:12px; font-weight:800; display:inline-flex; align-items:center; justify-content:center; cursor:pointer; }
+    .icon-btn.hub { border-color:rgba(239,68,68,0.6); background:rgba(239,68,68,0.16); color:#fca5a5; }
+    .table-body { position:relative; z-index:5; flex:1 1 auto; min-height:0; display:flex; flex-direction:column; justify-content:space-between; padding:6px 8px 4px; overflow:hidden; gap:4px; }
     .opponents-grid { position:relative; z-index:6; display:grid; grid-template-columns:repeat(3,1fr); gap:6px; flex-shrink:0; }
     .opp-card { background:var(--panel); border:1.5px solid rgba(255,255,255,0.14); border-radius:12px; padding:5px 4px; display:flex; flex-direction:column; align-items:center; gap:2px; }
     .opp-card.active-turn { border-color:var(--accent); box-shadow:0 0 14px rgba(250,204,21,0.45); }
     .opp-card.eliminated { opacity:0.42; filter:grayscale(1); }
     .opp-header { display:flex; align-items:center; gap:3px; width:100%; justify-content:center; }
     .opp-avatar { width:18px; height:18px; border-radius:9999px; border:1.5px solid #ef4444; background:#17181c; color:#ef4444; font-weight:900; font-size:9px; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
-    .opp-name { font-size:9px; font-weight:900; color:#fca5a5; }
+    .opp-name { font-size:9px; font-weight:900; color:#fca5a5; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
     .lives-row { display:flex; align-items:center; gap:2px; min-height:12px; }
     .mini-coin { width:10px; height:10px; border-radius:9999px; background:radial-gradient(circle at 35% 35%,#fef08a,#eab308 65%,#a16207 100%); border:1px solid #fff; }
     .mini-coin.lost { background:rgba(255,255,255,0.08); border-color:rgba(255,255,255,0.18); }
     .honor-badge { display:inline-flex; align-items:center; gap:2px; padding:1px 5px; border-radius:9999px; font-size:7.5px; font-weight:900; background:linear-gradient(135deg,rgba(250,204,21,0.28),rgba(239,68,68,0.22)); border:1px solid rgba(250,204,21,0.75); color:#fef08a; }
-    .honor-badge.lost { opacity:0.35; filter:grayscale(1); color:#94a3b8; }
+    .honor-badge.lost { opacity:0.35; filter:grayscale(1); border-color:rgba(255,255,255,0.25); color:#94a3b8; }
     .opp-cards-row { display:flex; align-items:center; justify-content:center; min-height:24px; gap:2px; }
     .opp-mini-back { width:14px; height:21px; border-radius:3px; background:linear-gradient(145deg,#7f1d1d,#18181b); border:1px solid #facc15; }
-    .opp-mini-face { padding:1px 3px; border-radius:3px; background:#fff; font-size:8.5px; font-weight:900; }
+    .opp-mini-face { padding:1px 3px; border-radius:3px; background:#fff; font-size:8.5px; font-weight:900; line-height:1.2; }
     .opp-score-tag { font-size:8.5px; font-weight:900; color:var(--accent); }
     .felt-center { position:absolute; left:50%; top:47%; transform:translate(-50%,-50%); text-align:center; pointer-events:none; z-index:1; width:90%; }
     .felt-r { font-size:108px; font-weight:900; line-height:0.9; color:rgba(185,28,28,0.22); }
@@ -1510,53 +1541,70 @@
     .pile-label { font-size:8.5px; font-weight:900; letter-spacing:0.08em; text-transform:uppercase; color:#cbd5e1; }
     .deck-btn { padding:0; border:2px solid transparent; background:transparent; border-radius:10px; cursor:pointer; }
     .deck-btn.pile-ready { border-color:var(--accent); box-shadow:0 0 18px rgba(250,204,21,0.65); }
+    .deck-btn:disabled { cursor:default; opacity:0.8; }
     .discard-fan-btn { position:relative; width:94px; height:84px; border:none; background:transparent; padding:0; cursor:pointer; display:flex; align-items:center; justify-content:center; }
+    .discard-fan-btn:disabled { cursor:default; }
     .discard-fan-card { position:absolute; pointer-events:none; }
     .discard-fan-card.older-2 { transform:translate(-18px,6px) rotate(-14deg) scale(0.9); opacity:0.65; z-index:1; }
     .discard-fan-card.older-1 { transform:translate(-9px,3px) rotate(-7deg) scale(0.95); opacity:0.85; z-index:2; }
     .discard-fan-card.top-card { transform:translate(6px,0px) rotate(2deg) scale(1); opacity:1; z-index:3; border-radius:8px; }
-    .discard-fan-card.top-card.pile-ready { outline:2px solid var(--accent); }
+    .discard-fan-card.top-card.pile-ready { box-shadow:0 0 20px rgba(250,204,21,0.8); outline:2px solid var(--accent); }
     .discard-empty { width:56px; height:80px; border-radius:8px; border:2px dashed rgba(255,255,255,0.28); background:rgba(0,0,0,0.35); display:flex; align-items:center; justify-content:center; font-size:9px; font-weight:800; color:#64748b; }
     .knock-pill { padding:2px 10px; border-radius:9999px; background:#dc2626; border:1px solid #fde047; color:#fff; font-size:9.5px; font-weight:900; text-transform:uppercase; }
     .knock-pill.hidden { display:none; }
-    .prompt-pill { padding:4px 12px; border-radius:9999px; background:rgba(9,10,14,0.86); border:1px solid rgba(255,255,255,0.16); font-size:10.5px; font-weight:800; color:#f8fafc; text-align:center; }
+    .prompt-pill { padding:4px 12px; border-radius:9999px; background:rgba(9,10,14,0.86); border:1px solid rgba(255,255,255,0.16); font-size:10.5px; font-weight:800; color:#f8fafc; text-align:center; max-width:96%; }
     .action-log-box { position:relative; z-index:6; width:100%; background:rgba(8,10,14,0.78); border:1px solid rgba(255,255,255,0.14); border-radius:10px; padding:4px 8px; flex-shrink:0; }
-    .action-log-head { display:flex; align-items:center; justify-content:space-between; font-size:8.5px; font-weight:900; text-transform:uppercase; color:#94a3b8; margin-bottom:2px; }
-    .action-log-list { height:64px; overflow-y:auto; display:flex; flex-direction:column; gap:3px; }
-    .log-entry { font-size:11px; font-weight:700; color:#cbd5e1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .action-log-head { display:flex; align-items:center; justify-content:space-between; font-size:8.5px; font-weight:900; letter-spacing:0.08em; text-transform:uppercase; color:#94a3b8; margin-bottom:2px; }
+    .action-log-list { height:64px; overflow-y:auto; -webkit-overflow-scrolling:touch; display:flex; flex-direction:column; gap:3px; padding-right:4px; scrollbar-width:thin; scrollbar-color:rgba(250,204,21,0.35) transparent; }
+    .action-log-list::-webkit-scrollbar { width:4px; }
+    .action-log-list::-webkit-scrollbar-track { background:transparent; }
+    .action-log-list::-webkit-scrollbar-thumb { background:rgba(250,204,21,0.35); border-radius:9999px; }
+    .log-entry { flex-shrink:0; font-size:11px; font-weight:700; line-height:1.4; color:#cbd5e1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
     .log-entry.trainer { color:#fde047; }
     .log-entry.knock { color:#fca5a5; }
     .log-entry.scat { color:#34d399; font-weight:900; }
     .card { width:56px; height:80px; border-radius:8px; background:#fff; box-shadow:0 4px 12px rgba(0,0,0,0.52); position:relative; flex-shrink:0; }
+    .card.selectable:active { transform:translateY(-9px) scale(1.06); }
+    .card.scat-glow { animation:scatPulse 0.7s infinite alternate ease-in-out; }
+    @keyframes scatPulse { from{box-shadow:0 0 18px rgba(250,204,21,0.9);} to{box-shadow:0 0 28px rgba(52,211,153,0.9);} }
+    .card.hit-pop { animation:cardPop 0.22s ease; }
+    @keyframes cardPop { 0%{transform:translateY(-16px) scale(0.84);opacity:0.3;} 100%{transform:translateY(0) scale(1);opacity:1;} }
     .player-zone { position:relative; z-index:6; display:flex; flex-direction:column; align-items:center; gap:3px; padding:5px 8px; border-radius:14px; background:rgba(9,10,14,0.58); border:1.5px solid rgba(255,255,255,0.12); flex-shrink:0; }
-    .player-zone.active-turn { border-color:rgba(250,204,21,0.78); }
-    .player-zone.final-turn-alert { border-color:#ef4444; }
+    .player-zone.active-turn { border-color:rgba(250,204,21,0.78); background:rgba(250,204,21,0.06); }
     .player-bar { width:100%; display:flex; align-items:center; justify-content:space-between; gap:6px; }
     .player-id { display:flex; align-items:center; gap:5px; }
-    .trainer-avatar { width:20px; height:20px; border-radius:9999px; border:1.5px solid #facc15; background:#17181c; color:#facc15; font-weight:900; font-size:10px; display:flex; align-items:center; justify-content:center; }
+    .trainer-avatar { width:20px; height:20px; border-radius:9999px; border:1.5px solid #facc15; background:#17181c; color:#facc15; font-weight:900; font-size:10px; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
     .player-name { font-size:10.5px; font-weight:900; color:#fde047; }
     .score-pill { padding:2px 9px; border-radius:9999px; background:rgba(0,0,0,0.72); border:1px solid rgba(255,255,255,0.22); font-size:11px; font-weight:900; color:#fff; }
     .score-pill.high { border-color:var(--accent); color:var(--accent); }
     .player-cards-row { display:flex; align-items:center; justify-content:center; gap:8px; min-height:84px; padding:2px 0; }
     .card-btn { padding:0; border:none; background:transparent; cursor:pointer; }
-    .footer { position:relative; z-index:12; background:rgba(8,9,12,0.92); border-top:1px solid rgba(255,255,255,0.12); padding:6px max(12px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left)); display:flex; flex-direction:column; gap:6px; flex-shrink:0; }
-    .actions-row { display:grid; grid-template-columns:1fr; gap:8px; }
+    .card-btn:disabled { cursor:default; }
+    .footer { position:relative; z-index:12; background:rgba(8,9,12,0.92); border-top:1px solid rgba(255,255,255,0.12); padding:6px 8px max(8px,env(safe-area-inset-bottom)); display:flex; flex-direction:column; gap:6px; flex-shrink:0; }
+    .actions-row { display:grid; grid-template-columns:repeat(2,1fr); gap:8px; }
     .act-btn { min-height:46px; border-radius:11px; border:1px solid rgba(255,255,255,0.16); font-size:12.5px; font-weight:900; text-transform:uppercase; color:#fff; cursor:pointer; background:#1e293b; }
     .act-btn:disabled { opacity:0.42; cursor:not-allowed; }
     .act-btn.gold { background:linear-gradient(180deg,#fbbf24,#d97706); color:#111; border-color:#fde68a; }
     .act-btn.danger { background:linear-gradient(180deg,#ef4444,#b91c1c); border-color:#fca5a5; }
-    .hidden { display:none !important; }
     .fx-layer { position:fixed; inset:0; pointer-events:none; z-index:60; overflow:hidden; }
+    .holo-wave { position:absolute; left:50%; top:50%; width:60px; height:60px; border-radius:9999px; border:4px solid #facc15; transform:translate(-50%,-50%) scale(0.2); animation:holoExpand 0.9s ease-out forwards; }
+    @keyframes holoExpand { 0%{transform:translate(-50%,-50%) scale(0.2);opacity:1;} 100%{transform:translate(-50%,-50%) scale(12);opacity:0;} }
+    .ambush-emblem { position:absolute; left:50%; top:42%; transform:translate(-50%,-50%) scale(0.3); width:112px; height:112px; border-radius:9999px; border:4px solid #ef4444; background:radial-gradient(circle,#3b0764,#090a0d 75%); color:#ef4444; font-size:64px; font-weight:900; display:flex; align-items:center; justify-content:center; animation:ambushPop 1.05s ease-out forwards; }
+    @keyframes ambushPop { 0%{transform:translate(-50%,-50%) scale(0.2);opacity:0;} 25%{transform:translate(-50%,-50%) scale(1.1);opacity:1;} 75%{opacity:1;} 100%{transform:translate(-50%,-50%) scale(1.3);opacity:0;} }
     .coin-pop { position:absolute; left:50%; top:46%; transform:translate(-50%,-50%); padding:8px 18px; border-radius:9999px; font-size:16px; font-weight:900; white-space:nowrap; animation:floatUp 1.4s ease-out forwards; }
     .coin-pop.win { background:#10b981; color:#fff; border:2px solid #a7f3d0; }
     .coin-pop.bj { background:linear-gradient(135deg,#facc15,#f59e0b); color:#111; border:2px solid #fff; font-size:20px; }
+    .coin-pop.ambush { background:linear-gradient(135deg,#ef4444,#7e22ce); color:#fff; border:2px solid #facc15; font-size:18px; }
     @keyframes floatUp { 0%{transform:translate(-50%,-20%) scale(0.8);opacity:0;} 20%{transform:translate(-50%,-55%) scale(1.08);opacity:1;} 100%{transform:translate(-50%,-145%) scale(1);opacity:0;} }
+    .confetti { position:absolute; width:9px; height:9px; border-radius:2px; animation:confettiFall 1.25s ease-out forwards; }
+    .confetti.pokeball { width:12px; height:12px; border-radius:9999px; border:1.5px solid #111; background:linear-gradient(180deg,#dc2626 44%,#111 44%,#111 56%,#fff 56%); }
+    @keyframes confettiFall { 0%{transform:translate(0,0) rotate(0deg);opacity:1;} 100%{transform:translate(var(--dx),var(--dy)) rotate(540deg);opacity:0;} }
     .modal-backdrop { position:fixed; inset:0; z-index:90; background:rgba(0,0,0,0.82); display:none; align-items:center; justify-content:center; padding:16px; }
     .modal-backdrop.open { display:flex; }
     .modal-card { width:100%; max-width:356px; max-height:90vh; overflow-y:auto; background:#14161c; border:2px solid rgba(250,204,21,0.55); border-radius:18px; padding:16px; text-align:center; }
     .modal-card.danger { border-color:#ef4444; }
     .modal-title { font-size:19px; font-weight:900; letter-spacing:0.08em; color:var(--accent); margin-bottom:6px; text-transform:uppercase; }
-    .modal-sub { font-size:11px; color:#cbd5e1; margin:0 0 12px; }
+    .modal-sub { font-size:11px; color:#cbd5e1; margin:0 0 12px; line-height:1.4; }
     .diff-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin-bottom:12px; }
     .diff-btn { padding:10px 4px; border-radius:10px; border:1.5px solid rgba(255,255,255,0.16); background:rgba(255,255,255,0.05); color:#cbd5e1; font-size:11px; font-weight:900; text-transform:uppercase; cursor:pointer; }
     .diff-btn.active-easy { border-color:#34d399; background:rgba(16,185,129,0.22); color:#6ee7b7; }
@@ -1569,12 +1617,18 @@
     .modal-btn.danger { background:linear-gradient(180deg,#ef4444,#b91c1c); color:#fff; }
     .showdown-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:8px; margin-bottom:12px; }
     .sd-box { border-radius:12px; padding:8px 6px; border:1.5px solid #475569; background:rgba(30,41,59,0.72); display:flex; flex-direction:column; align-items:center; gap:4px; }
-    .sd-box.win { border-color:#34d399; }
-    .sd-box.lose { border-color:#ef4444; }
+    .sd-box.win { border-color:#34d399; background:linear-gradient(160deg,rgba(16,185,129,0.28),rgba(250,204,21,0.18)); }
+    .sd-box.lose { border-color:#ef4444; background:linear-gradient(160deg,rgba(220,38,38,0.3),rgba(127,29,29,0.45)); }
     .sd-badge { padding:2px 7px; border-radius:9999px; font-size:8.5px; font-weight:900; text-transform:uppercase; }
     .sd-badge.win { background:#10b981; color:#fff; }
     .sd-badge.lose { background:#dc2626; color:#fff; }
     .sd-badge.safe { background:#475569; color:#e2e8f0; }
+    .rules-box { text-align:left; background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.1); border-radius:10px; padding:8px 10px; font-size:10.5px; color:#cbd5e1; line-height:1.45; margin:6px 0 10px; }
+    .history-wrap { max-height:150px; overflow-y:auto; display:flex; flex-direction:column; gap:5px; text-align:left; margin:6px 0 10px; }
+    .history-item { display:flex; align-items:center; justify-content:space-between; padding:6px 8px; border-radius:8px; font-size:11px; border:1px solid rgba(255,255,255,0.1); background:rgba(255,255,255,0.04); }
+    .history-item.win { border-color:rgba(52,211,153,0.45); background:rgba(16,185,129,0.1); }
+    .history-item.lose { border-color:rgba(239,68,68,0.45); background:rgba(239,68,68,0.1); }
+    .section-lbl { font-size:10px; font-weight:900; letter-spacing:0.08em; text-transform:uppercase; color:#94a3b8; margin:6px 0 4px; text-align:left; }
   </style>
 </head>
 <body>
@@ -1584,181 +1638,374 @@
     <div id="edgeGlow" class="edge-glow"></div>
     <header class="topbar">
       <div class="brand">
-        <div class="brand-row"><span class="brand-title">PokéScat</span><span id="diffBadge" class="rank-badge">NORMAL</span></div>
-        <span class="brand-sub"><span id="roundLabel">Game 1 • Rd 1</span> • <span id="deckLabel">Deck: 40</span></span>
+        <div class="brand-row">
+          <span class="brand-title">PokéScat</span>
+          <span id="diffBadge" class="rank-badge">NORMAL</span>
+        </div>
+        <span class="brand-sub"><span id="gameLabel">Game 1</span> • <span id="roundLabel">Rd 1</span> • <span id="deckLabel">Deck: 40</span></span>
       </div>
       <div class="top-actions">
         <span id="headerSetPill" class="set-pill">SET 1 • 0-0</span>
-        <button id="switchHubBtn" class="icon-btn hub-btn" title="Main Menu">R</button>
-        <button id="shinyBtn" class="icon-btn">✨</button>
-        <button id="soundBtn" class="icon-btn">🔊</button>
+        <button id="switchHubBtn" class="icon-btn hub" title="Switch Game">R</button>
         <button id="fsBtn" class="icon-btn" title="Fullscreen">⛶</button>
-        <button id="statsBtn" class="icon-btn">📊</button>
+        <button id="shinyBtn" class="icon-btn" title="Shiny Felt">✨</button>
+        <button id="soundBtn" class="icon-btn" title="Sound">🔊</button>
+        <button id="statsBtn" class="icon-btn" title="Menu &amp; Record">📊</button>
       </div>
     </header>
     <main class="table-body">
-      <div class="felt-center"><div class="felt-r">R</div><div class="felt-rule-gold">SCAT (31) BLITZ PAYS ALL</div><div class="felt-rule-sub">NO FIRST-TURN KNOCK • 4 COINS + HONOR</div></div>
+      <div class="felt-center">
+        <div class="felt-r">R</div>
+        <div class="felt-rule-gold">SCAT (31) BLITZ PAYS ALL</div>
+        <div class="felt-rule-sub">NO FIRST-TURN KNOCK • 4 COINS + HONOR</div>
+      </div>
       <section id="opponentsGrid" class="opponents-grid"></section>
       <section class="center-zone">
         <div id="knockPill" class="knock-pill hidden">✊ Knocked!</div>
         <div class="piles-row">
-          <div class="pile-wrap"><button id="deckBtn" class="deck-btn"></button><span class="pile-label">Draw Deck</span></div>
-          <div class="pile-wrap"><button id="discardBtn" class="discard-fan-btn"></button><span class="pile-label">Discard (Last 3)</span></div>
+          <div class="pile-wrap"><button id="deckBtn" class="deck-btn" aria-label="Draw from Deck"></button><span class="pile-label">Draw Deck</span></div>
+          <div class="pile-wrap"><button id="discardBtn" class="discard-fan-btn" aria-label="Draw from Discard"></button><span class="pile-label">Discard (Last 3)</span></div>
         </div>
         <div id="promptPill" class="prompt-pill">TRAINER's turn! Draw from Deck or Discard.</div>
       </section>
-      <section class="action-log-box"><div class="action-log-head"><span>Last Round Log</span><span id="logRoundTag">Game 1 • Rd 1</span></div><div id="actionLogList" class="action-log-list"></div></section>
+      <section class="action-log-box">
+        <div class="action-log-head"><span>Last Round Log</span><span id="logRoundTag">G1 • R1</span></div>
+        <div id="actionLogList" class="action-log-list"><div class="log-entry">Waiting for first move...</div></div>
+      </section>
       <section id="playerZone" class="player-zone">
         <div class="player-bar">
-          <div class="player-id"><div class="trainer-avatar">T</div><span class="player-name">TRAINER</span><span id="playerDealerChip" class="dealer-chip" style="display:none;">DEAL</span><div id="playerCoins" class="lives-row"></div><span id="playerHonor" class="honor-badge">🛡️ HONOR</span></div>
+          <div class="player-id">
+            <div class="trainer-avatar">T</div>
+            <span class="player-name">TRAINER</span>
+            <span id="playerDealerChip" class="dealer-chip" style="display:none;">DEAL</span>
+            <div id="playerCoins" class="lives-row"></div>
+            <span id="playerHonor" class="honor-badge">🛡️ HONOR</span>
+          </div>
           <div id="playerScore" class="score-pill">0</div>
         </div>
         <div id="playerCardsRow" class="player-cards-row"></div>
       </section>
     </main>
-    <footer class="footer"><div class="actions-row"><button id="knockBtn" class="act-btn gold" disabled>🔒 Wait 1 Turn</button><button id="skipSetBtn" class="act-btn danger hidden">⏭ Skip to Next Set</button></div></footer>
+    <footer class="footer">
+      <div class="actions-row">
+        <button id="knockBtn" class="act-btn gold" disabled>🔒 Wait 1 Turn</button>
+        <button id="skipSetBtn" class="act-btn danger" style="display:none;">⏭ Skip to Next Set</button>
+        <button id="newMatchBtn" class="act-btn">↻ New Match</button>
+      </div>
+    </footer>
   </div>
   <div id="fxLayer" class="fx-layer"></div>
-  <div id="setupModal" class="modal-backdrop open"><div class="modal-card"><div class="modal-title">New Set</div><p class="modal-sub">Win the set to earn a shared bankroll prize: Easy +₽10K • Normal +₽25K • Boss +₽50K.</p><div class="diff-grid"><button class="diff-btn" data-diff="easy">Easy</button><button class="diff-btn" data-diff="normal">Normal</button><button class="diff-btn" data-diff="boss">Boss</button></div><button id="startGameBtn" class="modal-btn primary">Start Game</button></div></div>
-  <div id="showdownModal" class="modal-backdrop"><div class="modal-card"><div id="sdTitle" class="modal-title">Showdown!</div><p id="sdSub" class="modal-sub"></p><div id="sdGrid" class="showdown-grid"></div><button id="sdSkipSetBtn" class="modal-btn danger hidden">⏭ Skip to Next Set</button><button id="nextRoundBtn" class="modal-btn gold">Next Game</button></div></div>
-  <div id="gameOverModal" class="modal-backdrop"><div id="gameOverCard" class="modal-card"><div id="goTitle" class="modal-title">Victory!</div><p id="goSub" class="modal-sub"></p><div id="goGrid" class="showdown-grid"></div><div class="diff-grid"><button class="diff-btn" data-diff="easy">Easy</button><button class="diff-btn" data-diff="normal">Normal</button><button class="diff-btn" data-diff="boss">Boss</button></div><button id="playAgainBtn" class="modal-btn primary">Play Next Set</button></div></div>
-  <div id="statsModal" class="modal-backdrop"><div class="modal-card"><div class="modal-title">Menu &amp; Record</div><div class="diff-grid"><button class="diff-btn" data-diff="easy">Easy</button><button class="diff-btn" data-diff="normal">Normal</button><button class="diff-btn" data-diff="boss">Boss</button></div><button id="menuSoundBtn" class="modal-btn secondary">Audio: ON</button><button id="menuRestartBtn" class="modal-btn gold">Restart Set</button><button id="closeStatsBtn" class="modal-btn primary">Close</button></div></div>
+  <div id="setupModal" class="modal-backdrop open">
+    <div class="modal-card">
+      <div class="modal-title">New Game</div>
+      <p class="modal-sub">Select CPU Difficulty for Jessie, James &amp; Giovanni, then start your Scat (31) match.</p>
+      <div class="diff-grid">
+        <button class="diff-btn" data-diff="easy">Easy</button>
+        <button class="diff-btn" data-diff="normal">Normal</button>
+        <button class="diff-btn" data-diff="boss">Boss</button>
+      </div>
+      <button id="startGameBtn" class="modal-btn primary">Start Game</button>
+    </div>
+  </div>
+  <div id="showdownModal" class="modal-backdrop">
+    <div class="modal-card">
+      <div id="sdTitle" class="modal-title">Showdown!</div>
+      <p id="sdSub" class="modal-sub"></p>
+      <div id="sdGrid" class="showdown-grid"></div>
+      <button id="sdSkipSetBtn" class="modal-btn danger" style="display:none;">⏭ Skip to Next Set</button>
+      <button id="nextRoundBtn" class="modal-btn gold">Next Game</button>
+    </div>
+  </div>
+  <div id="gameOverModal" class="modal-backdrop">
+    <div id="gameOverCard" class="modal-card">
+      <div id="goTitle" class="modal-title">Victory!</div>
+      <p id="goSub" class="modal-sub"></p>
+      <div id="goGrid" class="showdown-grid"></div>
+      <div class="section-lbl" style="text-align:center;">Next Match Difficulty</div>
+      <div class="diff-grid">
+        <button class="diff-btn" data-diff="easy">Easy</button>
+        <button class="diff-btn" data-diff="normal">Normal</button>
+        <button class="diff-btn" data-diff="boss">Boss</button>
+      </div>
+      <button id="playAgainBtn" class="modal-btn primary">Play Again</button>
+    </div>
+  </div>
+  <div id="statsModal" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="modal-title">Menu &amp; Record</div>
+      <div class="section-lbl">CPU Difficulty</div>
+      <div class="diff-grid">
+        <button class="diff-btn" data-diff="easy">Easy</button>
+        <button class="diff-btn" data-diff="normal">Normal</button>
+        <button class="diff-btn" data-diff="boss">Boss</button>
+      </div>
+      <div class="section-lbl">Rules Summary</div>
+      <div class="rules-box">• <strong>Goal:</strong> Score 31 (Ace + two 10s/faces) in one suit.<br/>• <strong>Three of a Kind:</strong> Worth <strong>30.5</strong> points.<br/>• <strong>No First-Turn Knock:</strong> Wait 1 turn before knocking.<br/>• <strong>Penalty:</strong> Lowest loses 1 coin (sole lowest knocker loses 2). Lose 4 coins + Honor to be KO'd!</div>
+      <div class="section-lbl" style="display:flex;justify-content:space-between;"><span>Total Set Record</span><span id="setRecordSummary" style="color:#fde047;">0W - 0L</span></div>
+      <div class="section-lbl" style="display:flex;justify-content:space-between;"><span>Last 10 Games</span><span id="recordSummary" style="color:#34d399;">0W - 0L</span></div>
+      <div id="historyList" class="history-wrap"></div>
+      <button id="menuSoundBtn" class="modal-btn secondary">Audio: ON</button>
+      <button id="menuRestartBtn" class="modal-btn gold">Restart Match</button>
+      <button id="closeStatsBtn" class="modal-btn primary">Close</button>
+      <button id="clearHistoryBtn" class="modal-btn danger">Clear Record</button>
+    </div>
+  </div>
   <script>
     (() => {
       'use strict';
       const el = (id) => document.getElementById(id);
-      const BANK_KEY = 'celadon_unified_balance_v1';
-      const PRIZES = { easy: 10000, normal: 25000, boss: 50000 };
+      const STORAGE_HISTORY = 'pokescat_celadon_history_v2';
+      const STORAGE_PREFS = 'pokescat_celadon_prefs_v2';
+      const STORAGE_SET_RECORD = 'pokescat_celadon_set_record_v1';
       const SUITS = [
-        { sym:'🔥', color:'#dc2626', icon:'M12 2c1 4-2 6-2 9a4 4 0 008 0c0-2-1-4-2-5 1 2-1 3-2 3 0-3-1-5-2-7z' },
-        { sym:'💧', color:'#2563eb', icon:'M12 2C9 7 6 10.5 6 14a6 6 0 0012 0c0-3.5-3-7-6-12z' },
-        { sym:'🍃', color:'#16a34a', icon:'M17 4C9 4 5 9 5 17c8 0 13-4 12-13zm-8 9l5-5' },
-        { sym:'⚡', color:'#d97706', icon:'M13 2L4 14h6l-1 8 9-12h-6l1-8z' }
+        { name: 'Fire', sym: '🔥', color: '#dc2626', icon: 'M12 2c1 4-2 6-2 9a4 4 0 008 0c0-2-1-4-2-5 1 2-1 3-2 3 0-3-1-5-2-7z' },
+        { name: 'Water', sym: '💧', color: '#2563eb', icon: 'M12 2C9 7 6 10.5 6 14a6 6 0 0012 0c0-3.5-3-7-6-12z' },
+        { name: 'Grass', sym: '🍃', color: '#16a34a', icon: 'M17 4C9 4 5 9 5 17c8 0 13-4 12-13zm-8 9l5-5' },
+        { name: 'Electric', sym: '⚡', color: '#d97706', icon: 'M13 2L4 14h6l-1 8 9-12h-6l1-8z' }
       ];
       const RANKS = ['A','2','3','4','5','6','7','8','9','10','J','Q','K'];
-      const state = { players:[], deck:[], discard:[], currentTurn:0, dealerIndex:0, gameNum:1, turnRound:1, turnsInRound:0, phase:'idle', knockerIndex:null, finalTurnsRemaining:0, revealAll:false, busy:false, knockConfirm:false, difficulty:'normal', shiny:false, sound:true, matchRecorded:false, roundLog:[], setRecord:{wins:0,losses:0} };
-      let timers = [], knockResetTimer = null, audioCtx = null;
-      function schedule(fn, ms) { const id = setTimeout(() => { timers = timers.filter(t => t !== id); fn(); }, ms); timers.push(id); }
-      function clearTimers() { timers.forEach(clearTimeout); timers = []; }
-      function addSharedPrize(diff) {
-        const prize = PRIZES[diff] || 25000;
-        try {
-          const cur = parseInt(localStorage.getItem(BANK_KEY) || '10000', 10);
-          const next = (isNaN(cur) || cur < 0 ? 10000 : cur) + prize;
-          localStorage.setItem(BANK_KEY, String(next));
-        } catch (_) {}
-        return prize;
-      }
-      function playTone(freq, dur=0.08, type='sine', vol=0.07) { if (!state.sound) return; try { if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)(); if (audioCtx.state === 'suspended') audioCtx.resume(); const osc = audioCtx.createOscillator(), gain = audioCtx.createGain(); osc.type = type; osc.frequency.setValueAtTime(freq, audioCtx.currentTime); gain.gain.setValueAtTime(vol, audioCtx.currentTime); gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur); osc.connect(gain); gain.connect(audioCtx.destination); osc.start(); osc.stop(audioCtx.currentTime + dur); } catch (_) {} }
-      const AudioFX = { card:()=>playTone(320,0.05,'sine',0.06), knock:()=>playTone(150,0.1,'square',0.1), win:()=>playTone(659,0.14,'triangle',0.09), lose:()=>playTone(190,0.18,'sawtooth',0.07) };
-      function addLog(text, type='') { state.roundLog.unshift({ text, type }); if (state.roundLog.length > 20) state.roundLog.pop(); el('actionLogList').innerHTML = state.roundLog.map(i => '<div class="log-entry ' + i.type + '">' + i.text + '</div>').join(''); }
+      const state = { players: [], deck: [], discard: [], currentTurn: 0, dealerIndex: 0, gameNum: 1, turnRound: 1, turnsInRound: 0, phase: 'idle', knockerIndex: null, finalTurnsRemaining: 0, revealAll: false, busy: false, difficulty: 'normal', shiny: false, sound: true, matchRecorded: false, roundLog: [], setRecord: { wins: 0, losses: 0 } };
+      let timers = [];
+      function schedule(fn, ms) { const id = setTimeout(() => { timers = timers.filter(t => t !== id); fn(); }, ms); timers.push(id); return id; }
+      function clearTimers() { for (const id of timers) clearTimeout(id); timers = []; }
+      function loadPrefs() { try { const raw = localStorage.getItem(STORAGE_PREFS); if (!raw) return; const d = JSON.parse(raw); if (['easy','normal','boss'].includes(d.difficulty)) state.difficulty = d.difficulty; if (typeof d.shiny === 'boolean') state.shiny = d.shiny; if (typeof d.sound === 'boolean') state.sound = d.sound; } catch (_) {} }
+      function savePrefs() { try { localStorage.setItem(STORAGE_PREFS, JSON.stringify({ difficulty: state.difficulty, shiny: state.shiny, sound: state.sound })); } catch (_) {} }
+      function loadHistory() { try { const raw = localStorage.getItem(STORAGE_HISTORY); const l = raw ? JSON.parse(raw) : []; return Array.isArray(l) ? l : []; } catch (_) { return []; } }
+      function saveHistoryEntry(entry) { try { const l = loadHistory(); l.unshift(entry); localStorage.setItem(STORAGE_HISTORY, JSON.stringify(l.slice(0, 10))); } catch (_) {} }
+      function loadSetRecord() { try { const raw = localStorage.getItem(STORAGE_SET_RECORD); if (!raw) return; const d = JSON.parse(raw); if (typeof d.wins === 'number' && typeof d.losses === 'number') state.setRecord = { wins: d.wins, losses: d.losses }; } catch (_) {} }
+      function saveSetRecord() { try { localStorage.setItem(STORAGE_SET_RECORD, JSON.stringify(state.setRecord)); } catch (_) {} }
+      function updateSetRecordUI() { const { wins, losses } = state.setRecord; const setNum = wins + losses + (state.matchRecorded ? 0 : 1); el('headerSetPill').textContent = 'SET ' + setNum + ' • ' + wins + '-' + losses; el('setRecordSummary').textContent = wins + 'W - ' + losses + 'L'; }
+      function addLog(text, type = '') { state.roundLog.unshift({ text, type }); if (state.roundLog.length > 24) state.roundLog.pop(); renderLog(); }
+      function clearLog() { state.roundLog = []; renderLog(); }
+      function renderLog() { el('logRoundTag').textContent = 'G' + state.gameNum + ' • R' + state.turnRound; el('actionLogList').innerHTML = state.roundLog.length ? state.roundLog.map(item => '<div class="log-entry ' + item.type + '">' + item.text + '</div>').join('') : '<div class="log-entry">Waiting for first move...</div>'; }
+      let audioCtx = null;
+      function playTone(freq, dur = 0.08, type = 'sine', vol = 0.07, delay = 0) { if (!state.sound) return; try { if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)(); if (audioCtx.state === 'suspended') audioCtx.resume(); const now = audioCtx.currentTime + delay, osc = audioCtx.createOscillator(), gain = audioCtx.createGain(); osc.type = type; osc.frequency.setValueAtTime(freq, now); gain.gain.setValueAtTime(vol, now); gain.gain.exponentialRampToValueAtTime(0.001, now + dur); osc.connect(gain); gain.connect(audioCtx.destination); osc.start(now); osc.stop(now + dur); } catch (_) {} }
+      const AudioFX = { card: () => playTone(320, 0.05, 'sine', 0.06), improve: () => { playTone(620, 0.06, 'triangle', 0.07); playTone(930, 0.1, 'triangle', 0.08, 0.05); }, knock: () => { playTone(150, 0.09, 'square', 0.1); playTone(115, 0.11, 'square', 0.1, 0.12); }, win: () => { playTone(523, 0.1, 'triangle', 0.08); playTone(659, 0.14, 'triangle', 0.09, 0.09); }, lose: () => playTone(190, 0.18, 'sawtooth', 0.07), megaScat: () => [523,659,784,1046,1318,1568].forEach((f, i) => playTone(f, i === 5 ? 0.36 : 0.09, 'triangle', 0.11, i * 0.065)), ambush: () => { playTone(185, 0.16, 'sawtooth', 0.1, 0); playTone(147, 0.2, 'sawtooth', 0.11, 0.12); playTone(110, 0.3, 'square', 0.1, 0.24); } };
+      function flashEdge(cls) { const g = el('edgeGlow'); g.className = 'edge-glow ' + cls; schedule(() => g.className = 'edge-glow', 850); }
+      function triggerHoloWave() { const w = document.createElement('div'); w.className = 'holo-wave'; el('fxLayer').appendChild(w); schedule(() => w.remove(), 950); }
+      function triggerAmbushEmblem() { const r = document.createElement('div'); r.className = 'ambush-emblem'; r.textContent = 'R'; el('fxLayer').appendChild(r); schedule(() => r.remove(), 1100); }
+      function triggerCoinPop(text, cls = 'win') { const p = document.createElement('div'); p.className = 'coin-pop ' + cls; p.textContent = text; el('fxLayer').appendChild(p); schedule(() => p.remove(), 1450); }
+      function triggerConfetti(count = 36) { const colors = ['#facc15','#34d399','#ef4444','#60a5fa','#fff']; for (let i = 0; i < count; i++) { const c = document.createElement('div'); c.className = 'confetti' + (i % 4 === 0 ? ' pokeball' : ''); c.style.left = '50%'; c.style.top = '45%'; if (i % 4 !== 0) c.style.background = colors[i % colors.length]; c.style.setProperty('--dx', ((Math.random() - 0.5) * 320) + 'px'); c.style.setProperty('--dy', ((Math.random() - 0.25) * 340) + 'px'); el('fxLayer').appendChild(c); schedule(() => c.remove(), 1300); } }
+      function shakeScreen() { const r = el('gameRoot'); r.classList.remove('shake-screen'); void r.offsetWidth; r.classList.add('shake-screen'); }
       function makeCardBackSVG() { return '<svg viewBox="0 0 56 80" width="56" height="80"><rect width="56" height="80" rx="7" fill="#18181b" stroke="#facc15" stroke-width="2.5"/><rect x="6" y="6" width="44" height="68" rx="4" fill="#7f1d1d"/><circle cx="28" cy="40" r="14" fill="#09090b" stroke="#facc15" stroke-width="2"/><text x="28" y="45" text-anchor="middle" fill="#facc15" font-size="16" font-weight="900">R</text></svg>'; }
-      function makeCardFaceSVG(c) { const s = SUITS[c.suitIdx]; return '<svg viewBox="0 0 56 80" width="56" height="80"><rect width="56" height="80" rx="7" fill="#fff" stroke="#e2e8f0"/><text x="6" y="16" fill="' + s.color + '" font-size="13" font-weight="900">' + c.rank + '</text><g transform="translate(16,28) scale(1)"><path d="' + s.icon + '" fill="' + s.color + '"/></g><text x="50" y="73" text-anchor="end" fill="' + s.color + '" font-size="13" font-weight="900">' + c.rank + '</text></svg>'; }
-      function createDeck() { const d = []; for (let s = 0; s < 4; s++) for (const rank of RANKS) d.push({ rank, suitIdx:s, value: rank==='A'?11:(['10','J','Q','K'].includes(rank)?10:parseInt(rank,10)) }); for (let i = d.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = d[i]; d[i] = d[j]; d[j] = t; } return d; }
-      function evalHand(cards) { if (!cards.length) return { score:0, label:'0' }; if (cards.length===3 && cards[0].rank===cards[1].rank && cards[1].rank===cards[2].rank) return { score:30.5, label:'30.5' }; const sums = [0,0,0,0]; cards.forEach(c => sums[c.suitIdx] += c.value); let best = 0, bi = 0; for (let s = 0; s < 4; s++) if (sums[s] > best) { best = sums[s]; bi = s; } return { score:best, label:best + ' ' + SUITS[bi].sym }; }
-      function getAlive() { return state.players.map((p,i) => p.eliminated ? -1 : i).filter(i => i !== -1); }
-      function getNextAlive(from) { for (let s = 1; s <= 4; s++) { const i = (from + s) % 4; if (!state.players[i].eliminated) return i; } return from; }
-      function ensureDeck() { if (state.deck.length > 0 || state.discard.length <= 1) return; const top = state.discard.pop(); state.deck = state.discard.slice().sort(() => Math.random() - 0.5); state.discard = [top]; }
-      function updateDiffUI() { el('diffBadge').textContent = state.difficulty.toUpperCase(); document.querySelectorAll('.diff-btn').forEach(b => { b.className = 'diff-btn'; if (b.dataset.diff === state.difficulty) b.classList.add('active-' + b.dataset.diff); }); }
-      function initNewMatch() { clearTimers(); state.matchRecorded = false; state.players = [ { name:'TRAINER', avatar:'T', isHuman:true, coins:4, honor:true, eliminated:false, hand:[], turnsTaken:0 }, { name:'JESSIE', avatar:'R', isHuman:false, coins:4, honor:true, eliminated:false, hand:[], turnsTaken:0 }, { name:'JAMES', avatar:'R', isHuman:false, coins:4, honor:true, eliminated:false, hand:[], turnsTaken:0 }, { name:'GIOVANNI', avatar:'R', isHuman:false, coins:4, honor:true, eliminated:false, hand:[], turnsTaken:0 } ]; state.gameNum = 1; state.dealerIndex = Math.floor(Math.random() * 4); startRound(); }
+      function makeCardFaceSVG(c) { const s = SUITS[c.suitIdx]; return '<svg viewBox="0 0 56 80" width="56" height="80"><rect width="56" height="80" rx="7" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/><text x="6" y="16" fill="' + s.color + '" font-size="13" font-weight="900">' + c.rank + '</text><g transform="translate(16,28) scale(1)"><path d="' + s.icon + '" fill="' + s.color + '"/></g><text x="50" y="73" text-anchor="end" fill="' + s.color + '" font-size="13" font-weight="900">' + c.rank + '</text></svg>'; }
+      function cardLabel(card) { if (!card) return ''; const s = SUITS[card.suitIdx]; return '[' + card.rank + (s ? s.sym : '') + ']'; }
+      function createDeck() { const deck = []; for (let s = 0; s < 4; s++) for (const rank of RANKS) deck.push({ rank, suitIdx: s, value: rank === 'A' ? 11 : (['10','J','Q','K'].includes(rank) ? 10 : parseInt(rank, 10)) }); for (let i = deck.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [deck[i], deck[j]] = [deck[j], deck[i]]; } return deck; }
+      function evalHand(cards) { if (!cards || !cards.length) return { score: 0, suitIdx: 0, label: '0' }; if (cards.length === 3 && cards[0].rank === cards[1].rank && cards[1].rank === cards[2].rank) return { score: 30.5, suitIdx: -1, label: '30.5 (3×' + cards[0].rank + ')' }; const sums = [0,0,0,0]; for (const c of cards) sums[c.suitIdx] += c.value; let best = 0, idx = 0; for (let s = 0; s < 4; s++) if (sums[s] > best) { best = sums[s]; idx = s; } return { score: best, suitIdx: idx, label: best + ' ' + SUITS[idx].sym }; }
+      function getAliveIndices() { return state.players.map((p, i) => p.eliminated ? -1 : i).filter(i => i !== -1); }
+      function getNextAlive(fromIdx) { for (let step = 1; step <= state.players.length; step++) { const idx = (fromIdx + step) % state.players.length; if (!state.players[idx].eliminated) return idx; } return fromIdx; }
+      function ensureDeck() { if (state.deck.length > 0 || state.discard.length <= 1) return; const top = state.discard.pop(); state.deck = [...state.discard]; for (let i = state.deck.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [state.deck[i], state.deck[j]] = [state.deck[j], state.deck[i]]; } state.discard = [top]; addLog('Deck reshuffled from Discard.'); }
+      function setPrompt(msg) { el('promptPill').textContent = msg; }
+      function setDifficulty(diff) { state.difficulty = diff; savePrefs(); updateDifficultyUI(); }
+      function updateDifficultyUI() { el('diffBadge').textContent = state.difficulty.toUpperCase(); document.querySelectorAll('.diff-btn').forEach(b => { b.className = 'diff-btn'; if (b.dataset.diff === state.difficulty) b.classList.add('active-' + state.difficulty); }); }
+      function updateSoundUI() { el('soundBtn').textContent = state.sound ? '🔊' : '🔇'; el('menuSoundBtn').textContent = 'Audio: ' + (state.sound ? 'ON' : 'OFF'); }
+      function renderHistory() {
+        const list = loadHistory(), wins = list.filter(g => g.won).length; el('recordSummary').textContent = wins + 'W - ' + (list.length - wins) + 'L (' + list.length + '/10)';
+        el('historyList').innerHTML = list.length ? list.map(g => '<div class="history-item ' + (g.won ? 'win' : 'lose') + '"><div><div style="font-weight:900;color:' + (g.won ? '#6ee7b7' : '#fca5a5') + ';">' + (g.won ? '🏆 WIN' : '💀 LOSS') + ' • ' + g.winner + '</div><div style="font-size:9px;color:#94a3b8;">' + g.date + ' • ' + g.rounds + ' Games</div></div><span class="rank-badge">' + g.difficulty + '</span></div>').join('') : '<div style="text-align:center;color:#64748b;font-size:11px;padding:8px;">No sets recorded yet.</div>';
+      }
+      function initNewMatch() {
+        clearTimers(); state.matchRecorded = false;
+        state.players = [
+          { name: 'TRAINER', avatar: 'T', isHuman: true, coins: 4, honor: true, eliminated: false, hand: [], turnsTaken: 0 },
+          { name: 'JESSIE', avatar: 'R', isHuman: false, coins: 4, honor: true, eliminated: false, hand: [], turnsTaken: 0 },
+          { name: 'JAMES', avatar: 'R', isHuman: false, coins: 4, honor: true, eliminated: false, hand: [], turnsTaken: 0 },
+          { name: 'GIOVANNI', avatar: 'R', isHuman: false, coins: 4, honor: true, eliminated: false, hand: [], turnsTaken: 0 }
+        ];
+        state.gameNum = 1; state.turnRound = 1; state.turnsInRound = 0; state.dealerIndex = Math.floor(Math.random() * state.players.length); startRound();
+      }
       function startRound() {
-        clearTimers(); state.knockConfirm = false; el('showdownModal').classList.remove('open'); el('gameOverModal').classList.remove('open');
-        state.deck = createDeck(); state.discard = []; state.roundLog = []; state.turnRound = 1; state.turnsInRound = 0; state.knockerIndex = null; state.finalTurnsRemaining = 0; state.revealAll = false; state.busy = false;
+        clearTimers(); el('showdownModal').classList.remove('open'); el('gameOverModal').classList.remove('open');
+        state.deck = createDeck(); state.discard = []; clearLog(); state.turnRound = 1; state.turnsInRound = 0; state.knockerIndex = null; state.finalTurnsRemaining = 0; state.revealAll = false; state.busy = false;
         state.players.forEach(p => { p.hand = []; p.turnsTaken = 0; });
-        const alive = getAlive(); if (alive.length <= 1) { finishMatch(alive[0]); return; }
-        for (let r = 0; r < 3; r++) alive.forEach(i => state.players[i].hand.push(state.deck.pop()));
-        state.discard.push(state.deck.pop()); state.currentTurn = getNextAlive(state.dealerIndex); addLog('Game ' + state.gameNum + ' dealt.');
-        for (const i of alive) if (evalHand(state.players[i].hand).score === 31) { handleScatBlitz(i); return; }
-        if (state.players[state.currentTurn].isHuman) { state.phase = 'draw'; el('promptPill').textContent = "TRAINER's turn! Draw from Deck or Discard."; render(); } else { state.phase = 'cpu'; el('promptPill').textContent = state.players[state.currentTurn].name + "'s turn..."; render(); schedule(runCpuTurn, 600); }
+        const alive = getAliveIndices(); if (alive.length <= 1) { finishMatch(alive[0]); return; }
+        for (let r = 0; r < 3; r++) for (const idx of alive) state.players[idx].hand.push(state.deck.pop());
+        const firstDisc = state.deck.pop(); state.discard.push(firstDisc);
+        state.currentTurn = getNextAlive(state.dealerIndex);
+        addLog('Game ' + state.gameNum + ' dealt by ' + state.players[state.dealerIndex].name + '. First: ' + state.players[state.currentTurn].name + '. Up: ' + cardLabel(firstDisc));
+        AudioFX.card();
+        for (const idx of alive) if (evalHand(state.players[idx].hand).score === 31) { handleScatBlitz(idx); return; }
+        if (state.players[state.currentTurn].isHuman) { state.phase = 'draw'; setPrompt("TRAINER's turn! Draw from Deck or Discard."); render(); }
+        else { state.phase = 'cpu'; setPrompt(state.players[state.currentTurn].name + "'s turn..."); render(); schedule(runCpuTurn, 650); }
       }
-      function handleScatBlitz(wi) {
-        const w = state.players[wi]; state.revealAll = true; state.phase = 'showdown'; state.busy = true; addLog('⚡ ' + w.name + ' hit 31 SCAT!', 'scat'); render();
-        schedule(() => { const res = state.players.filter(p => !p.eliminated).map((p,_,a) => { const idx = state.players.indexOf(p), ev = evalHand(p.hand); if (idx === wi) return { p, ev, badge:'⚡ 31!', badgeCls:'win', cardCls:'win' }; const pen = applyPenalty(p, 1); return { p, ev, badge:pen.badge, badgeCls:'lose', cardCls:'lose' }; }); showShowdown('⚡ ' + w.name + ' HIT 31!', 'Everyone else loses 1 life!', res); }, 1000);
+      function handleScatBlitz(winnerIdx) {
+        const w = state.players[winnerIdx]; state.revealAll = true; state.phase = 'showdown'; state.busy = true;
+        addLog('⚡ ' + w.name + ' hit 31 SCAT BLITZ!', 'scat'); render();
+        if (w.isHuman) { AudioFX.megaScat(); flashEdge('bj'); triggerHoloWave(); triggerConfetti(44); triggerCoinPop('MEGA SCAT! 31 BLITZ!', 'bj'); }
+        else { AudioFX.ambush(); flashEdge('ambush'); triggerAmbushEmblem(); shakeScreen(); triggerCoinPop('TEAM ROCKET SCAT! (' + w.name + ')', 'ambush'); }
+        schedule(() => {
+          const results = []; state.players.forEach((p, i) => { if (p.eliminated) return; const ev = evalHand(p.hand); if (i === winnerIdx) results.push({ p, ev, badge: '⚡ 31 SCAT!', badgeCls: 'win', cardCls: 'win' }); else { const pen = applyPenalty(p, 1); results.push({ p, ev, badge: pen.badge, badgeCls: 'lose', cardCls: 'lose' }); } });
+          showShowdown('⚡ ' + w.name + ' HIT 31!', 'Everyone else loses 1 life!', results);
+        }, w.isHuman ? 1400 : 1200);
       }
-      function applyPenalty(p, amt) { let ko = false; for (let i = 0; i < amt; i++) { if (p.eliminated) break; if (p.coins > 0) p.coins--; else if (p.honor) { p.honor = false; p.eliminated = true; ko = true; } } return ko ? { badge:'☠️ KO' } : { badge:'-' + amt + ' LIFE' }; }
-      function onHumanDraw(src) {
+      function onHumanDraw(source) {
         if (state.busy || state.phase !== 'draw' || state.currentTurn !== 0) return;
-        state.knockConfirm = false; const me = state.players[0]; ensureDeck(); const c = src === 'deck' ? state.deck.pop() : state.discard.pop(); if (!c) return;
-        me.hand.push(c); AudioFX.card(); state.phase = 'discard'; el('promptPill').textContent = 'Tap 1 card to discard.'; render();
+        const me = state.players[0]; if (!me || me.eliminated) return;
+        let card = null;
+        if (source === 'deck') { ensureDeck(); card = state.deck.pop(); if (card) addLog('TRAINER drew ' + cardLabel(card) + ' from Deck.', 'trainer'); }
+        else { card = state.discard.pop(); if (card) addLog('TRAINER took ' + cardLabel(card) + ' from Discard.', 'trainer'); }
+        if (!card) return;
+        const prev = evalHand(me.hand).score; me.hand.push(card); const next = evalHand(me.hand).score;
+        if (next > prev) { AudioFX.improve(); triggerCoinPop('+' + (next - prev) + ' PTS!', 'win'); } else AudioFX.card();
+        state.phase = 'discard'; setPrompt('TRAINER drew ' + cardLabel(card) + '. Tap 1 card to discard.'); render();
       }
       function onHumanDiscard(idx) {
         if (state.busy || state.phase !== 'discard' || state.currentTurn !== 0) return;
-        const me = state.players[0], [d] = me.hand.splice(idx, 1); state.discard.push(d); me.turnsTaken++; AudioFX.card(); addLog('TRAINER discarded ' + d.rank, 'trainer');
-        if (evalHand(me.hand).score === 31) { handleScatBlitz(0); return; } advanceTurn(false);
+        const me = state.players[0]; const [disc] = me.hand.splice(idx, 1); state.discard.push(disc); me.turnsTaken += 1; AudioFX.card();
+        addLog('TRAINER discarded ' + cardLabel(disc) + '.', 'trainer');
+        if (evalHand(me.hand).score === 31) { handleScatBlitz(0); return; }
+        advanceTurn(false);
       }
-      function onHumanKnock() {
-        if (state.busy || state.phase !== 'draw' || state.currentTurn !== 0 || state.knockerIndex !== null || state.players[0].turnsTaken < 1) return;
-        if (!state.knockConfirm) { state.knockConfirm = true; el('promptPill').textContent = 'Tap Knock again to confirm.'; if (knockResetTimer) clearTimeout(knockResetTimer); knockResetTimer = setTimeout(() => { state.knockConfirm = false; render(); }, 3500); render(); return; }
-        state.knockConfirm = false; triggerKnock(0);
+      function onHumanKnock() { if (state.busy || state.phase !== 'draw' || state.currentTurn !== 0 || state.knockerIndex !== null || state.players[0].turnsTaken < 1) return; triggerKnock(0); }
+      function triggerKnock(idx) {
+        state.knockerIndex = idx; state.finalTurnsRemaining = getAliveIndices().length - 1; state.busy = true; AudioFX.knock();
+        const name = state.players[idx].name; setPrompt(name + ' KNOCKED! Final turn for everyone else!'); addLog('✊ ' + name + ' KNOCKED!', 'knock'); render();
+        schedule(() => { state.busy = false; advanceTurn(true); }, 650);
       }
-      function triggerKnock(idx) { state.knockerIndex = idx; state.finalTurnsRemaining = getAlive().length - 1; state.busy = true; AudioFX.knock(); addLog('✊ ' + state.players[idx].name + ' KNOCKED!', 'knock'); render(); schedule(() => { state.busy = false; advanceTurn(true); }, 550); }
       function advanceTurn(justKnocked) {
-        state.turnsInRound++; if (state.turnsInRound >= getAlive().length) { state.turnsInRound = 0; state.turnRound++; }
-        if (!justKnocked && state.knockerIndex !== null) { state.finalTurnsRemaining--; if (state.finalTurnsRemaining <= 0) { state.revealAll = true; state.phase = 'showdown'; render(); schedule(resolveKnock, 400); return; } }
-        state.currentTurn = getNextAlive(state.currentTurn); const n = state.players[state.currentTurn];
-        if (n.isHuman) { state.phase = 'draw'; el('promptPill').textContent = state.knockerIndex !== null ? 'FINAL TURN! Draw & discard!' : "TRAINER's turn!"; render(); } else { state.phase = 'cpu'; el('promptPill').textContent = n.name + ' is thinking...'; render(); schedule(runCpuTurn, 520); }
+        if (!justKnocked && state.knockerIndex !== null) {
+          state.finalTurnsRemaining -= 1;
+          if (state.finalTurnsRemaining <= 0) { state.revealAll = true; state.phase = 'showdown'; state.busy = true; render(); schedule(resolveKnockShowdown, 450); return; }
+        }
+        state.turnsInRound += 1;
+        const aliveCount = getAliveIndices().length;
+        if (state.turnsInRound >= aliveCount) { state.turnsInRound = 0; state.turnRound += 1; }
+        state.currentTurn = getNextAlive(state.currentTurn);
+        const next = state.players[state.currentTurn];
+        if (next.isHuman) { state.phase = 'draw'; setPrompt(state.knockerIndex !== null ? "TRAINER's FINAL TURN! Draw & discard!" : (next.turnsTaken < 1 ? "TRAINER's turn! Draw from Deck or Discard." : "TRAINER's turn! Draw or Knock.")); render(); }
+        else { state.phase = 'cpu'; setPrompt(next.name + ' is thinking...'); render(); schedule(runCpuTurn, 600); }
       }
-      function findBestDiscard(hand) { let best = -1, idx = 0; for (let i = 0; i < hand.length; i++) { const sc = evalHand(hand.filter((_,j) => j!==i)).score; if (sc > best) { best = sc; idx = i; } } return { best, idx }; }
+      function findBestDiscard(hand) { let best = -1, idx = 0; for (let i = 0; i < hand.length; i++) { const s = evalHand(hand.filter((_, j) => j !== i)).score; if (s > best) { best = s; idx = i; } } return { best, idx }; }
       function runCpuTurn() {
-        const idx = state.currentTurn, cpu = state.players[idx]; if (!cpu || cpu.eliminated) { advanceTurn(false); return; }
+        if (state.phase !== 'cpu') return;
+        const idx = state.currentTurn, cpu = state.players[idx];
+        if (!cpu || cpu.eliminated) { advanceTurn(false); return; }
         const ev = evalHand(cpu.hand), d = state.difficulty;
-        if (state.knockerIndex === null && cpu.turnsTaken >= 1 && ((d==='easy' && ev.score>=22 && Math.random()<0.25) || (d==='normal' && ev.score>=27) || (d==='boss' && ev.score>=28))) { triggerKnock(idx); return; }
-        ensureDeck(); const top = state.discard[state.discard.length - 1]; const take = top && findBestDiscard(cpu.hand.concat([top])).best > ev.score;
-        cpu.hand.push(take ? state.discard.pop() : state.deck.pop()); AudioFX.card(); render();
-        schedule(() => { const [disc] = cpu.hand.splice(findBestDiscard(cpu.hand).idx, 1); state.discard.push(disc); cpu.turnsTaken++; addLog(cpu.name + ' played a turn.'); if (evalHand(cpu.hand).score === 31) { handleScatBlitz(idx); return; } render(); schedule(() => advanceTurn(false), 380); }, 420);
+        if (state.knockerIndex === null && cpu.turnsTaken >= 1) {
+          if (d === 'easy' && ev.score >= 22 && Math.random() < 0.25) { triggerKnock(idx); return; }
+          if (d === 'normal' && (ev.score >= 28 || (ev.score >= 26 && Math.random() < 0.5))) { triggerKnock(idx); return; }
+          if (d === 'boss' && (ev.score >= 29 || (ev.score >= 27 && Math.random() < 0.65))) { triggerKnock(idx); return; }
+        }
+        const top = state.discard[state.discard.length - 1]; let takeDiscard = false;
+        if (top) { const test = findBestDiscard([...cpu.hand, top]).best; if (d === 'easy') takeDiscard = test > ev.score ? Math.random() < 0.55 : Math.random() < 0.12; else if (d === 'normal') takeDiscard = test > ev.score; else takeDiscard = test > ev.score || test >= 30.5; }
+        let drawn = null; const source = (takeDiscard && top) ? 'discard' : 'deck';
+        if (source === 'discard') { drawn = state.discard.pop(); setPrompt(cpu.name + ' took ' + cardLabel(drawn) + ' from Discard.'); }
+        else { ensureDeck(); drawn = state.deck.pop(); setPrompt(cpu.name + ' drew from Deck.'); }
+        if (drawn) cpu.hand.push(drawn); AudioFX.card(); render();
+        schedule(() => {
+          const discIdx = (d === 'easy' && Math.random() < 0.25) ? Math.floor(Math.random() * cpu.hand.length) : findBestDiscard(cpu.hand).idx;
+          const [disc] = cpu.hand.splice(discIdx, 1); state.discard.push(disc); cpu.turnsTaken += 1; AudioFX.card();
+          if (source === 'discard' && drawn) addLog(cpu.name + ' took ' + cardLabel(drawn) + ' from Discard, discarded ' + cardLabel(disc));
+          else addLog(cpu.name + ' drew from Deck, discarded ' + cardLabel(disc));
+          if (evalHand(cpu.hand).score === 31) { handleScatBlitz(idx); return; }
+          render(); schedule(() => advanceTurn(false), 460);
+        }, 500);
       }
-      function resolveKnock() {
-        const alive = getAlive(), scored = alive.map(idx => ({ idx, p:state.players[idx], ev:evalHand(state.players[idx].hand) }));
-        const min = Math.min(...scored.map(s => s.ev.score)), max = Math.max(...scored.map(s => s.ev.score)), losers = scored.filter(s => s.ev.score === min), sole = losers.length === 1 && losers[0].idx === state.knockerIndex;
-        losers.some(l => l.idx === 0) ? AudioFX.lose() : AudioFX.win();
-        const res = scored.map(s => { if (losers.some(l => l.idx === s.idx)) { const pen = applyPenalty(s.p, sole ? 2 : 1); return { p:s.p, ev:s.ev, badge:pen.badge, badgeCls:'lose', cardCls:'lose' }; } return { p:s.p, ev:s.ev, badge:s.ev.score===max?'👑 TOP':'SAFE', badgeCls:s.ev.score===max?'win':'safe', cardCls:s.ev.score===max?'win':'' }; });
-        showShowdown('Showdown!', 'Lowest (' + min + ') loses a life!', res);
+      function applyPenalty(player, amount) { let ko = false; for (let i = 0; i < amount; i++) { if (player.eliminated) break; if (player.coins > 0) player.coins -= 1; else if (player.honor) { player.honor = false; player.eliminated = true; ko = true; } } return { badge: ko ? '☠️ KNOCKED OUT' : (amount === 2 ? '💥 -2 COINS' : '💥 -1 COIN'), ko }; }
+      function resolveKnockShowdown() {
+        const alive = getAliveIndices(), scored = alive.map(idx => ({ idx, p: state.players[idx], ev: evalHand(state.players[idx].hand) }));
+        const minS = Math.min(...scored.map(s => s.ev.score)), maxS = Math.max(...scored.map(s => s.ev.score));
+        const losers = scored.filter(s => s.ev.score === minS), soleKnocker = losers.length === 1 && losers[0].idx === state.knockerIndex;
+        if (losers.some(l => l.idx === 0)) { AudioFX.lose(); flashEdge('lose'); shakeScreen(); } else { AudioFX.win(); flashEdge('win'); }
+        const results = scored.map(s => { if (losers.some(l => l.idx === s.idx)) { const pen = applyPenalty(s.p, soleKnocker ? 2 : 1); return { p: s.p, ev: s.ev, badge: pen.badge, badgeCls: 'lose', cardCls: 'lose' }; } if (s.ev.score === maxS) return { p: s.p, ev: s.ev, badge: '👑 TOP HAND', badgeCls: 'win', cardCls: 'win' }; return { p: s.p, ev: s.ev, badge: 'SAFE', badgeCls: 'safe', cardCls: '' }; });
+        showShowdown('Showdown!', soleKnocker ? state.players[state.knockerIndex].name + ' knocked sole lowest — DOUBLE penalty!' : 'Lowest score (' + minS + ') loses 1 life!', results);
       }
-      function buildSD(results) { return results.map(r => '<div class="sd-box ' + r.cardCls + '"><div style="font-size:11px;font-weight:900;color:#fff;">' + r.p.name + '</div><div style="font-size:11px;font-weight:900;color:#fde047;">' + r.ev.label + '</div><span class="sd-badge ' + r.badgeCls + '">' + r.badge + '</span></div>').join(''); }
-      function showShowdown(title, sub, res) { const alive = getAlive(); if (alive.length <= 1) { finishMatch(alive[0], res); return; } el('sdTitle').textContent = title; el('sdSub').textContent = sub; el('sdGrid').innerHTML = buildSD(res); el('sdSkipSetBtn').classList.toggle('hidden', !state.players[0].eliminated); el('showdownModal').classList.add('open'); render(); }
-      function finishMatch(wi, res=[]) {
-        const champ = state.players[wi] || state.players[0]; let prizeMsg = '';
-        if (!state.matchRecorded) { state.matchRecorded = true; if (champ.isHuman) { state.setRecord.wins++; const p = addSharedPrize(state.difficulty); prizeMsg = ' +₽' + p.toLocaleString() + ' added to Bankroll!'; } else state.setRecord.losses++; }
-        el('goTitle').textContent = champ.isHuman ? '🏆 Set Victory!' : '💀 ' + champ.name + ' Wins!'; el('goSub').textContent = (champ.isHuman ? 'TRAINER conquered Celadon Casino!' : 'Team Rocket took the set.') + prizeMsg;
-        el('goGrid').innerHTML = res.length ? buildSD(res) : ''; updateDiffUI(); el('gameOverModal').classList.add('open'); state.phase = 'gameover'; render();
+      function buildShowdownHTML(results) { return results.map(r => '<div class="sd-box ' + r.cardCls + '"><div style="font-size:11px;font-weight:900;color:#fff;">' + r.p.name + '</div><div style="display:flex;gap:3px;">' + r.p.hand.map(c => '<span class="opp-mini-face" style="color:' + SUITS[c.suitIdx].color + ';">' + c.rank + SUITS[c.suitIdx].sym + '</span>').join(' ') + '</div><div style="font-size:11px;font-weight:900;color:#fde047;">' + r.ev.label + '</div><span class="sd-badge ' + r.badgeCls + '">' + r.badge + '</span></div>').join(''); }
+      function showShowdown(title, sub, results) {
+        const aliveAfter = getAliveIndices(); state.busy = false;
+        if (aliveAfter.length <= 1) { finishMatch(aliveAfter[0], results); return; }
+        el('sdTitle').textContent = title; el('sdSub').textContent = sub; el('sdGrid').innerHTML = buildShowdownHTML(results);
+        const me = state.players[0];
+        el('sdSkipSetBtn').style.display = (me && me.eliminated) ? 'block' : 'none';
+        el('showdownModal').classList.add('open'); state.phase = 'showdown'; render();
       }
-      function renderCoins(c) { let h = ''; for (let i = 0; i < 4; i++) h += '<span class="mini-coin ' + (i < c ? '' : 'lost') + '"></span>'; return h; }
+      function skipToNextSet() {
+        clearTimers();
+        el('showdownModal').classList.remove('open');
+        const alive = getAliveIndices();
+        if (alive.length <= 1) { finishMatch(alive[0]); return; }
+        let bestIdx = alive[0], bestWeight = -1;
+        for (const idx of alive) {
+          const p = state.players[idx];
+          const w = p.coins + (p.honor ? 1 : 0) + Math.random() * 0.4;
+          if (w > bestWeight) { bestWeight = w; bestIdx = idx; }
+        }
+        finishMatch(bestIdx);
+      }
+      function finishMatch(winnerIdx, results = []) {
+        const champ = state.players[winnerIdx] || state.players[0];
+        let prizeMsg = '';
+        if (!state.matchRecorded) {
+          state.matchRecorded = true;
+          if (champ.isHuman) {
+            state.setRecord.wins += 1;
+            const PRIZES = { easy: 25000, normal: 50000, boss: 100000 };
+            const prize = PRIZES[state.difficulty] || 50000;
+            try {
+              const cur = parseInt(localStorage.getItem('celadon_unified_balance_v1') || '10000', 10);
+              localStorage.setItem('celadon_unified_balance_v1', String((isNaN(cur) || cur < 0 ? 10000 : cur) + prize));
+            } catch (_) {}
+            prizeMsg = ' +₽' + prize.toLocaleString() + ' added to Bankroll!';
+          } else {
+            state.setRecord.losses += 1;
+          }
+          saveSetRecord(); saveHistoryEntry({ won: champ.isHuman, winner: champ.name, difficulty: state.difficulty, rounds: state.gameNum, date: new Date().toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) });
+          renderHistory(); updateSetRecordUI();
+        }
+        el('goTitle').textContent = champ.isHuman ? '🏆 Victory!' : '💀 ' + champ.name + ' Wins!';
+        el('goSub').textContent = (champ.isHuman ? 'TRAINER conquered Celadon Casino!' : 'Team Rocket took the table. Try again?') + prizeMsg;
+        el('gameOverCard').className = 'modal-card' + (champ.isHuman ? '' : ' danger');
+        el('goGrid').innerHTML = results.length ? buildShowdownHTML(results) : '';
+        if (champ.isHuman) triggerConfetti(42); updateDifficultyUI(); el('gameOverModal').classList.add('open'); state.phase = 'gameover'; render();
+      }
+      function renderCoinsHTML(cnt) { let h = ''; for (let i = 0; i < 4; i++) h += '<span class="mini-coin ' + (i < cnt ? '' : 'lost') + '"></span>'; return h; }
       function render() {
-        el('roundLabel').textContent = 'Game ' + state.gameNum + ' • Rd ' + state.turnRound; el('deckLabel').textContent = 'Deck: ' + state.deck.length; el('headerSetPill').textContent = 'SET ' + (state.setRecord.wins + state.setRecord.losses + 1) + ' • ' + state.setRecord.wins + '-' + state.setRecord.losses;
-        el('knockPill').classList.toggle('hidden', state.knockerIndex === null);
-        el('opponentsGrid').innerHTML = state.players.slice(1).map((p, i) => '<div class="opp-card ' + (state.currentTurn===i+1 && state.phase==='cpu' ? 'active-turn' : '') + (p.eliminated ? ' eliminated' : '') + '"><div class="opp-header"><div class="opp-avatar">' + p.avatar + '</div><span class="opp-name">' + p.name + '</span></div><div class="lives-row">' + renderCoins(p.coins) + '</div><span class="honor-badge ' + (p.honor ? '' : 'lost') + '">🛡️ ' + (p.honor ? 'HONOR' : 'OUT') + '</span><div class="opp-cards-row">' + (p.eliminated ? 'KO' : (state.revealAll ? p.hand.map(c => '<span class="opp-mini-face" style="color:' + SUITS[c.suitIdx].color + '">' + c.rank + SUITS[c.suitIdx].sym + '</span>').join('') : '<div class="opp-mini-back"></div><div class="opp-mini-back"></div><div class="opp-mini-back"></div>')) + '</div></div>').join('');
+        el('gameLabel').textContent = 'Game ' + state.gameNum; el('roundLabel').textContent = 'Rd ' + state.turnRound; el('deckLabel').textContent = 'Deck: ' + state.deck.length; updateSetRecordUI();
+        const kp = el('knockPill'); kp.classList.toggle('hidden', state.knockerIndex === null); if (state.knockerIndex !== null && state.players[state.knockerIndex]) kp.textContent = '✊ ' + state.players[state.knockerIndex].name + ' Knocked';
+        el('opponentsGrid').innerHTML = state.players.slice(1).map((p, i) => { const idx = i + 1, isTurn = state.currentTurn === idx && state.phase === 'cpu', isD = state.dealerIndex === idx && !p.eliminated, ev = evalHand(p.hand); const cards = p.eliminated ? '<span style="font-size:9px;font-weight:900;color:#ef4444;">KO</span>' : state.revealAll ? p.hand.map(c => '<span class="opp-mini-face" style="color:' + SUITS[c.suitIdx].color + ';">' + c.rank + SUITS[c.suitIdx].sym + '</span>').join('') : p.hand.map(() => '<div class="opp-mini-back"></div>').join(''); return '<div class="opp-card ' + (isTurn ? 'active-turn' : '') + ' ' + (p.eliminated ? 'eliminated' : '') + '"><div class="opp-header"><div class="opp-avatar">' + p.avatar + '</div><span class="opp-name">' + p.name + '</span>' + (isD ? '<span class="dealer-chip">DEAL</span>' : '') + '</div><div class="lives-row">' + renderCoinsHTML(p.coins) + '</div><span class="honor-badge ' + (p.honor ? '' : 'lost') + '">🛡️ ' + (p.honor ? 'HONOR' : 'OUT') + '</span><div class="opp-cards-row">' + cards + '</div>' + (state.revealAll && !p.eliminated ? '<span class="opp-score-tag">' + ev.label + '</span>' : '') + '</div>'; }).join('');
         const canDraw = state.currentTurn === 0 && state.phase === 'draw' && !state.busy;
         el('deckBtn').innerHTML = makeCardBackSVG(); el('deckBtn').disabled = !canDraw; el('deckBtn').classList.toggle('pile-ready', canDraw);
         const last3 = state.discard.slice(-3); el('discardBtn').disabled = !canDraw || !last3.length;
-        el('discardBtn').innerHTML = !last3.length ? '<div class="discard-empty">EMPTY</div>' : last3.map((c,i) => '<div class="discard-fan-card ' + (last3.length-1-i===0?'top-card':(last3.length-1-i===1?'older-1':'older-2')) + '">' + makeCardFaceSVG(c) + '</div>').join('');
+        el('discardBtn').innerHTML = !last3.length ? '<div class="discard-empty">EMPTY</div>' : last3.map((c, i) => { const ft = last3.length - 1 - i; const cls = ft === 0 ? 'top-card ' + (canDraw ? 'pile-ready' : '') : (ft === 1 ? 'older-1' : 'older-2'); return '<div class="discard-fan-card ' + cls + '">' + makeCardFaceSVG(c) + '</div>'; }).join('');
         const me = state.players[0]; if (!me) return;
-        el('playerCoins').innerHTML = renderCoins(me.coins); el('playerHonor').className = 'honor-badge ' + (me.honor ? '' : 'lost'); el('playerHonor').textContent = me.honor ? '🛡️ HONOR' : '💔 OUT';
-        const myEv = evalHand(me.hand); el('playerScore').textContent = myEv.label;
-        const canDisc = state.phase === 'discard' && state.currentTurn === 0 && !state.busy;
-        el('playerCardsRow').innerHTML = me.eliminated ? '<span style="color:#ef4444;font-weight:900;">Knocked out!</span>' : me.hand.map((c,idx) => '<button class="card-btn" data-idx="' + idx + '" ' + (canDisc ? '' : 'disabled') + '><div class="card">' + makeCardFaceSVG(c) + '</div></button>').join('');
-        if (canDisc) el('playerCardsRow').querySelectorAll('button[data-idx]').forEach(b => b.addEventListener('click', () => onHumanDiscard(parseInt(b.dataset.idx, 10))));
-        el('knockBtn').classList.toggle('hidden', me.eliminated); el('skipSetBtn').classList.toggle('hidden', !me.eliminated || state.phase === 'gameover');
-        el('knockBtn').disabled = !(state.currentTurn===0 && state.phase==='draw' && state.knockerIndex===null && me.turnsTaken>=1 && !me.eliminated && !state.busy);
-        el('knockBtn').textContent = (me.turnsTaken<1 && state.knockerIndex===null && !me.eliminated) ? '🔒 Wait 1 Turn' : (state.knockConfirm ? '✊ Tap Again?' : '✊ Knock');
+        el('playerZone').classList.toggle('active-turn', state.currentTurn === 0 && (state.phase === 'draw' || state.phase === 'discard'));
+        el('playerDealerChip').style.display = (state.dealerIndex === 0 && !me.eliminated) ? 'inline-flex' : 'none';
+        el('playerCoins').innerHTML = renderCoinsHTML(me.coins); el('playerHonor').className = 'honor-badge ' + (me.honor ? '' : 'lost'); el('playerHonor').textContent = me.honor ? '🛡️ HONOR' : '💔 OUT';
+        const myEv = evalHand(me.hand); el('playerScore').textContent = myEv.label; el('playerScore').classList.toggle('high', myEv.score >= 27);
+        const canDisc = state.phase === 'discard' && state.currentTurn === 0 && !state.busy, row = el('playerCardsRow');
+        if (me.eliminated) row.innerHTML = '<span style="font-size:12px;font-weight:900;color:#ef4444;">TRAINER is knocked out!</span>';
+        else { row.innerHTML = me.hand.map((c, idx) => '<button class="card-btn" data-idx="' + idx + '" ' + (canDisc ? '' : 'disabled') + '><div class="card hit-pop ' + (canDisc ? 'selectable' : '') + ' ' + (myEv.score === 31 ? 'scat-glow' : '') + '">' + makeCardFaceSVG(c) + '</div></button>').join(''); if (canDisc) row.querySelectorAll('button[data-idx]').forEach(b => b.addEventListener('click', () => onHumanDiscard(parseInt(b.dataset.idx, 10)))); }
+        const waitTurn = me.turnsTaken < 1;
+        const knockBtn = el('knockBtn'), skipBtn = el('skipSetBtn');
+        if (me.eliminated && state.phase !== 'gameover') {
+          knockBtn.style.display = 'none';
+          skipBtn.style.display = 'block';
+        } else {
+          knockBtn.style.display = 'block';
+          skipBtn.style.display = 'none';
+          knockBtn.disabled = !(state.currentTurn === 0 && state.phase === 'draw' && state.knockerIndex === null && !waitTurn && !me.eliminated && !state.busy);
+          knockBtn.textContent = (waitTurn && state.knockerIndex === null && !me.eliminated) ? '🔒 Wait 1 Turn' : '✊ Knock';
+        }
       }
       function init() {
-        updateDiffUI();
-        el('switchHubBtn').addEventListener('click', () => window.parent.postMessage('RETURN_HUB', '*'));
+        loadPrefs(); loadSetRecord(); document.body.classList.toggle('shiny', state.shiny); updateSoundUI(); updateDifficultyUI(); updateSetRecordUI(); renderHistory(); renderLog();
         el('startGameBtn').addEventListener('click', () => { el('setupModal').classList.remove('open'); initNewMatch(); });
         el('deckBtn').addEventListener('click', () => onHumanDraw('deck')); el('discardBtn').addEventListener('click', () => onHumanDraw('discard'));
         el('knockBtn').addEventListener('click', onHumanKnock);
-        el('skipSetBtn').addEventListener('click', () => finishMatch(getAlive()[0] ?? 1));
-        el('sdSkipSetBtn').addEventListener('click', () => { el('showdownModal').classList.remove('open'); finishMatch(getAlive()[0] ?? 1); });
-        el('nextRoundBtn').addEventListener('click', () => { state.gameNum++; state.dealerIndex = getNextAlive(state.dealerIndex); startRound(); });
+        el('skipSetBtn').addEventListener('click', skipToNextSet);
+        el('sdSkipSetBtn').addEventListener('click', skipToNextSet);
+        el('newMatchBtn').addEventListener('click', () => el('setupModal').classList.add('open'));
+        el('nextRoundBtn').addEventListener('click', () => { state.gameNum += 1; state.dealerIndex = getNextAlive(state.dealerIndex); startRound(); });
         el('playAgainBtn').addEventListener('click', initNewMatch);
-        el('shinyBtn').addEventListener('click', () => { state.shiny = !state.shiny; document.body.classList.toggle('shiny', state.shiny); });
-        el('soundBtn').addEventListener('click', () => { state.sound = !state.sound; el('soundBtn').textContent = state.sound ? '🔊' : '🔇'; el('menuSoundBtn').textContent = 'Audio: ' + (state.sound ? 'ON' : 'OFF'); });
-        el('menuSoundBtn').addEventListener('click', () => el('soundBtn').click());
-        el('fsBtn').addEventListener('click', () => window.parent.postMessage('TOGGLE_FS', '*'));
-        el('statsBtn').addEventListener('click', () => el('statsModal').classList.add('open'));
+        el('shinyBtn').addEventListener('click', () => { state.shiny = !state.shiny; document.body.classList.toggle('shiny', state.shiny); savePrefs(); });
+        const toggleSound = () => { state.sound = !state.sound; updateSoundUI(); savePrefs(); };
+        el('soundBtn').addEventListener('click', toggleSound); el('menuSoundBtn').addEventListener('click', toggleSound);
+        el('statsBtn').addEventListener('click', () => { renderHistory(); updateDifficultyUI(); el('statsModal').classList.add('open'); });
         el('menuRestartBtn').addEventListener('click', () => { el('statsModal').classList.remove('open'); initNewMatch(); });
         el('closeStatsBtn').addEventListener('click', () => el('statsModal').classList.remove('open'));
-        document.querySelectorAll('.diff-btn').forEach(b => b.addEventListener('click', () => { state.difficulty = b.dataset.diff; updateDiffUI(); }));
+        el('clearHistoryBtn').addEventListener('click', () => { try { localStorage.removeItem(STORAGE_HISTORY); localStorage.removeItem(STORAGE_SET_RECORD); } catch (_) {} state.setRecord = { wins: 0, losses: 0 }; updateSetRecordUI(); renderHistory(); });
+        document.querySelectorAll('.diff-btn').forEach(b => b.addEventListener('click', () => setDifficulty(b.dataset.diff)));
+        el('switchHubBtn').addEventListener('click', () => window.parent.postMessage('RETURN_HUB', '*'));
+        el('fsBtn').addEventListener('click', () => window.parent.postMessage('TOGGLE_FS', '*'));
       }
       if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
     })();
@@ -1766,257 +2013,124 @@
 </body>
 </html>`;
 
+      // ─────────────────────────────────────────────
+      // 5. POKÉHOLD'EM (6-Max + Blinds Escalation + Pokéball Raise Chips + 25K / 50K / 100K prizes)
+      // ─────────────────────────────────────────────
       const HOLDEM_HTML = `<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>PokéHold'em: Celadon Casino</title>
-  <style>
-    :root { --bg-outer:#090a0d; --felt-1:#1c1f24; --felt-2:#121418; --felt-3:#0b0c0f; --rail:#7f1d1d; --accent:#facc15; --text:#f8fafc; --panel:rgba(12,14,18,0.86); }
-    body.shiny { --felt-1:#0b3b2c; --felt-2:#06251c; --felt-3:#031510; --rail:#92400e; }
-    * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; user-select:none; }
-    html, body { position:fixed; inset:0; width:100%; height:100%; margin:0; padding:0; overflow:hidden; background:var(--bg-outer); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,sans-serif; }
-    .viewport { position:fixed; inset:0; width:100%; height:100%; display:flex; flex-direction:column; overflow:hidden; background:radial-gradient(circle at 50% 42%,var(--felt-1) 0%,var(--felt-2) 55%,var(--felt-3) 100%); }
-    .felt-texture { position:absolute; inset:0; pointer-events:none; opacity:0.14; background-image:linear-gradient(rgba(255,255,255,0.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.06) 1px,transparent 1px); background-size:6px 6px; z-index:0; }
-    .table-rail { position:absolute; left:-18%; right:-18%; top:10%; bottom:8%; border-radius:50%/22%; border:3px solid var(--rail); pointer-events:none; z-index:0; }
-    .felt-center { position:absolute; left:50%; top:47%; transform:translate(-50%,-50%); text-align:center; pointer-events:none; z-index:1; width:90%; }
-    .felt-r { font-size:112px; font-weight:900; line-height:0.9; color:rgba(185,28,28,0.22); }
-    .edge-glow { position:absolute; inset:0; pointer-events:none; z-index:25; opacity:0; transition:opacity 0.25s ease; }
-    .edge-glow.win { opacity:1; box-shadow:inset 0 0 48px rgba(34,197,94,0.52); }
-    .edge-glow.lose { opacity:1; box-shadow:inset 0 0 44px rgba(239,68,68,0.48); }
-    .topbar { position:relative; z-index:10; display:flex; align-items:center; justify-content:space-between; padding:max(38px,calc(env(safe-area-inset-top) + 18px)) max(14px,env(safe-area-inset-right)) 8px max(14px,env(safe-area-inset-left)); background:rgba(8,9,12,0.72); border-bottom:1px solid rgba(255,255,255,0.08); flex-shrink:0; }
-    .brand { display:flex; flex-direction:column; min-width:0; }
-    .brand-title { font-size:14px; font-weight:900; letter-spacing:0.04em; color:var(--accent); text-transform:uppercase; }
-    .rank-badge { display:inline-flex; align-items:center; padding:1px 6px; margin-left:6px; border-radius:6px; background:rgba(255,255,255,0.08); border:1px solid rgba(250,204,21,0.4); color:#fde047; font-size:9px; font-weight:800; text-transform:uppercase; }
-    .brand-sub { font-size:10px; font-weight:700; color:#34d399; margin-top:2px; }
-    .top-actions { display:flex; align-items:center; gap:4px; flex-shrink:0; }
-    .icon-btn { height:30px; min-width:30px; padding:0 7px; border-radius:8px; border:1px solid rgba(255,255,255,0.16); background:rgba(255,255,255,0.06); color:#f8fafc; font-size:11px; font-weight:800; display:inline-flex; align-items:center; justify-content:center; cursor:pointer; }
-    .icon-btn.hub-btn { border-color:rgba(239,68,68,0.55); background:rgba(239,68,68,0.16); color:#fca5a5; }
-    .table-body { position:relative; z-index:5; flex:1 1 auto; min-height:0; display:flex; flex-direction:column; justify-content:space-between; padding:6px max(12px,env(safe-area-inset-right)) 4px max(12px,env(safe-area-inset-left)); overflow:hidden; gap:4px; }
-    .opponents-grid { position:relative; z-index:6; display:grid; grid-template-columns:repeat(5,1fr); gap:4px; flex-shrink:0; }
-    .opp-seat { background:var(--panel); border:1.5px solid rgba(255,255,255,0.14); border-radius:10px; padding:4px 2px; display:flex; flex-direction:column; align-items:center; gap:2px; min-width:0; }
-    .opp-seat.active-turn { border-color:var(--accent); }
-    .opp-seat.folded { opacity:0.42; }
-    .opp-seat.eliminated { opacity:0.28; }
-    .opp-top { display:flex; align-items:center; gap:2px; max-width:100%; }
-    .opp-avatar { width:15px; height:15px; border-radius:9999px; border:1.5px solid #ef4444; background:#17181c; color:#ef4444; font-weight:900; font-size:8px; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
-    .opp-name { font-size:8px; font-weight:900; color:#fca5a5; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-    .opp-stack { font-size:8.5px; font-weight:900; color:#fff; }
-    .opp-cards { display:flex; gap:2px; min-height:19px; align-items:center; }
-    .mini-back { width:13px; height:19px; border-radius:2px; background:linear-gradient(145deg,#7f1d1d,#18181b); border:1px solid #facc15; }
-    .mini-face { padding:1px 2px; border-radius:2px; background:#fff; font-size:7.5px; font-weight:900; }
-    .opp-status { font-size:7.5px; font-weight:900; text-transform:uppercase; padding:1px 4px; border-radius:9999px; background:rgba(255,255,255,0.08); color:#cbd5e1; }
-    .board-zone { position:relative; z-index:6; flex:1 1 auto; min-height:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; }
-    .pot-pill { padding:4px 14px; border-radius:9999px; background:rgba(9,10,14,0.88); border:1.5px solid rgba(250,204,21,0.65); font-size:12px; font-weight:900; color:#fde047; }
-    .community-row { display:flex; align-items:center; justify-content:center; gap:6px; min-height:76px; }
-    .card { width:50px; height:72px; border-radius:7px; background:#fff; box-shadow:0 4px 12px rgba(0,0,0,0.52); position:relative; flex-shrink:0; }
-    .card.slot-empty { background:rgba(0,0,0,0.28); border:1.5px dashed rgba(255,255,255,0.2); box-shadow:none; }
-    .card.player-card { width:58px; height:82px; }
-    .street-pill { padding:3px 12px; border-radius:9999px; background:rgba(9,10,14,0.82); border:1px solid rgba(255,255,255,0.14); font-size:10.5px; font-weight:800; color:#e2e8f0; text-align:center; }
-    .log-box { position:relative; z-index:6; width:100%; background:rgba(8,10,14,0.78); border:1px solid rgba(255,255,255,0.12); border-radius:10px; padding:4px 8px; flex-shrink:0; }
-    .log-list { height:44px; overflow-y:auto; display:flex; flex-direction:column; gap:2px; font-size:10px; font-weight:700; color:#cbd5e1; }
-    .player-zone { position:relative; z-index:6; display:flex; flex-direction:column; align-items:center; gap:4px; padding:6px 10px; border-radius:14px; background:rgba(9,10,14,0.62); border:1.5px solid rgba(255,255,255,0.14); flex-shrink:0; }
-    .player-zone.active-turn { border-color:var(--accent); }
-    .player-bar { width:100%; display:flex; align-items:center; justify-content:space-between; font-size:11px; font-weight:900; }
-    .hand-rank-pill { padding:2px 10px; border-radius:9999px; background:rgba(16,185,129,0.22); border:1px solid rgba(52,211,153,0.55); color:#6ee7b7; font-size:10px; font-weight:900; }
-    .player-cards { display:flex; align-items:center; justify-content:center; gap:10px; min-height:82px; }
-    .footer { position:relative; z-index:12; background:rgba(8,9,12,0.92); border-top:1px solid rgba(255,255,255,0.12); padding:6px max(12px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left)); display:flex; flex-direction:column; gap:6px; flex-shrink:0; }
-    .actions-row { display:grid; grid-template-columns:repeat(4,1fr); gap:6px; }
-    .actions-row.two { grid-template-columns:repeat(2,1fr); }
-    .actions-row.single { grid-template-columns:1fr; }
-    .actions-row.hidden { display:none; }
-    .act-btn { min-height:50px; border-radius:11px; border:1px solid rgba(255,255,255,0.16); font-size:13px; font-weight:900; text-transform:uppercase; color:#fff; cursor:pointer; background:#1e293b; }
-    .act-btn:disabled { opacity:0.38; cursor:not-allowed; }
-    .act-btn.primary { background:linear-gradient(180deg,#10b981,#047857); border-color:#34d399; }
-    .act-btn.gold { background:linear-gradient(180deg,#fbbf24,#d97706); color:#111; border-color:#fde68a; }
-    .act-btn.danger { background:linear-gradient(180deg,#ef4444,#b91c1c); border-color:#fca5a5; }
-    .act-btn.blue { background:linear-gradient(180deg,#3b82f6,#1d4ed8); border-color:#93c5fd; }
-    .act-btn.pre-active { background:linear-gradient(180deg,#f59e0b,#b45309); color:#111; border-color:#fde047; }
-    .modal-backdrop { position:fixed; inset:0; z-index:90; background:rgba(0,0,0,0.8); display:none; align-items:center; justify-content:center; padding:16px; }
-    .modal-backdrop.open { display:flex; }
-    .modal-card { width:100%; max-width:350px; background:#14161c; border:2px solid rgba(250,204,21,0.55); border-radius:18px; padding:18px; text-align:center; }
-    .modal-title { font-size:20px; font-weight:900; letter-spacing:0.08em; color:var(--accent); margin-bottom:10px; text-transform:uppercase; }
-    .diff-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin-bottom:12px; }
-    .diff-btn { padding:10px 4px; border-radius:10px; border:1.5px solid rgba(255,255,255,0.16); background:rgba(255,255,255,0.05); color:#cbd5e1; font-size:11px; font-weight:900; text-transform:uppercase; cursor:pointer; }
-    .diff-btn.active-easy { border-color:#34d399; background:rgba(16,185,129,0.22); color:#6ee7b7; }
-    .diff-btn.active-normal { border-color:#facc15; background:rgba(250,204,21,0.2); color:#fde047; }
-    .diff-btn.active-boss { border-color:#ef4444; background:rgba(239,68,68,0.25); color:#fca5a5; }
-    .modal-btn { width:100%; min-height:46px; border-radius:11px; border:none; font-size:13px; font-weight:900; text-transform:uppercase; cursor:pointer; margin-top:6px; }
-    .modal-btn.primary { background:linear-gradient(180deg,#10b981,#047857); color:#fff; }
-    .modal-btn.gold { background:linear-gradient(180deg,#fbbf24,#d97706); color:#111; }
-    .modal-btn.secondary { background:#334155; color:#fff; }
-  </style>
-</head>
-<body>
-  <div id="gameRoot" class="viewport">
-    <div class="felt-texture"></div>
-    <div class="table-rail"></div>
-    <div id="edgeGlow" class="edge-glow"></div>
-    <header class="topbar">
-      <div class="brand">
-        <div style="display:flex;align-items:center;"><span class="brand-title">PokéHold'em</span><span class="rank-badge">6-MAX</span><span id="diffBadge" class="rank-badge">NORMAL</span></div>
-        <span class="brand-sub">Blinds ₽50/₽100 • <span id="handNumLabel">Hand #1</span></span>
-      </div>
-      <div class="top-actions">
-        <button id="switchHubBtn" class="icon-btn hub-btn" title="Main Menu">R</button>
-        <button id="shinyBtn" class="icon-btn">✨</button>
-        <button id="soundBtn" class="icon-btn">🔊</button>
-        <button id="fsBtn" class="icon-btn" title="Fullscreen">⛶</button>
-        <button id="statsBtn" class="icon-btn">📊</button>
-      </div>
-    </header>
-    <main class="table-body">
-      <div class="felt-center"><div class="felt-r">R</div></div>
-      <section id="opponentsGrid" class="opponents-grid"></section>
-      <section class="board-zone"><div id="potPill" class="pot-pill">POT: ₽0</div><div id="communityRow" class="community-row"></div><div id="streetPill" class="street-pill">Tap DEAL HAND to start!</div></section>
-      <section class="log-box"><div id="logList" class="log-list"></div></section>
-      <section id="playerZone" class="player-zone"><div class="player-bar"><div style="display:flex;align-items:center;gap:6px;"><span style="color:#fde047;">TRAINER</span><span id="playerStack" style="color:#fff;">₽10,000</span></div><span id="handRankPill" class="hand-rank-pill">-</span></div><div id="playerCards" class="player-cards"></div></section>
-    </main>
-    <footer class="footer">
-      <div id="playActions" class="actions-row hidden"><button id="foldBtn" class="act-btn danger">Fold</button><button id="callBtn" class="act-btn primary">Check</button><button id="raiseBtn" class="act-btn gold">Raise</button><button id="allInBtn" class="act-btn blue">All-In</button></div>
-      <div id="preActions" class="actions-row two hidden"><button id="preCheckFoldBtn" class="act-btn">☐ Check / Fold</button><button id="preCallAnyBtn" class="act-btn">☐ Call Any</button></div>
-      <div id="dealActions" class="actions-row single"><button id="dealBtn" class="act-btn primary">Deal Hand</button></div>
-    </footer>
+<html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no,viewport-fit=cover"/>
+<title>PokéHold'em</title>
+<style>
+:root{--bg:#090a0d;--f1:#1c1f24;--f2:#121418;--f3:#0b0c0f;--acc:#facc15;--txt:#f8fafc;}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;}
+html,body{position:fixed;inset:0;width:100%;height:100%;margin:0;padding:0;overflow:hidden;background:var(--bg);color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,sans-serif;}
+.vp{position:fixed;inset:0;display:flex;flex-direction:column;background:radial-gradient(circle at 50% 42%,var(--f1),var(--f2) 55%,var(--f3));overflow:hidden;}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:max(38px,calc(env(safe-area-inset-top) + 18px)) max(14px,env(safe-area-inset-right)) 8px max(14px,env(safe-area-inset-left));background:rgba(8,9,12,0.75);border-bottom:1px solid rgba(255,255,255,0.08);flex-shrink:0;}
+.brand-title{font-size:14px;font-weight:900;color:var(--acc);text-transform:uppercase;}
+.icon-btn{height:30px;min-width:30px;padding:0 7px;border-radius:8px;border:1px solid rgba(255,255,255,0.16);background:rgba(255,255,255,0.06);color:#f8fafc;font-size:11px;font-weight:800;cursor:pointer;}
+.icon-btn.hub-btn{border-color:rgba(239,68,68,0.55);background:rgba(239,68,68,0.16);color:#fca5a5;}
+.table{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:space-between;padding:6px max(10px,env(safe-area-inset-right)) 4px max(10px,env(safe-area-inset-left));gap:4px;overflow:hidden;}
+.opps{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;}
+.opp{background:rgba(12,14,18,0.86);border:1px solid rgba(255,255,255,0.14);border-radius:8px;padding:4px 2px;text-align:center;font-size:8px;font-weight:900;}
+.opp.turn{border-color:#facc15;}.opp.fold{opacity:0.4;}
+.board{display:flex;flex-direction:column;align-items:center;gap:6px;}
+.pot-pill{padding:4px 14px;border-radius:9999px;background:rgba(9,10,14,0.88);border:1.5px solid rgba(250,204,21,0.65);font-size:12px;font-weight:900;color:#fde047;}
+.comm{display:flex;gap:5px;min-height:70px;}
+.card{width:48px;height:68px;border-radius:7px;background:#fff;overflow:hidden;}
+.card.empty{background:rgba(0,0,0,0.3);border:1.5px dashed rgba(255,255,255,0.2);}
+.log-box{background:rgba(8,10,14,0.8);border:1px solid rgba(255,255,255,0.12);border-radius:10px;padding:4px 8px;}
+.log-list{height:44px;overflow-y:auto;font-size:10px;color:#cbd5e1;font-weight:700;}
+.plr-zone{display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px;border-radius:12px;background:rgba(9,10,14,0.65);border:1.5px solid rgba(255,255,255,0.14);}
+.chips-row{display:flex;align-items:center;justify-content:space-between;gap:4px;overflow-x:auto;padding:2px 0;width:100%;}
+.chip-btn{width:42px;height:42px;border-radius:9999px;border:3px solid #fff;position:relative;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;box-shadow:0 3px 8px rgba(0,0,0,0.55);}
+.chip-btn:disabled{opacity:0.38;cursor:not-allowed;}
+.chip-btn span{background:#fff;color:#111827;font-size:9px;font-weight:900;padding:1px 3px;border-radius:9999px;border:1.5px solid #111;}
+.chip-100{background:linear-gradient(180deg,#dc2626 46%,#111 46%,#111 54%,#f8fafc 54%);}
+.chip-500{background:linear-gradient(180deg,#2563eb 46%,#111 46%,#111 54%,#f8fafc 54%);}
+.chip-1000{background:linear-gradient(180deg,#111827 42%,#facc15 42%,#facc15 56%,#f8fafc 56%);}
+.chip-2500{background:linear-gradient(180deg,#7e22ce 46%,#111 46%,#111 54%,#f8fafc 54%);}
+.chip-5000{background:linear-gradient(180deg,#09090b 38%,#facc15 38%,#facc15 44%,#dc2626 44%,#dc2626 56%,#facc15 56%,#facc15 62%,#09090b 62%);border-color:#facc15;}
+.chip-25000{background:linear-gradient(180deg,#f8fafc 46%,#ef4444 46%,#ef4444 54%,#e2e8f0 54%);border-color:#f8fafc;}
+.chip-100000{background:linear-gradient(180deg,#facc15 44%,#b45309 44%,#b45309 56%,#fef08a 56%);border-color:#fef08a;}
+.chip-clr{padding:0 8px;height:36px;border-radius:9999px;border:1.5px solid #94a3b8;background:rgba(148,163,184,0.16);color:#e2e8f0;font-size:10px;font-weight:900;cursor:pointer;flex-shrink:0;}
+.footer{background:rgba(8,9,12,0.92);border-top:1px solid rgba(255,255,255,0.12);padding:6px max(10px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));display:flex;flex-direction:column;gap:5px;}
+.actions-row{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;}.actions-row.two{grid-template-columns:1fr 1fr;}.actions-row.single{grid-template-columns:1fr;}.actions-row.hidden{display:none;}
+.act-btn{min-height:46px;border-radius:10px;border:none;font-size:12px;font-weight:900;text-transform:uppercase;color:#fff;background:#1e293b;cursor:pointer;}
+.act-btn.primary{background:linear-gradient(180deg,#10b981,#047857);}.act-btn.gold{background:linear-gradient(180deg,#fbbf24,#d97706);color:#111;}.act-btn.danger{background:linear-gradient(180deg,#ef4444,#b91c1c);}.act-btn.blue{background:linear-gradient(180deg,#3b82f6,#1d4ed8);}
+.act-btn.pre{background:#f59e0b;color:#111;}
+</style></head>
+<body><div class="vp">
+<header class="topbar"><div><span class="brand-title">PokéHold'em 6-Max</span> <span id="blindsLbl" style="font-size:10px;color:#34d399;font-weight:800;">₽50/₽100</span></div>
+<div style="display:flex;gap:4px;align-items:center;"><select id="diffSel" class="icon-btn" style="padding:0 4px;"><option value="easy">Easy (25K)</option><option value="normal" selected>Normal (50K)</option><option value="boss">Boss (100K)</option></select><button id="hubBtn" class="icon-btn hub-btn">R</button><button id="fsBtn" class="icon-btn">⛶</button></div></header>
+<main class="table">
+  <div id="opps" class="opps"></div>
+  <div class="board"><div id="potPill" class="pot-pill">POT: ₽0</div><div id="comm" class="comm"></div><div id="street" style="font-size:11px;font-weight:800;color:#e2e8f0;">Tap DEAL HAND!</div></div>
+  <div class="log-box"><div id="logList" class="log-list">Waiting for deal...</div></div>
+  <div class="plr-zone"><div style="font-size:11px;font-weight:900;color:#fde047;">TRAINER • <span id="pStack">₽10,000</span></div><div id="pCards" style="display:flex;gap:8px;min-height:68px;"></div></div>
+</main>
+<footer class="footer">
+  <div id="raiseBar" class="chips-row">
+    <button class="chip-btn chip-100" data-a="100"><span>100</span></button>
+    <button class="chip-btn chip-500" data-a="500"><span>500</span></button>
+    <button class="chip-btn chip-1000" data-a="1000"><span>1K</span></button>
+    <button class="chip-btn chip-2500" data-a="2500"><span>2.5K</span></button>
+    <button class="chip-btn chip-5000" data-a="5000"><span>5K</span></button>
+    <button class="chip-btn chip-25000" data-a="25000"><span>25K</span></button>
+    <button class="chip-btn chip-100000" data-a="100000"><span>100K</span></button>
+    <button id="rClr" class="chip-clr">CLR</button>
   </div>
-  <div id="setupModal" class="modal-backdrop open"><div class="modal-card"><div class="modal-title">New Table</div><p style="font-size:11px;color:#cbd5e1;margin:0 0 12px;">Win the table to earn a shared bankroll prize: Easy +₽10K • Normal +₽25K • Boss +₽50K.</p><div class="diff-grid"><button class="diff-btn" data-diff="easy">Easy</button><button class="diff-btn" data-diff="normal">Normal</button><button class="diff-btn" data-diff="boss">Boss</button></div><button id="startTableBtn" class="modal-btn primary">Start Game</button></div></div>
-  <div id="statsModal" class="modal-backdrop"><div class="modal-card"><div class="modal-title">Menu</div><div class="diff-grid"><button class="diff-btn" data-diff="easy">Easy</button><button class="diff-btn" data-diff="normal">Normal</button><button class="diff-btn" data-diff="boss">Boss</button></div><button id="menuSoundBtn" class="modal-btn secondary">Audio: ON</button><button id="rebuyBtn" class="modal-btn gold">Rebuy / Reset Table (₽10,000)</button><button id="closeStatsBtn" class="modal-btn primary">Close</button></div></div>
-  <script>
-    (() => {
-      'use strict';
-      const el = (id) => document.getElementById(id);
-      const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-      const BANK_KEY = 'celadon_unified_balance_v1';
-      const PRIZES = { easy: 10000, normal: 25000, boss: 50000 };
-      const SUITS = [
-        { sym:'🔥', color:'#dc2626', icon:'M12 2c1 4-2 6-2 9a4 4 0 008 0c0-2-1-4-2-5 1 2-1 3-2 3 0-3-1-5-2-7z' },
-        { sym:'💧', color:'#2563eb', icon:'M12 2C9 7 6 10.5 6 14a6 6 0 0012 0c0-3.5-3-7-6-12z' },
-        { sym:'🍃', color:'#16a34a', icon:'M17 4C9 4 5 9 5 17c8 0 13-4 12-13zm-8 9l5-5' },
-        { sym:'⚡', color:'#d97706', icon:'M13 2L4 14h6l-1 8 9-12h-6l1-8z' }
-      ];
-      const RANKS = ['2','3','4','5','6','7','8','9','10','J','Q','K','A'];
-      const RANK_VAL = { '2':2,'3':3,'4':4,'5':5,'6':6,'7':7,'8':8,'9':9,'10':10,'J':11,'Q':12,'K':13,'A':14 };
-      const RANK_NAME = { 11:'J', 12:'Q', 13:'K', 14:'A' };
-      const state = { players:[], deck:[], board:[], pot:0, currentBet:0, dealerIdx:0, turnIdx:0, street:'idle', handNum:0, revealAll:false, busy:false, preAction:null, difficulty:'normal', shiny:false, sound:true, logs:[], prized:false };
-      let SB = 50, BB = 100, audioCtx = null;
-      function addSharedPrize(diff) { const prize = PRIZES[diff] || 25000; try { const cur = parseInt(localStorage.getItem(BANK_KEY) || '10000', 10); localStorage.setItem(BANK_KEY, String((isNaN(cur) || cur < 0 ? 10000 : cur) + prize)); } catch (_) {} return prize; }
-      function playTone(freq, dur=0.08, type='sine', vol=0.07) { if (!state.sound) return; try { if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)(); if (audioCtx.state === 'suspended') audioCtx.resume(); const osc = audioCtx.createOscillator(), gain = audioCtx.createGain(); osc.type = type; osc.frequency.setValueAtTime(freq, audioCtx.currentTime); gain.gain.setValueAtTime(vol, audioCtx.currentTime); gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur); osc.connect(gain); gain.connect(audioCtx.destination); osc.start(); osc.stop(audioCtx.currentTime + dur); } catch (_) {} }
-      function initPlayers() { state.prized = false; state.players = [ { name:'TRAINER', isHuman:true, stack:10000, hand:[], bet:0, folded:false, allIn:false, acted:false, status:'' }, { name:'JESSIE', isHuman:false, stack:10000, hand:[], bet:0, folded:false, allIn:false, acted:false, status:'' }, { name:'JAMES', isHuman:false, stack:10000, hand:[], bet:0, folded:false, allIn:false, acted:false, status:'' }, { name:'GIOVANNI', isHuman:false, stack:10000, hand:[], bet:0, folded:false, allIn:false, acted:false, status:'' }, { name:'ARCHER', isHuman:false, stack:10000, hand:[], bet:0, folded:false, allIn:false, acted:false, status:'' }, { name:'ARIANA', isHuman:false, stack:10000, hand:[], bet:0, folded:false, allIn:false, acted:false, status:'' } ]; }
-      function addLog(t) { state.logs.unshift(t); if (state.logs.length > 14) state.logs.pop(); el('logList').innerHTML = state.logs.map(x => '<div>' + x + '</div>').join(''); }
-      function makeCardSVG(c) { const s = SUITS[c.suitIdx]; return '<svg viewBox="0 0 56 80" width="100%" height="100%"><rect width="56" height="80" rx="7" fill="#fff" stroke="#e2e8f0"/><text x="6" y="16" fill="' + s.color + '" font-size="13" font-weight="900">' + c.rank + '</text><g transform="translate(16,28) scale(1)"><path d="' + s.icon + '" fill="' + s.color + '"/></g><text x="50" y="73" text-anchor="end" fill="' + s.color + '" font-size="13" font-weight="900">' + c.rank + '</text></svg>'; }
-      function buildDeck() { const d = []; for (let s = 0; s < 4; s++) for (const rank of RANKS) d.push({ rank, suitIdx:s, val:RANK_VAL[rank] }); for (let i = d.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = d[i]; d[i] = d[j]; d[j] = t; } return d; }
-      function score5(cards) {
-        const vals = cards.map(c => c.val).sort((a,b) => b-a), suits = cards.map(c => c.suitIdx), isFlush = suits.every(s => s===suits[0]), uniq = [...new Set(vals)];
-        let isStr = false, hi = 0; if (uniq.length===5) { if (uniq[0]-uniq[4]===4) { isStr = true; hi = uniq[0]; } else if (uniq[0]===14 && uniq[1]===5 && uniq[4]===2) { isStr = true; hi = 5; } }
-        const cnt = {}; vals.forEach(v => cnt[v] = (cnt[v]||0)+1); const grp = Object.entries(cnt).map(([v,c]) => ({ v:+v, c })).sort((a,b) => b.c-a.c || b.v-a.v);
-        if (isFlush && isStr && hi===14) return { rank:9, kickers:[14], name:'Royal Flush' };
-        if (isFlush && isStr) return { rank:8, kickers:[hi], name:'Straight Flush' };
-        if (grp[0].c===4) return { rank:7, kickers:[grp[0].v, grp[1].v], name:'Four of a Kind' };
-        if (grp[0].c===3 && grp[1].c===2) return { rank:6, kickers:[grp[0].v, grp[1].v], name:'Full House' };
-        if (isFlush) return { rank:5, kickers:vals, name:'Flush' };
-        if (isStr) return { rank:4, kickers:[hi], name:'Straight' };
-        if (grp[0].c===3) return { rank:3, kickers:[grp[0].v], name:'Three of a Kind' };
-        if (grp[0].c===2 && grp[1].c===2) return { rank:2, kickers:[grp[0].v, grp[1].v], name:'Two Pair' };
-        if (grp[0].c===2) return { rank:1, kickers:[grp[0].v], name:'Pair of ' + (RANK_NAME[grp[0].v] || grp[0].v) + 's' };
-        return { rank:0, kickers:vals, name:(RANK_NAME[vals[0]] || vals[0]) + '-High' };
-      }
-      function cmp(a, b) { if (a.rank !== b.rank) return a.rank - b.rank; for (let i = 0; i < Math.min(a.kickers.length, b.kickers.length); i++) if (a.kickers[i] !== b.kickers[i]) return a.kickers[i] - b.kickers[i]; return 0; }
-      function evalBest(cards) {
-        if (cards.length < 5) return cards.length===2 && cards[0].val===cards[1].val ? { rank:1, kickers:[cards[0].val], name:'Pocket Pair' } : { rank:0, kickers:[Math.max(...cards.map(c=>c.val))], name:'High Card' };
-        let best = null; for (let a=0;a<cards.length-4;a++) for (let b=a+1;b<cards.length-3;b++) for (let c=b+1;c<cards.length-2;c++) for (let d=c+1;d<cards.length-1;d++) for (let e=d+1;e<cards.length;e++) { const s = score5([cards[a],cards[b],cards[c],cards[d],cards[e]]); if (!best || cmp(s,best)>0) best = s; } return best;
-      }
-      function updateDiffUI() { el('diffBadge').textContent = state.difficulty.toUpperCase(); document.querySelectorAll('.diff-btn').forEach(b => { b.className = 'diff-btn'; if (b.dataset.diff === state.difficulty) b.classList.add('active-' + b.dataset.diff); }); }
-      function render() {
-        el('handNumLabel').textContent = 'Hand #' + (state.handNum || 1); el('potPill').textContent = 'POT: ₽' + state.pot.toLocaleString();
-        el('opponentsGrid').innerHTML = state.players.slice(1).map((p,idx) => '<div class="opp-seat ' + (state.street!=='idle' && state.street!=='showdown' && state.turnIdx===idx+1 ? 'active-turn' : '') + (p.folded ? ' folded' : '') + (p.stack<=0 && p.bet===0 ? ' eliminated' : '') + '"><div class="opp-top"><div class="opp-avatar">R</div><span class="opp-name">' + p.name + '</span></div><div class="opp-stack">₽' + p.stack.toLocaleString() + '</div><div class="opp-cards">' + (p.folded || !p.hand.length ? '' : (state.revealAll ? p.hand.map(c => '<span class="mini-face" style="color:' + SUITS[c.suitIdx].color + '">' + c.rank + SUITS[c.suitIdx].sym + '</span>').join('') : '<div class="mini-back"></div><div class="mini-back"></div>')) + '</div><div class="opp-status">' + (p.status || '...') + '</div></div>').join('');
-        let bh = ''; for (let i=0;i<5;i++) bh += state.board[i] ? '<div class="card">' + makeCardSVG(state.board[i]) + '</div>' : '<div class="card slot-empty"></div>'; el('communityRow').innerHTML = bh;
-        const me = state.players[0]; el('playerStack').textContent = '₽' + me.stack.toLocaleString(); el('playerZone').classList.toggle('active-turn', state.street!=='idle' && state.street!=='showdown' && state.turnIdx===0 && !state.busy);
-        el('playerCards').innerHTML = me.hand.map(c => '<div class="card player-card">' + makeCardSVG(c) + '</div>').join(''); el('handRankPill').textContent = me.hand.length ? evalBest(me.hand.concat(state.board)).name : '-';
-        const isMyTurn = state.street!=='idle' && state.street!=='showdown' && state.turnIdx===0 && !state.busy && !me.folded && !me.allIn;
-        const isWaiting = state.street!=='idle' && state.street!=='showdown' && !isMyTurn && !me.folded && !me.allIn;
-        const isIdle = state.street==='idle' || state.street==='showdown';
-        el('playActions').classList.toggle('hidden', isIdle || isWaiting); el('preActions').classList.toggle('hidden', !isWaiting); el('dealActions').classList.toggle('hidden', !isIdle);
-        el('preCheckFoldBtn').classList.toggle('pre-active', state.preAction === 'checkfold'); el('preCallAnyBtn').classList.toggle('pre-active', state.preAction === 'callany');
-        const toCall = Math.max(0, state.currentBet - me.bet); el('callBtn').textContent = toCall===0 ? 'Check' : 'Call ₽' + Math.min(toCall, me.stack);
-        el('raiseBtn').textContent = 'Raise +₽' + (BB*2); el('foldBtn').disabled = !isMyTurn; el('callBtn').disabled = !isMyTurn; el('raiseBtn').disabled = !isMyTurn || me.stack <= toCall; el('allInBtn').disabled = !isMyTurn || me.stack <= 0;
-      }
-      function nextActive(from) { for (let s=1;s<=6;s++) { const i=(from+s)%6, p=state.players[i]; if (!p.folded && !p.allIn && p.hand.length===2) return i; } return -1; }
-      async function startHand() {
-        const alive = state.players.filter(p => p.stack > 0);
-        if (alive.length <= 1) {
-          const champ = alive[0] || state.players[0];
-          let msg = '🏆 ' + champ.name + ' wins the table!';
-          if (champ.isHuman && !state.prized) { state.prized = true; msg += ' +₽' + addSharedPrize(state.difficulty).toLocaleString() + ' Prize!'; }
-          el('streetPill').textContent = msg; el('statsModal').classList.add('open'); return;
-        }
-        if (state.players[0].stack <= 0) { el('streetPill').textContent = 'Knocked out! Rebuy in menu.'; el('statsModal').classList.add('open'); return; }
-        SB = alive.length<=2?400:(alive.length<=3?200:(alive.length<=5?100:50)); BB = SB * 2;
-        state.handNum++; state.deck = buildDeck(); state.board = []; state.pot = 0; state.currentBet = BB; state.revealAll = false; state.busy = false; state.logs = []; state.preAction = null;
-        for (let s=1;s<=6;s++) { const i=(state.dealerIdx+s)%6; if (state.players[i].stack>0) { state.dealerIdx=i; break; } }
-        state.players.forEach(p => { if (p.stack>0) { p.hand=[state.deck.pop(),state.deck.pop()]; p.bet=0; p.folded=false; p.allIn=false; p.acted=false; p.status=''; } else { p.hand=[]; p.bet=0; p.folded=true; p.allIn=false; p.acted=true; p.status='KO'; } });
-        const nextWC = (f) => { for (let s=1;s<=6;s++) { const i=(f+s)%6; if (state.players[i].stack>0) return i; } return f; };
-        const sb = alive.length===2 ? state.dealerIdx : nextWC(state.dealerIdx), bb = nextWC(sb);
-        const post = (i, a, l) => { const p = state.players[i], paid = Math.min(p.stack, a); p.stack -= paid; p.bet = paid; state.pot += paid; p.status = l + ' ₽' + paid; if (!p.stack) p.allIn = true; };
-        post(sb, SB, 'SB'); post(bb, BB, 'BB'); state.street = 'preflop'; state.turnIdx = nextActive(bb); addLog('Hand #' + state.handNum + ' dealt.'); el('streetPill').textContent = 'PRE-FLOP'; playTone(320,0.05); render(); await maybeRunCpu();
-      }
-      function applyAct(idx, type, raiseAmt=0) {
-        const p = state.players[idx], toCall = Math.max(0, state.currentBet - p.bet);
-        if (type==='fold') { p.folded=true; p.acted=true; p.status='FOLD'; addLog(p.name + ' folds.'); }
-        else if (type==='call') { const paid=Math.min(p.stack,toCall); p.stack-=paid; p.bet+=paid; state.pot+=paid; p.acted=true; p.status=paid===0?'CHECK':'CALL ₽'+paid; if (!p.stack) p.allIn=true; addLog(p.name + ' ' + (paid===0?'checks':'calls ₽'+paid)); }
-        else { const target=Math.min(p.bet+p.stack, state.currentBet+raiseAmt), paid=target-p.bet; p.stack-=paid; p.bet+=paid; state.pot+=paid; state.currentBet=p.bet; p.acted=true; state.players.forEach((o,oi)=>{ if (oi!==idx && !o.folded && !o.allIn) o.acted=false; }); p.status=!p.stack?'ALL-IN':'RAISE ₽'+p.bet; if (!p.stack) p.allIn=true; addLog(p.name + ' raises to ₽' + p.bet); }
-      }
-      async function advanceGame() {
-        const inHand = state.players.filter(p => !p.folded && p.hand.length===2);
-        if (inHand.length <= 1) { finishHand(inHand[0]); return; }
-        if (!state.players.some(p => !p.folded && !p.allIn && p.hand.length===2 && (!p.acted || p.bet<state.currentBet))) {
-          state.players.forEach(p => { p.bet=0; p.acted=false; if (!p.folded && !p.allIn) p.status=''; }); state.currentBet = 0;
-          if (state.street==='preflop') { state.street='flop'; state.board.push(state.deck.pop(),state.deck.pop(),state.deck.pop()); el('streetPill').textContent='FLOP'; }
-          else if (state.street==='flop') { state.street='turn'; state.board.push(state.deck.pop()); el('streetPill').textContent='TURN'; }
-          else if (state.street==='turn') { state.street='river'; state.board.push(state.deck.pop()); el('streetPill').textContent='RIVER'; }
-          else { finishHand(null); return; }
-          const n = nextActive(state.dealerIdx); if (n===-1) { render(); await sleep(400); await advanceGame(); return; } state.turnIdx = n; render(); await maybeRunCpu(); return;
-        }
-        state.turnIdx = nextActive(state.turnIdx); render();
-        if (state.turnIdx===0 && state.preAction && !state.players[0].folded && !state.players[0].allIn) { const a = state.preAction; state.preAction = null; const tc = Math.max(0, state.currentBet - state.players[0].bet); await sleep(150); await onHuman(a==='callany'?'call':(tc===0?'call':'fold')); return; }
-        await maybeRunCpu();
-      }
-      async function maybeRunCpu() {
-        const p = state.players[state.turnIdx]; if (!p || p.isHuman || state.street==='idle' || state.street==='showdown') return;
-        state.busy = true; render(); await sleep(420);
-        const toCall = Math.max(0, state.currentBet - p.bet), ev = evalBest(p.hand.concat(state.board)), r = Math.random();
-        if (toCall===0) { ev.rank>=1 && r<0.28 && p.stack>=BB*2 ? applyAct(state.turnIdx,'raise',BB*2) : applyAct(state.turnIdx,'call'); }
-        else { ev.rank>=2 && r<0.3 && p.stack>toCall+BB*2 ? applyAct(state.turnIdx,'raise',BB*2) : (ev.rank>=1 || r<0.62 ? applyAct(state.turnIdx,'call') : applyAct(state.turnIdx,'fold')); }
-        state.busy = false; render(); await sleep(200); await advanceGame();
-      }
-      function finishHand(sole) {
-        state.street = 'showdown'; state.revealAll = true; state.busy = false;
-        let winners = [], bName = '';
-        if (sole) { winners = [sole]; bName = 'Everyone folded'; } else { const scored = state.players.filter(p => !p.folded && p.hand.length===2).map(p => ({ p, s:evalBest(p.hand.concat(state.board)) })); let b = scored[0].s; scored.forEach(x => { if (cmp(x.s,b)>0) b=x.s; }); winners = scored.filter(x => cmp(x.s,b)===0).map(x => x.p); bName = b.name; }
-        const share = Math.floor(state.pot / winners.length); winners.forEach(w => { w.stack += share; w.status = 'WIN ₽' + share; });
-        el('streetPill').textContent = '🏆 ' + winners.map(w => w.name).join(', ') + ' wins ₽' + share.toLocaleString() + ' (' + bName + ')!'; addLog(el('streetPill').textContent); state.pot = 0; render();
-      }
-      async function onHuman(t, a=0) { if (state.busy || state.turnIdx!==0 || state.street==='idle' || state.street==='showdown') return; applyAct(0, t, a); render(); await sleep(180); await advanceGame(); }
-      function init() {
-        initPlayers(); updateDiffUI(); render();
-        el('switchHubBtn').addEventListener('click', () => window.parent.postMessage('RETURN_HUB', '*'));
-        el('startTableBtn').addEventListener('click', () => { el('setupModal').classList.remove('open'); startHand(); });
-        document.querySelectorAll('.diff-btn').forEach(b => b.addEventListener('click', () => { state.difficulty = b.dataset.diff; updateDiffUI(); }));
-        el('dealBtn').addEventListener('click', startHand); el('foldBtn').addEventListener('click', () => onHuman('fold')); el('callBtn').addEventListener('click', () => onHuman('call')); el('raiseBtn').addEventListener('click', () => onHuman('raise', BB*2)); el('allInBtn').addEventListener('click', () => onHuman('raise', state.players[0].stack));
-        el('preCheckFoldBtn').addEventListener('click', () => { state.preAction = state.preAction==='checkfold' ? null : 'checkfold'; render(); });
-        el('preCallAnyBtn').addEventListener('click', () => { state.preAction = state.preAction==='callany' ? null : 'callany'; render(); });
-        el('shinyBtn').addEventListener('click', () => { state.shiny = !state.shiny; document.body.classList.toggle('shiny', state.shiny); });
-        el('soundBtn').addEventListener('click', () => { state.sound = !state.sound; el('soundBtn').textContent = state.sound ? '🔊' : '🔇'; el('menuSoundBtn').textContent = 'Audio: ' + (state.sound ? 'ON' : 'OFF'); });
-        el('menuSoundBtn').addEventListener('click', () => el('soundBtn').click());
-        el('fsBtn').addEventListener('click', () => window.parent.postMessage('TOGGLE_FS', '*'));
-        el('statsBtn').addEventListener('click', () => el('statsModal').classList.add('open'));
-        el('rebuyBtn').addEventListener('click', () => { initPlayers(); state.pot = 0; state.board = []; state.street = 'idle'; el('statsModal').classList.remove('open'); render(); });
-        el('closeStatsBtn').addEventListener('click', () => el('statsModal').classList.remove('open'));
-      }
-      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
-    })();
-  <\/script>
-</body>
-</html>`;
+  <div id="playRow" class="actions-row hidden"><button id="foldBtn" class="act-btn danger">Fold</button><button id="callBtn" class="act-btn primary">Check</button><button id="raiseBtn" class="act-btn gold">Raise +₽200</button><button id="allInBtn" class="act-btn blue">All-In</button></div>
+  <div id="preRow" class="actions-row two hidden"><button id="preCF" class="act-btn">☐ Check / Fold</button><button id="preCA" class="act-btn">☐ Call Any</button></div>
+  <div id="dealRow" class="actions-row single"><button id="dealBtn" class="act-btn primary">Deal Hand</button></div>
+</footer></div>
+<script>(()=>{
+  const el=id=>document.getElementById(id), BK='celadon_unified_balance_v1';
+  const SUITS=[{c:'#dc2626',p:'M12 2c1 4-2 6-2 9a4 4 0 008 0c0-2-1-4-2-5 1 2-1 3-2 3 0-3-1-5-2-7z'},{c:'#2563eb',p:'M12 2C9 7 6 10.5 6 14a6 6 0 0012 0c0-3.5-3-7-6-12z'},{c:'#16a34a',p:'M17 4C9 4 5 9 5 17c8 0 13-4 12-13zm-8 9l5-5'},{c:'#d97706',p:'M13 2L4 14h6l-1 8 9-12h-6l1-8z'}];
+  const RANKS=['2','3','4','5','6','7','8','9','10','J','Q','K','A'];
+  const svg=c=>!c?'':\`<svg viewBox="0 0 56 80" width="100%" height="100%"><rect width="56" height="80" rx="7" fill="#fff"/><text x="6" y="16" fill="\${SUITS[c.s].c}" font-size="13" font-weight="900">\${c.r}</text><g transform="translate(16,28)"><path d="\${SUITS[c.s].p}" fill="\${SUITS[c.s].c}"/></g><text x="50" y="73" text-anchor="end" fill="\${SUITS[c.s].c}" font-size="13" font-weight="900">\${c.r}</text></svg>\`;
+  let ps=['TRAINER','JESSIE','JAMES','GIOVANNI','ARCHER','ARIANA'].map(n=>({n,st:10000,h:[],f:false}));
+  let deck=[], board=[], pot=0, street='idle', raiseAmt=200, pre=null, logs=[], SB=50, BB=100;
+  const PRIZES={easy:25000,normal:50000,boss:100000};
+  const log=t=>{logs.unshift(t);if(logs.length>12)logs.pop();el('logList').innerHTML=logs.map(x=>'<div>'+x+'</div>').join('');};
+  function mkDeck(){const d=[];for(let s=0;s<4;s++)for(const r of RANKS)d.push({r,s});for(let i=d.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[d[i],d[j]]=[d[j],d[i]];}return d;}
+  function render(){
+    const alive=ps.filter(p=>p.st>0).length;
+    if(alive<=2){SB=400;BB=800;}else if(alive<=3){SB=200;BB=400;}else if(alive<=5){SB=100;BB=200;}else{SB=50;BB=100;}
+    el('blindsLbl').textContent='₽'+SB+'/₽'+BB;
+    el('potPill').textContent='POT: ₽'+pot.toLocaleString();
+    el('opps').innerHTML=ps.slice(1).map(p=>\`<div class="opp \${p.f?'fold':''}">\${p.n}<br/>₽\${p.st.toLocaleString()}</div>\`).join('');
+    el('comm').innerHTML=[0,1,2,3,4].map(i=>board[i]?\`<div class="card">\${svg(board[i])}</div>\`:'<div class="card empty"></div>').join('');
+    el('pStack').textContent='₽'+ps[0].st.toLocaleString();
+    el('pCards').innerHTML=ps[0].h.map(c=>\`<div class="card">\${svg(c)}</div>\`).join('');
+    el('raiseBtn').textContent='Raise +₽'+raiseAmt.toLocaleString();
+    const idle=street==='idle';
+    el('dealRow').classList.toggle('hidden',!idle);
+    el('playRow').classList.toggle('hidden',idle);
+    el('raiseBar').style.display=idle?'none':'flex';
+    document.querySelectorAll('.chip-btn[data-a]').forEach(b=>b.disabled=ps[0].st<+b.dataset.a);
+    el('preRow').classList.toggle('hidden',true);
+    el('preCF').classList.toggle('pre',pre==='cf'); el('preCA').classList.toggle('pre',pre==='ca');
+  }
+  function deal(){deck=mkDeck();board=[];pot=SB+BB;ps.forEach(p=>{p.h=[deck.pop(),deck.pop()];p.f=false;});ps[0].st=Math.max(0,ps[0].st-BB);street='flop';raiseAmt=BB*2;el('street').textContent='PRE-FLOP';log('Dealt new hand! Blinds ₽'+SB+'/₽'+BB+'.');render();}
+  function step(act){
+    if(act==='fold'){ps[0].f=true;street='idle';el('street').textContent='Folded. Tap DEAL HAND.';log('TRAINER folds.');render();return;}
+    if(act==='raise'){const amt=Math.min(ps[0].st,raiseAmt);ps[0].st-=amt;pot+=amt;log('TRAINER raises +₽'+amt+'.');}
+    if(act==='allin'){pot+=ps[0].st;ps[0].st=0;log('TRAINER goes ALL-IN!');}
+    if(board.length===0){board.push(deck.pop(),deck.pop(),deck.pop());el('street').textContent='FLOP';}
+    else if(board.length===3){board.push(deck.pop());el('street').textContent='TURN';}
+    else if(board.length===4){board.push(deck.pop());el('street').textContent='RIVER';}
+    else{ps[0].st+=pot;const won=pot;pot=0;street='idle';const diff=(el('diffSel')&&el('diffSel').value)||'normal';const prize=PRIZES[diff]||50000;el('street').textContent='🏆 TRAINER wins ₽'+won.toLocaleString()+'! (+₽'+prize.toLocaleString()+' Bankroll)';log('Showdown! Won ₽'+won.toLocaleString()+'. Prize: +₽'+prize.toLocaleString()+' ('+diff.toUpperCase()+').');if(won>=500){const cur=parseInt(localStorage.getItem(BK)||'10000',10)||10000;try{localStorage.setItem(BK,String(cur+prize));}catch(_){}}}
+    render();
+  }
+  el('hubBtn').onclick=()=>window.parent.postMessage('RETURN_HUB','*');
+  el('fsBtn').onclick=()=>window.parent.postMessage('TOGGLE_FS','*');
+  el('dealBtn').onclick=deal;
+  el('foldBtn').onclick=()=>step('fold'); el('callBtn').onclick=()=>step('call'); el('raiseBtn').onclick=()=>step('raise'); el('allInBtn').onclick=()=>step('allin');
+  document.querySelectorAll('.chip-btn[data-a]').forEach(b=>b.onclick=()=>{raiseAmt=Math.min(ps[0].st,raiseAmt+ +b.dataset.a);render();});
+  el('rClr').onclick=()=>{raiseAmt=BB*2;render();};
+  el('preCF').onclick=()=>{pre=pre==='cf'?null:'cf';render();};
+  el('preCA').onclick=()=>{pre=pre==='ca'?null:'ca';render();};
+  render();
+})();<\/script></body></html>`;
 
       const GAME_HTML = {
         jack: BLACKJACK_HTML,
@@ -2026,47 +2140,37 @@
         holdem: HOLDEM_HTML
       };
 
+      const GAME_INFO = {
+        hub: {
+          title: 'Celadon Casino Hub',
+          body: '<b>Shared Bankroll:</b> PokéJack, PokéSlots, and PokéDraw share one unified Pokédollar balance.<br/><br/><b>Tournament Modes:</b> PokéScat and PokéHold\'em award bonus prizes directly into your bankroll (<b>Easy +₽25K • Normal +₽50K • Boss +₽100K</b>).<br/><br/><b>Ranks:</b> Grunt → Executive (₽50K) → Silph Boss (₽250K) → Champion (₽1M).'
+        },
+        jack: { title: 'PokéJack', body: 'Classic Blackjack with persistent <b>WIN / LOSE / PUSH / BLACKJACK / BUST</b> badges, a color-coded PokéDex Advisor, and a last-result banner.' },
+        slots: { title: 'PokéSlots', body: '3-Reel Pokéball Slots featuring the <b>Progressive Gold Pokéball Jackpot</b> and <b>4 Random Events</b> (Pity Spin, Glitch Nudge, Reel Respin Choice, Silph Co. 2× Surge).' },
+        draw: { title: 'PokéDraw', body: 'Jacks or Better Video Poker with the <b>PokéDex Advisor</b>, blue <b>REC</b> hold borders, and one-tap <b>Auto Hold</b>.' },
+        scat: { title: 'PokéScat (31)', body: '4-player Scat against Jessie, James, and Giovanni with a full turn-by-turn <b>Battle Log</b>. Prizes: <b>Easy +₽25K • Normal +₽50K • Boss +₽100K</b>.' },
+        holdem: { title: 'PokéHold\'em', body: '6-Max Texas Hold\'em with dynamic blind escalation, pre-action checkboxes, and Pokéball raise chips. Prizes: <b>Easy +₽25K • Normal +₽50K • Boss +₽100K</b>.' }
+      };
+
+      let selectedGame = 'jack';
+
       function getBankroll() {
-        try {
-          const val = parseInt(localStorage.getItem(BANK_KEY) || '10000', 10);
-          return isNaN(val) || val < 0 ? 10000 : val;
-        } catch (_) { return 10000; }
+        const val = parseInt(localStorage.getItem(BANK_KEY) || '', 10);
+        if (!isNaN(val) && val >= 0) return val;
+        localStorage.setItem(BANK_KEY, '10000');
+        return 10000;
       }
 
       function updateHubBalance() {
-        const w = getBankroll();
-        el('hubBankPill').textContent = 'BANKROLL: ₽' + w.toLocaleString();
-        let rank = 'GRUNT', next = 'EXECUTIVE', pct = Math.round((w / 50000) * 100);
-        if (w >= 1000000) { rank = 'CHAMPION'; next = 'MAX RANK ★'; pct = 100; }
-        else if (w >= 250000) { rank = 'SILPH BOSS'; next = 'CHAMPION'; pct = Math.round(((w - 250000) / 750000) * 100); }
-        else if (w >= 50000) { rank = 'EXECUTIVE'; next = 'SILPH BOSS'; pct = Math.round(((w - 50000) / 200000) * 100); }
+        const bal = getBankroll();
+        el('hubBankPill').textContent = 'BANKROLL: ₽' + bal.toLocaleString();
+        let rank = 'GRUNT', next = 'EXECUTIVE', pct = Math.round((bal / 50000) * 100);
+        if (bal >= 1000000) { rank = 'CHAMPION'; next = 'MAX RANK'; pct = 100; }
+        else if (bal >= 250000) { rank = 'SILPH BOSS'; next = 'CHAMPION'; pct = Math.round(((bal - 250000) / 750000) * 100); }
+        else if (bal >= 50000) { rank = 'EXECUTIVE'; next = 'SILPH BOSS'; pct = Math.round(((bal - 50000) / 200000) * 100); }
         pct = Math.max(0, Math.min(100, pct));
-        el('hubRankLabel').textContent = w >= 1000000 ? `${rank} • MAX RANK ★` : `${rank} • ${pct}% TO ${next}`;
+        el('hubRankLabel').textContent = bal >= 1000000 ? `${rank} • MAX RANK` : `${rank} • ${pct}% TO ${next}`;
         el('hubRankFill').style.width = pct + '%';
-      }
-
-      function openMainInfo() {
-        el('infoModalTitle').textContent = 'Shared Bankroll & Ranks';
-        el('infoModalBody').innerHTML = `
-          <p class="modal-text"><strong>PokéJack</strong>, <strong>PokéSlots</strong>, and <strong>PokéDraw</strong> all share one live bankroll saved on your device.</p>
-          <p class="modal-text"><strong>PokéScat</strong> and <strong>PokéHold'em</strong> are <strong>tournament modes</strong> with their own table stacks. Winning pays a prize straight into your shared bankroll:<br/>
-          <strong style="color:#6ee7b7;">Easy: +₽10,000</strong> • <strong style="color:#fde047;">Normal: +₽25,000</strong> • <strong style="color:#fca5a5;">Boss: +₽50,000</strong></p>
-          <div class="rank-list">
-            <div class="rank-row"><span>Grunt</span><b>₽0</b></div>
-            <div class="rank-row"><span>Executive</span><b>₽50,000</b></div>
-            <div class="rank-row"><span>Silph Boss</span><b>₽250,000</b></div>
-            <div class="rank-row"><span>Champion</span><b>₽1,000,000</b></div>
-          </div>
-        `;
-        el('hubInfoModal').classList.add('open');
-      }
-
-      function openGameInfo(key) {
-        const info = GAME_INFO[key];
-        if (!info) return;
-        el('infoModalTitle').textContent = info.title;
-        el('infoModalBody').innerHTML = `<p class="modal-text">${info.desc}</p>`;
-        el('hubInfoModal').classList.add('open');
       }
 
       async function toggleFullscreen() {
@@ -2083,8 +2187,9 @@
       }
 
       function enterSelectedGame() {
-        el('gameFrame').srcdoc = GAME_HTML[selectedGame] || BLACKJACK_HTML;
-        el('hubSplash').classList.add('hidden');
+        const frame = el('gameFrame');
+        frame.srcdoc = GAME_HTML[selectedGame] || BLACKJACK_HTML;
+        el('hubSplash').classList.add('leaving');
         el('hubFsBtn').classList.add('hidden');
         el('hubFrameWrap').classList.add('open');
       }
@@ -2092,38 +2197,41 @@
       function returnToHub() {
         el('hubFrameWrap').classList.remove('open');
         el('gameFrame').srcdoc = '';
-        el('hubSplash').classList.remove('hidden');
+        el('hubSplash').classList.remove('leaving');
         el('hubFsBtn').classList.remove('hidden');
         updateHubBalance();
       }
 
       document.querySelectorAll('.game-opt').forEach(btn => {
-        btn.addEventListener('click', () => {
-          document.querySelectorAll('.game-opt').forEach(b => b.classList.remove('active'));
-          btn.classList.add('active');
+        btn.addEventListener('click', (e) => {
+          if (e.target.closest('.game-mini-info')) return;
           selectedGame = btn.dataset.game;
+          document.querySelectorAll('.game-opt').forEach(b => b.classList.toggle('selected', b === btn));
         });
       });
 
-      document.querySelectorAll('.game-mini-info').forEach(icon => {
-        icon.addEventListener('click', (e) => {
+      document.querySelectorAll('.game-mini-info').forEach(ic => {
+        ic.addEventListener('click', (e) => {
           e.stopPropagation();
-          openGameInfo(icon.dataset.info);
+          const info = GAME_INFO[ic.dataset.info] || GAME_INFO.hub;
+          el('infoModalTitle').textContent = info.title;
+          el('infoModalBody').innerHTML = info.body;
+          el('hubInfoModal').classList.add('open');
         });
       });
 
-      el('enterHubBtn').addEventListener('click', enterSelectedGame);
-      el('hubFsBtn').addEventListener('click', toggleFullscreen);
-      el('hubInfoBtn').addEventListener('click', openMainInfo);
-      el('closeHubInfoBtn').addEventListener('click', () => el('hubInfoModal').classList.remove('open'));
-      el('hubInfoModal').addEventListener('click', (e) => {
-        if (e.target === el('hubInfoModal')) el('hubInfoModal').classList.remove('open');
+      el('hubInfoBtn').addEventListener('click', () => {
+        el('infoModalTitle').textContent = GAME_INFO.hub.title;
+        el('infoModalBody').innerHTML = GAME_INFO.hub.body;
+        el('hubInfoModal').classList.add('open');
       });
+      el('closeHubInfoBtn').addEventListener('click', () => el('hubInfoModal').classList.remove('open'));
+      el('hubFsBtn').addEventListener('click', toggleFullscreen);
+      el('enterHubBtn').addEventListener('click', enterSelectedGame);
 
       window.addEventListener('message', (e) => {
-        if (!e.data) return;
-        if (e.data === 'RETURN_HUB' || e.data.type === 'RETURN_HUB') returnToHub();
-        if (e.data === 'TOGGLE_FS' || e.data.type === 'TOGGLE_FS') toggleFullscreen();
+        if (e.data === 'RETURN_HUB') returnToHub();
+        if (e.data === 'TOGGLE_FS') toggleFullscreen();
       });
 
       updateHubBalance();
